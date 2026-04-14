@@ -1,0 +1,24 @@
+---
+title: "XMPPacketInfo"
+type: api-reference
+module: uxp-api
+source: "https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-js/Modules/uxp/XMP/XMP Classes/XMPPacketInfo/"
+summary: "!Padma KrishnamoorthyLast updated 9/10/2023"
+tags: ["reference-js", "Modules", "uxp", "XMP", "XMP Classes", "XMPPacketInfo"]
+confidence: high
+---
+
+# reference-js › Modules › uxp › XMP › XMP Classes › XMPPacketInfo
+## charForm : `number`
+ **Read only** The character encoding in the packet, one of: 0 - UTF8 2 - UTF-16, MSB-first (big-endian) 3 - UTF-16, LSB-first (little-endian) 4 - UTF 32, MSB-first (big-endian) 5 - UTF 32, LSB-first (little-endian)
+## length : `number`
+ **Read only** The length of the packet in bytes.
+## offset : `number`
+ **Read only** The byte-offset from the start of the file where the packet begins.
+## packet : `string`
+ **Read only** The raw packet data.
+## padSize : `number`
+ **Read only** The packet’s padding size in bytes, 0 if unknown.
+## writeable : `boolean`
+ **Read only** If true, the packet is writeable.
+[![Padma Krishnamoorthy](https://github.com/padmkris123.png)Last updated 9/10/2023](https://github.com/AdobeDocs/uxp-photoshop/commits/main/src/pages/uxp-api/reference-js/Modules/uxp/XMP/XMP Classes/XMPPacketInfo.md)

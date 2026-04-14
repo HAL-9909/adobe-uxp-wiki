@@ -1,0 +1,4426 @@
+# Adobe UXP Wiki — 全局索引
+
+> 最后更新：2026-04-14 12:20
+
+本索引由脚本自动生成，列出所有 wiki 页面及其一句话摘要。
+查询时先读本文件找到相关页面，再深入阅读。
+
+---
+
+## UXP 开发指南 (`guides/`)
+
+共 40 个页面
+
+- [[code_samples]] — 官方示例代码汇总，涵盖主题适配、入口点配置、UI 框架（React/Vue/Svelte）、文件系统、安全存储、网络请求、OAuth、WebAssembly 等常见场景，每个示例均附 GitHub 链接。
+- [[debugging]] — 介绍调试 UXP 插件的两种方式：UXP Developer Tool 内置调试器（推荐）和 Chrome DevTools 远程调试，并列出常见问题（manifest 错误、JS 报错、CSS 问题）的排查思路。
+- [[devtool]] — UXP Developer Tool (UDT) 的概览页，介绍其核心功能：创建插件模板、加载/调试/打包插件。需要管理员权限才能正常运行。
+- [[devtool__installation]] — 通过 Adobe Creative Cloud 安装 UXP Developer Tool 的步骤，以及首次启动时开启 Developer Mode 的方法（含手动配置方式）。
+- [[devtool__plugin-management]] — 介绍如何在 UXP Developer Tool 中创建新插件（从模板）、添加已有插件（选择 manifest.json）、以及从工作区移除插件（不删除文件）。
+- [[devtool__plugin-workflows]] — 详细说明 UXP Developer Tool 中 ••• Actions 菜单的所有操作：Load、Reload、Watch、Debug、Logs、Package、Open Folder 及高级选项配置。
+- [[devtool__udt-walkthrough]] — 从零开始的完整操作演示：启动 UDT、创建插件、加载到 Photoshop、使用 Watch/Debug/Package 功能，是最适合初次使用 UDT 的入门教程。
+- [[devtool__working-with-react]] — 使用 React、Vue、Webpack、Parcel 等框架/打包工具时，如何正确配置 UXP Developer Tool 的加载路径和 Watch 联动，避免构建步骤与 UDT 重载冲突。
+- [[distribution]] — 介绍将 UXP 插件分发给其他用户的两种主要途径：通过 Creative Cloud Plugin Marketplace 发布，或直接分发 .ccx 文件。适合准备发布插件的开发者阅读。
+- [[distribution__distribution-options]] — 详细说明已打包的 UXP 插件的两种分发方式：通过 Creative Cloud Plugin Marketplace 面向大众发布，或直接分享 .ccx 文件给特定用户。帮助开发者根据受众选择合适的分发渠道。
+- [[distribution__packaging-your-plugin]] — 介绍如何使用 UXP Developer Tool 将插件代码打包为 .ccx 文件，包括获取插件 ID、执行打包操作、处理打包失败以及本地安装测试的完整流程。是插件发布前的必读步骤。
+- [[getting-started__creating-your-first-plugin]] — 手把手教你用 UXP Developer Tool 创建第一个 Photoshop 插件，涵盖项目初始化、manifest 结构、Spectrum 组件使用、Photoshop API 调用及插件热重载。
+- [[getting-started__editing-the-document]] — Getting Started 系列第二篇：演示如何用 executeAsModal 在模态作用域内修改图层名称，解释为什么直接赋值会报错，并展示用正则表达式避免重复追加的最佳实践。
+- [[getting-started__writing-a-file]] — Getting Started 系列第三篇：演示如何用 uxp.storage.localFileSystem.getFileForSaving() 弹出文件保存对话框，并将图层信息写入 .tsv 文件，介绍 async/await 在 U
+- [[how-to]] — 常见操作代码片段集合：如何用 require 引入外部 JS 文件、使用 async/await、获取宿主环境信息、监听面板显示/隐藏事件、文件读写（部分待补充）、显示简单 Alert 对话框。
+- [[hybrid-plugins]] — 介绍 UXP Hybrid Plugin 的概念：将 C++ 原生库与 UXP JavaScript 插件结合，用于执行计算密集型任务、集成外部流程或调用 OpenCV 等原生库。适合有 C++ 经验并希望突破纯 JS 插件性能限制的高级开
+- [[hybrid-plugins__distribute]] — Hybrid 插件的发布要求：遵循通用打包指南，同时需要对 macOS 可执行文件进行 Apple Developer ID 代码签名和公证，证书有效期至少一年，并确保支持 Mac M1/Intel/Windows 三种架构。
+- [[hybrid-plugins__faqs]] — Hybrid 插件常见问题：UXP SDK 与 PS C++ SDK 的区别、是否支持 PS 滤镜、代码签名要求（只需签名 macOS 可执行文件）、Apple Developer ID 必要性、如何为三种架构准备二进制文件。
+- [[hybrid-plugins__getting-started]] — Hybrid 插件入门：从 Developer Console 下载 SDK，运行 template-plugin 示例，了解 JS 与 C++ 的通信方式，Hybrid 插件放宽了文件系统沙箱限制，并可通过 PSDLLMain 接入 Ph
+- [[legacy-extensibility]] — 介绍 Photoshop 2022 中仍受支持的三种传统扩展方式：ExtendScript、CEP 和 Native C++ 插件，并说明各自的迁移路径。
+- [[theme-awareness]] — 通过 CSS 变量（--uxp-host-background-color、--uxp-host-text-color 等）让插件自动适配 Photoshop 的四种主题（Darkest/Dark/Light/Lightest），列出所有可
+- [[uxp_for_you]] — 根据开发者背景（XD、CEP、ExtendScript、Web 或零基础）提供差异化的 UXP 入门路径导航。是所有 UXP 新手的起点页面。
+- [[uxp_for_you__uxp_for_cep_devs]] — 面向有 CEP 插件开发经验的开发者，解释为何 CEP 被弃用以及 UXP 如何解决 CEP 的核心痛点（资源占用、双引擎、原生控件缺失）。
+- [[uxp_for_you__uxp_for_extendscript_devs]] — 面向 ExtendScript 开发者的 UXP 迁移指南，涵盖 DOM 访问差异、batchPlay 过渡方案、现代 JavaScript（ES6）要点，以及开发环境从 ESTK 到 VS Code 的切换。
+- [[uxp_for_you__uxp_for_newbies]] — 面向完全零基础的 UXP 入门者，提供学习 JavaScript、HTML、CSS 的路径建议，以及如何通过示例代码和社区资源快速上手 Photoshop 插件开发。
+- [[uxp_for_you__uxp_for_web_devs]] — 面向熟悉 HTML/CSS/JavaScript 的 Web 开发者，说明 UXP 与普通网页开发的关键差异：必须掌握宿主应用 API，以及插件目录结构（manifest 文件和图标）的特殊要求。
+- [[uxp_for_you__uxp_for_xd_devs]] — XD 开发者迁移到 Photoshop UXP 的注意事项：manifest 版本差异（XD v3.x vs PS v4.x，XD v35+ 已统一）、PS API 比 XD 更复杂但仍在快速完善、可用 batchPlay 访问尚未暴露的 
+- [[uxp_guide__unsupported]] — UXP 不支持的 Web 特性清单：iFrame、HTML5 Canvas、window.location、CSS float、jQuery、Vue.js（部分可用）、data attributes、font-face，以及 JS 替代写法
+- [[uxp_guide__uxp-misc]] — UXP 其他主题的导航索引页，链接到：UXP Toolchain、本地化与平台差异、Flyout 菜单、插件图标、文件访问、网络 I/O、Spectrum CSS 七个子主题。
+- [[uxp_guide__uxp-misc__file-access]] — 介绍 UXP 插件访问文件和文件夹的各种方式，包括插件内部存储、临时存储、外部文件（通过 token 机制）以及 SecureStorage 安全存储的使用方法和注意事项。
+- [[uxp_guide__uxp-misc__flyout-menus]] — 介绍如何在 UXP Photoshop 插件中定义和处理 flyout 菜单（面板右上角汉堡菜单），通过 entrypoints.setup() 的 menuItems 和 invokeMenu 回调实现菜单交互。
+- [[uxp_guide__uxp-misc__localization-and-platforms]] — 介绍如何在 UXP 插件中获取宿主应用的 UI 语言环境（locale）和操作系统类型，用于实现多语言支持和跨平台差异化逻辑。
+- [[uxp_guide__uxp-misc__manifest-v4]] — manifest.json v4 完整字段参考：顶层元数据（id/name/version/main/icons/host/entrypoints）、IconDefinition、HostDefinition、EntryPointDefin
+- [[uxp_guide__uxp-misc__manifest-v4__photoshop-manifest]] — Photoshop 专属 manifest 扩展字段：apiVersion（1=旧模式/2=新模态作用域，默认取决于 minVersion）、loadEvent（use/startup，插件加载时机）、enableMenuRecording
+- [[uxp_guide__uxp-misc__manifest-v5]] — Manifest v5 新特性（需 PS 23.3.0+/UXP 6.0+）：requiredPermissions 权限模型（网络域名、剪贴板、本地文件系统、进程启动、插件通信、WebView、GUID）、入口点生命周期 Promise 
+- [[uxp_guide__uxp-misc__network-io]] — UXP 支持 fetch、XHR、WebSocket 三种网络方式，其中 fetch 最易用。注意：manifest v5 需要在 requiredPermissions.network.domains 中声明访问的域名。
+- [[uxp_guide__uxp-misc__plugin-icons]] — 插件图标配置指南：插件级图标（24x24）与面板级图标（23x23）的区别、如何支持多主题（dark/light 两套图标）、多面板插件如何为每个面板单独配置图标。
+- [[uxp_guide__uxp-misc__spectrum-css]] — Spectrum CSS 简介：纯 CSS 组件库，无需 JavaScript，提供一致的 UI 风格并自动支持主题感知。建议插件尽量使用 Spectrum 控件以与 Photoshop 原生 UI 保持一致。详细用法见 GitHub 安装
+- [[uxp_guide__uxp-misc__uxp-toolchain]] — 开发 UXP 插件所需的工具链：基础工具（文本编辑器 + UXP Developer Tool）、进阶工具（Node.js/npm/yarn）、安装指南，以及 Kitchen Sink 示例、HTML Playground、batchPla
+
+## Photoshop API 参考 (`ps_reference/`)
+
+共 124 个页面
+
+- [[changelog]]
+- [[classes]]
+- [[classes__action]]
+- [[classes__actionset]]
+- [[classes__channel]]
+- [[classes__channels]]
+- [[classes__characterstyle]]
+- [[classes__colorsampler]]
+- [[classes__colorsamplers]]
+- [[classes__countitem]]
+- [[classes__countitems]]
+- [[classes__document]]
+- [[classes__documents]]
+- [[classes__guide]]
+- [[classes__guides]]
+- [[classes__historystate]]
+- [[classes__historystates]]
+- [[classes__layer]]
+- [[classes__layercomp]]
+- [[classes__layercomps]]
+- [[classes__layers]]
+- [[classes__paragraphstyle]]
+- [[classes__pathitem]]
+- [[classes__pathitems]]
+- [[classes__pathpoint]]
+- [[classes__pathpointinfo]]
+- [[classes__pathpoints]]
+- [[classes__photoshop]]
+- [[classes__preferences]]
+- [[classes__preferences__preferencescursors]]
+- [[classes__preferences__preferencesfilehandling]]
+- [[classes__preferences__preferencesgeneral]]
+- [[classes__preferences__preferencesguidesgridsandslices]]
+- [[classes__preferences__preferenceshistory]]
+- [[classes__preferences__preferencesinterface]]
+- [[classes__preferences__preferencesnotifications]]
+- [[classes__preferences__preferencesperformance]]
+- [[classes__preferences__preferencestools]]
+- [[classes__preferences__preferencestransparencyandgamut]]
+- [[classes__preferences__preferencestype]]
+- [[classes__preferences__preferencesunitsandrulers]]
+- [[classes__selection]]
+- [[classes__solidcolor]]
+- [[classes__subpathinfo]]
+- [[classes__subpathitem]]
+- [[classes__subpathitems]]
+- [[classes__textfont]]
+- [[classes__textfonts]]
+- [[classes__textitem]]
+- [[classes__warpstyle]]
+- [[colors]] — Photoshop UXP 颜色类索引页，列出所有用于 SolidColor 对象的颜色子类。包含 CMYKColor、GrayColor、HSBColor、LabColor、NoColor 和 RGBColor 六种颜色模型类。
+- [[colors__cmykcolor]] — CMYKColor 定义 CMYK 颜色模型，用于 SolidColor 对象。包含 cyan、magenta、yellow、black 四个百分比属性（范围 0-100），以及只读的 typename 属性。Photoshop 24.2 
+- [[colors__graycolor]] — GrayColor 定义灰度颜色，用于 SolidColor 对象。包含 gray 属性（范围 0-100）表示灰度值，以及只读的 typename 属性。
+- [[colors__hsbcolor]] — HSBColor 定义 HSB（色相/饱和度/亮度）颜色模型，用于 SolidColor 对象。包含 hue（0-360）、saturation（0-100）、brightness（0-100）三个属性，以及只读的 typename 属性。
+- [[colors__labcolor]] — LabColor 定义 L*a*b* 颜色模型，用于 SolidColor 对象。包含 l（0-100）、a（-128 到 127）、b（-128 到 127）三个属性，以及只读的 typename 属性。
+- [[colors__nocolor]] — NoColor 表示缺失颜色，用于 SolidColor 对象。仅包含只读的 typename 属性，值为 'NoColor'，用于表示无颜色状态。
+- [[colors__rgbcolor]] — RGBColor 定义 RGB 颜色模型，用于 SolidColor 对象。包含 red、green、blue（0-255）和 hexValue（十六进制字符串）属性，注意不支持 32 位每通道，颜色值会被舍入到 16 位范围。
+- [[known-issues]] — Photoshop UXP API 已知问题与解决方案。记录了 dialog.showModal 不触发 Photoshop 模态状态的问题（需传入 lockDocumentFocus: true），以及 Photoshop 23.4.1 
+- [[media]] — Photoshop UXP 高级主题索引页，汇集了插件和脚本开发中的进阶内容。包含 executeAsModal、photoshopCore、photoshopAction、Imaging API、batchPlay、Action Reco
+- [[media__action-recording]] — 介绍 UXP 插件如何通过 action.recordAction 向 Photoshop 动作面板录制步骤。recordAction 接受 name/methodName 和 info 对象参数，回放时调用全局 JavaScript 函数
+- [[media__cpp-pluginsdk]] — 介绍 Photoshop C++ Plugin SDK 与 UXP 插件之间的双向通信机制。C++ 端使用 PIUXPSuite 的 SendUXPMessage/AddUXPMessageListener，UXP 端使用 messagin
+- [[media__displayunits]] — 说明 core.getDisplayConfiguration 返回值的单位差异：Windows 返回像素值，macOS 返回逻辑点（points）。通过示例对比 4K 显示器在不同平台和缩放设置下的 globalBounds、physic
+- [[media__eventcodes]] — Photoshop UXP 事件代码完整参考表，分为 Action Events 和 Core Events 两类。Action Events 用于 action.addNotificationListener，包含数百个文档操作事件；Co
+- [[media__executeasmodal]] — executeAsModal 详细文档，介绍 UXP 插件修改 Photoshop 状态所需的模态执行机制。涵盖 executionContext 的 isCancelled/reportProgress/hostControl 属性、su
+- [[media__imaging]] — Photoshop UXP Imaging API 文档，允许 JavaScript 直接操作图像像素数据。提供 getPixels/putPixels、getLayerMask/putLayerMask、getSelection/putS
+- [[media__photoshopaction]] — photoshopAction 模块提供 Photoshop 动作相关操作。包含 batchPlay/batchPlaySync 执行动作描述符、addNotificationListener/removeNotificationListe
+- [[media__photoshopcore]] — photoshopCore 模块提供 Photoshop 应用程序级别的专用命令。包含 executeAsModal、getDisplayConfiguration、performMenuCommand、showAlert、convertC
+- [[media__prototype]] — 介绍如何通过 JavaScript prototype 扩展 Photoshop UXP DOM 类。开发者可对 app.Photoshop、app.Document、app.Layer、app.ActionSet、app.Action 等
+- [[media__uxpscripting]] — Photoshop 23.5 起支持的 UXP 脚本功能说明，使用 .psjs 文件扩展名。介绍通过菜单、拖放、Action 等方式运行脚本，以及如何在 UXP Developer Tool 中设置断点进行调试。
+- [[modules__constants]] — Photoshop UXP 常量模块，包含所有枚举类型定义。涵盖 BlendMode、LayerKind、DocumentMode、ChangeMode、ResampleMethod、InterpolationMethod、SaveOpti
+- [[modules__types__applyimagetypes]] — ApplyImageTypes 定义用于 Layer.applyImage 操作的类型别名。包含 ApplyImageChannelType（支持 ComponentChannel、AlphaChannel、RGB、CMYK、LAB、SEL
+- [[modules__types__calculationstypes]] — CalculationsTypes 定义用于 Document.calculations 操作的类型别名。包含 CalculationsChannelType（支持 ComponentChannel、AlphaChannel、GRAY、TR
+- [[modules__types__documenttypes]] — DocumentTypes 定义文档相关类型接口。包含 DocumentCreateOptions 接口，用于 Photoshop.createDocument 方法的参数类型定义。
+- [[modules__types__generaltypes]] — GeneralTypes 定义通用类型接口。包含 Dimensions（尺寸）、Position（坐标位置）和 SimpleBounds（简单边界矩形）三个通用接口，在多个 DOM 方法中共享使用。
+- [[modules__types__layercomptypes]] — LayerCompTypes 定义图层合并相关类型接口。包含 LayerCompCreateOptions（创建图层合并选项）和 LayerCompRecaptureOptions（重新捕获选项）两个接口。
+- [[modules__types__layertypes]] — LayerTypes 定义图层创建相关类型接口。包含 GroupLayerCreateOptions、PixelLayerCreateOptions、TextLayerCreateOptions 三个接口，以及将三者合并的 LayerCre
+- [[modules__types__texttypes]] — TextTypes 定义文本相关类型接口。包含 HyphenationProperties（断字属性）和 JustificationProperties（对齐属性）两个接口，用于文本段落样式配置。
+- [[objects]] — Photoshop UXP 对象类型索引页，定义用于 DOM 方法的对象字面量类型。包含 Bounds、ConversionOptions、CreateOptions、GenerativeOptions、SaveOptions 等多类对象定
+- [[objects__bounds]] — Bounds 对象定义一个矩形区域。包含可读写的 left、right、top、bottom 四个坐标属性，以及只读的 width、height 计算属性和 typename 属性。
+- [[objects__conversionoptions]] — Conversion Options 索引页，列出用于 Document.changeMode 的转换选项对象。包含 BitmapConversionOptions（位图转换）和 IndexedConversionOptions（索引色转换
+- [[objects__conversionoptions__bitmapconversionoptions]] — BitmapConversionOptions 定义将图像转换为位图模式的选项。包含 method（转换方法）、resolution（输出分辨率）、angle、frequency、shape、patternName 等属性，用于 Docum
+- [[objects__conversionoptions__indexedconversionoptions]] — IndexedConversionOptions 定义将 RGB 图像转换为索引色模式的选项。包含 palette（色板类型）、colors（色板颜色数）、dither（抖动类型）、transparency、forced、matte、pre
+- [[objects__coremodulesobjects]] — Core Modules Options 索引页，列出 photoshopCore 函数的参数和返回类型对象。包含 BatchPlayCommandOptions、DisplayConfigurationOptions、ExecutionC
+- [[objects__createoptions]] — Create Options 索引页，列出用于创建文档和图层的选项对象。包含 DocumentCreateOptions、GroupLayerCreateOptions、PixelLayerCreateOptions、TextLayerCr
+- [[objects__createoptions__documentcreateoptions]] — DocumentCreateOptions 定义创建新文档的选项对象。包含 name、width、height、resolution、mode、depth、fill、fillColor、profile、preset、presetJSON 等
+- [[objects__createoptions__grouplayercreateoptions]] — GroupLayerCreateOptions 定义创建图层组的选项对象。包含 name、blendMode、opacity、color、fromLayers（将现有图层放入组）、group 等属性，用于 Document.createLa
+- [[objects__createoptions__layercompcreateoptions]] — LayerCompCreateOptions 定义创建图层合并的选项对象。包含 name、comment、visibility（记录可见性）、position（记录位置）、appearance（记录效果）、childComp 等属性，用于 
+- [[objects__createoptions__pixellayercreateoptions]] — PixelLayerCreateOptions 定义创建像素图层的选项对象。包含 name、blendMode、opacity、color、fillNeutral（是否用中性色填充）、group 等属性，用于 Document.create
+- [[objects__createoptions__textlayercreateoptions]] — TextLayerCreateOptions 定义创建文本图层的选项对象。包含 name、contents（文本内容）、fontSize、fontName、position（插入坐标）、textColor、blendMode、opacity
+- [[objects__generativeoptions]] — Generative Options 索引页，列出用于生成式/AI 功能的选项对象。目前包含 GenerativeUpscaleOptions，用于 Document.generativeUpscale 方法的 AI 超分辨率放大功能。
+- [[objects__generativeoptions__generativeupscaleoptions]] — GenerativeUpscaleOptions 定义 AI 超分辨率放大的选项对象。包含 scale 属性（必须为 2 或 4），用于 Document.generativeUpscale 方法；目前 Firefly 模型仅支持 scal
+- [[objects__options__applyimageoptions]]
+- [[objects__options__applyimagesource]]
+- [[objects__options__batchplaycommandoptions]]
+- [[objects__options__calculationsoptions]]
+- [[objects__options__calculationssource]]
+- [[objects__options__colorpickeroption]]
+- [[objects__options__displayconfigurationoptions]]
+- [[objects__options__executioncontext]]
+- [[objects__options__historystateinfo]]
+- [[objects__options__hyphenationproperties]]
+- [[objects__options__justificationproperties]]
+- [[objects__options__layercomprecaptureoptions]]
+- [[objects__options__position]]
+- [[objects__options__resumehistorysuspensionoptions]]
+- [[objects__otherobjects]]
+- [[objects__returnobjects]]
+- [[objects__returnobjects__cpuinfo]]
+- [[objects__returnobjects__dimensions]]
+- [[objects__returnobjects__displayconfiguration]]
+- [[objects__returnobjects__executeasmodaloptions]]
+- [[objects__returnobjects__gpuinfo]]
+- [[objects__returnobjects__historysuspension]]
+- [[objects__returnobjects__opencldeviceinfo]]
+- [[objects__returnobjects__opengldeviceinfo]]
+- [[objects__returnobjects__simplebounds]]
+- [[objects__saveoptions]]
+- [[objects__saveoptions__bmpsaveoptions]]
+- [[objects__saveoptions__gifsaveoptions]]
+- [[objects__saveoptions__jpegsaveoptions]]
+- [[objects__saveoptions__photoshopsaveoptions]]
+- [[objects__saveoptions__pngsaveoptions]]
+- [[objects__tool]]
+
+## UXP API 参考 (`uxp-api/`)
+
+共 309 个页面
+
+- [[changelog3P]]
+- [[known-issues]]
+- [[reference-css]]
+- [[reference-css__General]]
+- [[reference-css__General__calc]]
+- [[reference-css__General__units]]
+- [[reference-css__General__variables]]
+- [[reference-css__Media%20Queries]]
+- [[reference-css__Media%20Queries__height]]
+- [[reference-css__Media%20Queries__prefers-color-scheme]]
+- [[reference-css__Media%20Queries__width]]
+- [[reference-css__Pseudo-classes]]
+- [[reference-css__Pseudo-classes__active]]
+- [[reference-css__Pseudo-classes__checked]]
+- [[reference-css__Pseudo-classes__defined]]
+- [[reference-css__Pseudo-classes__disabled]]
+- [[reference-css__Pseudo-classes__empty]]
+- [[reference-css__Pseudo-classes__enabled]]
+- [[reference-css__Pseudo-classes__first-child]]
+- [[reference-css__Pseudo-classes__focus]]
+- [[reference-css__Pseudo-classes__hover]]
+- [[reference-css__Pseudo-classes__last-child]]
+- [[reference-css__Pseudo-classes__nth-child]]
+- [[reference-css__Pseudo-classes__nth-last-child]]
+- [[reference-css__Pseudo-classes__nth-last-of-type]]
+- [[reference-css__Pseudo-classes__nth-of-type]]
+- [[reference-css__Pseudo-classes__only-child]]
+- [[reference-css__Pseudo-classes__root]]
+- [[reference-css__Pseudo-elements]]
+- [[reference-css__Pseudo-elements__after]]
+- [[reference-css__Pseudo-elements__before]]
+- [[reference-css__Selectors]]
+- [[reference-css__Selectors__Adjacent%20Sibling%20combinator]]
+- [[reference-css__Selectors__Attribute%20selector]]
+- [[reference-css__Selectors__Child%20combinator]]
+- [[reference-css__Selectors__Class%20selector]]
+- [[reference-css__Selectors__Descendant%20combinator]]
+- [[reference-css__Selectors__Identifier%20selector]]
+- [[reference-css__Selectors__Type%20selector]]
+- [[reference-css__Selectors__Universal%20selector]]
+- [[reference-css__Styles]]
+- [[reference-css__Styles__align-content]]
+- [[reference-css__Styles__align-items]]
+- [[reference-css__Styles__align-self]]
+- [[reference-css__Styles__background-attachment]]
+- [[reference-css__Styles__background-color]]
+- [[reference-css__Styles__background-image]]
+- [[reference-css__Styles__background-repeat]]
+- [[reference-css__Styles__background-size]]
+- [[reference-css__Styles__background]]
+- [[reference-css__Styles__border-bottom-color]]
+- [[reference-css__Styles__border-bottom-left-radius]]
+- [[reference-css__Styles__border-bottom-right-radius]]
+- [[reference-css__Styles__border-bottom-style]]
+- [[reference-css__Styles__border-bottom-width]]
+- [[reference-css__Styles__border-bottom]]
+- [[reference-css__Styles__border-color]]
+- [[reference-css__Styles__border-left-color]]
+- [[reference-css__Styles__border-left-style]]
+- [[reference-css__Styles__border-left-width]]
+- [[reference-css__Styles__border-left]]
+- [[reference-css__Styles__border-radius]]
+- [[reference-css__Styles__border-right-color]]
+- [[reference-css__Styles__border-right-style]]
+- [[reference-css__Styles__border-right-width]]
+- [[reference-css__Styles__border-right]]
+- [[reference-css__Styles__border-style]]
+- [[reference-css__Styles__border-top-color]]
+- [[reference-css__Styles__border-top-left-radius]]
+- [[reference-css__Styles__border-top-style]]
+- [[reference-css__Styles__border-top-width]]
+- [[reference-css__Styles__border-top]]
+- [[reference-css__Styles__border-width]]
+- [[reference-css__Styles__bottom]]
+- [[reference-css__Styles__color]]
+- [[reference-css__Styles__display]]
+- [[reference-css__Styles__flex-basis]]
+- [[reference-css__Styles__flex-direction]]
+- [[reference-css__Styles__flex-grow]]
+- [[reference-css__Styles__flex-shrink]]
+- [[reference-css__Styles__flex-wrap]]
+- [[reference-css__Styles__flex]]
+- [[reference-css__Styles__font-family]]
+- [[reference-css__Styles__font-size]]
+- [[reference-css__Styles__font-style]]
+- [[reference-css__Styles__font-weight]]
+- [[reference-css__Styles__height]]
+- [[reference-css__Styles__justify-content]]
+- [[reference-css__Styles__left]]
+- [[reference-css__Styles__letter-spacing]]
+- [[reference-css__Styles__margin-bottom]]
+- [[reference-css__Styles__margin-left]]
+- [[reference-css__Styles__margin-right]]
+- [[reference-css__Styles__margin-top]]
+- [[reference-css__Styles__margin]]
+- [[reference-css__Styles__max-height]]
+- [[reference-css__Styles__max-width]]
+- [[reference-css__Styles__min-height]]
+- [[reference-css__Styles__min-width]]
+- [[reference-css__Styles__opacity]]
+- [[reference-css__Styles__overflow-x]]
+- [[reference-css__Styles__overflow-y]]
+- [[reference-css__Styles__overflow]]
+- [[reference-css__Styles__padding-bottom]]
+- [[reference-css__Styles__padding-left]]
+- [[reference-css__Styles__padding-top]]
+- [[reference-css__Styles__padding]]
+- [[reference-css__Styles__right]]
+- [[reference-css__Styles__text-align]]
+- [[reference-css__Styles__text-overflow]]
+- [[reference-css__Styles__top]]
+- [[reference-css__Styles__visibility]]
+- [[reference-css__Styles__white-space]]
+- [[reference-css__Styles__width]]
+- [[reference-html]]
+- [[reference-html__General]]
+- [[reference-html__General__Unsupported%20Attributes]]
+- [[reference-html__General__Unsupported%20Elements]]
+- [[reference-html__General__body]]
+- [[reference-html__General__head]]
+- [[reference-html__General__html]]
+- [[reference-html__General__link]]
+- [[reference-html__General__script]]
+- [[reference-html__General__style]]
+- [[reference-html__Hierarchy]]
+- [[reference-html__Hierarchy__footer]]
+- [[reference-html__Hierarchy__h1]]
+- [[reference-html__Hierarchy__h2]]
+- [[reference-html__Hierarchy__h3]]
+- [[reference-html__Hierarchy__h4]]
+- [[reference-html__Hierarchy__h5]]
+- [[reference-html__Hierarchy__h6]]
+- [[reference-html__Hierarchy__hr]]
+- [[reference-js]]
+- [[reference-js__Global%20Members]]
+- [[reference-js__Global%20Members__Crypto]]
+- [[reference-js__Global%20Members__Data%20Storage]]
+- [[reference-js__Global%20Members__Data%20Storage__LocalStorage]]
+- [[reference-js__Global%20Members__Data%20Storage__SessionStorage]]
+- [[reference-js__Global%20Members__Data%20Transfers]]
+- [[reference-js__Global%20Members__Data%20Transfers__Blob]]
+- [[reference-js__Global%20Members__Data%20Transfers__Clipboard]]
+- [[reference-js__Global%20Members__Data%20Transfers__FormData]]
+- [[reference-js__Global%20Members__Data%20Transfers__Headers]]
+- [[reference-js__Global%20Members__Data%20Transfers__Request]]
+- [[reference-js__Global%20Members__Data%20Transfers__Response]]
+- [[reference-js__Global%20Members__Data%20Transfers__WebSocket]]
+- [[reference-js__Global%20Members__Data%20Transfers__XMLHttpRequest]]
+- [[reference-js__Global%20Members__Data%20Transfers__fetch]]
+- [[reference-js__Global%20Members__HTML%20DOM]]
+- [[reference-js__Global%20Members__HTML%20DOM__AbortController]]
+- [[reference-js__Global%20Members__HTML%20DOM__AbortSignal]]
+- [[reference-js__Global%20Members__HTML%20DOM__Attr]]
+- [[reference-js__Global%20Members__HTML%20DOM__CanvasGradient]]
+- [[reference-js__Global%20Members__HTML%20DOM__CanvasRenderingContext2D]]
+- [[reference-js__Global%20Members__HTML%20DOM__CharacterData]]
+- [[reference-js__Global%20Members__HTML%20DOM__ClassList]]
+- [[reference-js__Global%20Members__HTML%20DOM__Comment]]
+- [[reference-js__Global%20Members__HTML%20DOM__CustomElementRegistry]]
+- [[reference-js__Global%20Members__HTML%20DOM__DOMTokenList]]
+- [[reference-js__Global%20Members__HTML%20DOM__Document]]
+- [[reference-js__Global%20Members__HTML%20DOM__DocumentFragment]]
+- [[reference-js__Global%20Members__HTML%20DOM__Element]]
+- [[reference-js__Global%20Members__HTML%20DOM__HTMLCollection]]
+- [[reference-js__Global%20Members__HTML%20DOM__IntersectionObserver]]
+- [[reference-js__Global%20Members__HTML%20DOM__IntersectionObserverEntry]]
+- [[reference-js__Global%20Members__HTML%20DOM__NamedNodeMap]]
+- [[reference-js__Global%20Members__HTML%20DOM__Node]]
+- [[reference-js__Global%20Members__HTML%20DOM__NodeFilter]]
+- [[reference-js__Global%20Members__HTML%20DOM__NodeList]]
+- [[reference-js__Global%20Members__HTML%20DOM__Path2D]]
+- [[reference-js__Global%20Members__HTML%20DOM__ResizeObserver]]
+- [[reference-js__Global%20Members__HTML%20DOM__ResizeObserverEntry]]
+- [[reference-js__Global%20Members__HTML%20DOM__ResizeObserverSize]]
+- [[reference-js__Global%20Members__HTML%20DOM__ShadowRoot]]
+- [[reference-js__Global%20Members__HTML%20DOM__Text]]
+- [[reference-js__Global%20Members__HTML%20DOM__TreeWalker]]
+- [[reference-js__Global%20Members__HTML%20DOM__alert]]
+- [[reference-js__Global%20Members__HTML%20DOM__confirm]]
+- [[reference-js__Global%20Members__HTML%20DOM__getComputedStyle]]
+- [[reference-js__Global%20Members__HTML%20DOM__prompt]]
+- [[reference-js__Global%20Members__HTML%20Elements]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLAnchorElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLBodyElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLButtonElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLCanvasElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLDialogElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLHeadElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLHtmlElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLImageElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLInputElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLLabelElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLLinkElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLMenuElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLMenuItemElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLOptionElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLProgressElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLScriptElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLSelectElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLSlotElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLStyleElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLTemplateElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLTextAreaElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLVideoElement]]
+- [[reference-js__Global%20Members__HTML%20Elements__HTMLWebViewElement]]
+- [[reference-js__Global%20Members__HTML%20Events]]
+- [[reference-js__Global%20Members__HTML%20Events__BaseUIEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__CloseEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__DragEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__ErrorEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__Event]]
+- [[reference-js__Global%20Members__HTML%20Events__EventTarget]]
+- [[reference-js__Global%20Members__HTML%20Events__GestureEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__KeyboardEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__MessageEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__PointerEvent]]
+- [[reference-js__Global%20Members__HTML%20Events__ProgressEvent]]
+- [[reference-js__Global%20Members__ImageBlob]]
+- [[reference-js__Global%20Members__Path]]
+- [[reference-js__Global%20Members__Streams]]
+- [[reference-js__Global%20Members__Streams__CountQueuingStrategy]]
+- [[reference-js__Global%20Members__Streams__ReadableStream]]
+- [[reference-js__Global%20Members__Streams__ReadableStreamDefaultController]]
+- [[reference-js__Global%20Members__Streams__ReadableStreamDefaultReader]]
+- [[reference-js__Global%20Members__Streams__TransformStream]]
+- [[reference-js__Global%20Members__Streams__TransformStreamDefaultController]]
+- [[reference-js__Global%20Members__Streams__WritableStream]]
+- [[reference-js__Global%20Members__Streams__WritableStreamDefaultController]]
+- [[reference-js__Global%20Members__Streams__WritableStreamDefaultWriter]]
+- [[reference-js__Modules]]
+- [[reference-js__Modules__fs]]
+- [[reference-js__Modules__os]]
+- [[reference-js__Modules__os__OS]]
+- [[reference-js__Modules__uxp]]
+- [[reference-js__Modules__uxp__Entry%20Points]]
+- [[reference-js__Modules__uxp__Entry%20Points__EntryPoints]]
+- [[reference-js__Modules__uxp__Entry%20Points__EntryPointsError]]
+- [[reference-js__Modules__uxp__Entry%20Points__UxpCommandInfo]]
+- [[reference-js__Modules__uxp__Entry%20Points__UxpMenuItem]]
+- [[reference-js__Modules__uxp__Entry%20Points__UxpMenuItems]]
+- [[reference-js__Modules__uxp__Entry%20Points__UxpPanelInfo]]
+- [[reference-js__Modules__uxp__Entry%20Points__UxpPluginInfo]]
+- [[reference-js__Modules__uxp__Host%20Information]]
+- [[reference-js__Modules__uxp__Host%20Information__Host]]
+- [[reference-js__Modules__uxp__Key-Value%20Storage]]
+- [[reference-js__Modules__uxp__Key-Value%20Storage__SecureStorage]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__Entry]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__EntryMetadata]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__File]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__FileSystemProvider]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__Folder]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__domains]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__errors]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__fileTypes]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__formats]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__localFileSystem]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__modes]]
+- [[reference-js__Modules__uxp__Persistent%20File%20Storage__types]]
+- [[reference-js__Modules__uxp__Plugin%20Manager]]
+- [[reference-js__Modules__uxp__Plugin%20Manager__Plugin]]
+- [[reference-js__Modules__uxp__Plugin%20Manager__PluginManager]]
+- [[reference-js__Modules__uxp__Plugin%20Manager__Script]]
+- [[reference-js__Modules__uxp__User%20Information]]
+- [[reference-js__Modules__uxp__Versions]]
+- [[reference-js__Modules__uxp__Versions__Versions]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPConst]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPDateTime]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPFile]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPFileInfo]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPIterator]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPMeta]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPPacketInfo]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPProperty]]
+- [[reference-js__Modules__uxp__XMP__XMP%20Classes__XMPUtils]]
+- [[reference-js__Modules__uxp__XMP__getting-started]]
+- [[reference-js__Modules__uxp__shell]]
+- [[reference-js__Modules__uxp__shell__Shell]]
+- [[reference-spectrum]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Typography]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Typography__sp-body]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Typography__sp-detail]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Typography__sp-heading]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Typography__sp-label]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-action-button]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-button]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-checkbox]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-divider]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-dropdown]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-icon]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-link]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-menu-item]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-menu]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-progressbar]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-radio-group]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-radio]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-slider]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-textarea]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__User%20Interface__sp-textfield]]
+- [[reference-spectrum__Spectrum%20UXP%20Widgets__Using%20with%20React]]
+- [[reference-spectrum__Spectrum%20to%20SWC%20Mapping]]
+- [[reference-spectrum__faqs]]
+- [[reference-spectrum__swc]]
+- [[versions3P]]
+
+## UXP 脚本 (`scripting/`)
+
+共 5 个页面
+
+- [[getting-started]] — UXP 脚本快速入门：创建 .psjs 文件，通过 File > Scripts > Browse 或拖拽方式运行，使用 UXP Developer Tool（UDT 1.6+）调试脚本。三步即可运行第一个脚本。
+- [[how-it-works]] — UXP 脚本运行机制详解：ExecutionContext 提供脚本生命周期控制（isCancelled、hostControl 历史状态挂起/恢复、自动关闭文档）；脚本支持 Global Await；UI 只能是 Dialog（模态）；权
+- [[reference]] — UXP 脚本 API 完整参考：script 模块（require('uxp').script）、ExecutionContext 属性（isCancelled/hostControl）、hostControl 方法（suspendHist
+- [[samples]] — UXP 脚本实用代码示例集：创建新图层、访问本地文件系统（getTemporaryFolder）、文件选择器保存文件、读写剪贴板、创建 Dialog UI（简单版和带 Done 按钮版）、访问已安装字体。
+
+## 插件 UI 设计 (`design/`)
+
+共 7 个页面
+
+- [[user-interface]] — UXP 可用的 Spectrum 组件列表：Action Button、Button、Checkbox、Divider、Link、Picker、Radio Button、Slider、Text Field、Tooltip、Typograph
+- [[ux-patterns]] — UX 模式导航页：包含四个子主题——Designing for Photoshop、Branding、Messaging、Onboarding。强调 UX 要求（必须遵守才能通过 Adobe 审核）和最佳实践的区别。
+- [[ux-patterns__Designingforphotoshop]] — Photoshop 插件设计详细规范：Panel（非阻塞）和 Dialog（阻塞）界面的尺寸规格、Plugin Launch Pad 展示要求、四种主题适配指南、图标设计规范（单色、主题对比度、按钮状态）、最佳实践（最大宽度、嵌入对象、上下
+- [[ux-patterns__branding]] — 插件品牌设计指南：在首次使用时（入驿/登录页）展示插件 Logo 帮助用户识别；通过品牌配色定制 UI 以区分其他插件。附示例图。
+- [[ux-patterns__messaging]] — 插件消息反馈设计指南：五种场景的要求和最佳实践——Alert（错误提示）、Success（成功提示）、Output（输出展示）、Permission Dialog（破坏性操作确认）、Loaders/Progress Indicators（进
+- [[ux-patterns__onboarding]] — 插件入驿设计指南：通过视觉/GIF 示例帮助用户快速上手，涵盖四个关键点——插件交互演示、登录/注册引导、API Key 获取说明、帮助文档入口。
+
+## Spectrum Web Components (`spectrum-wc/`)
+
+共 16 个页面
+
+- [[spectrum-web-components__components__asset]] — When looking to leverage the  Asset` base class as a type and/or for extension purposes, do so via:
+- [[spectrum-web-components__components__color-field]] — < sp-color-field   quiet   value   =  \
+- [[spectrum-web-components__components__dialog-wrapper]] — The dialog wrapper consists of several key parts:
+- [[spectrum-web-components__components__dialog]] — Note: the `sp-dialog` element is a component that is used to create a dialog layout. For modal and popover behavior, it 
+- [[spectrum-web-components__components__number-field]] — When looking to leverage the  NumberField` base class as a type and/or for extension purposes, do so via:
+- [[spectrum-web-components__components__overlay]] — <!-- Opening an overlay via a click interaction -->
+- [[spectrum-web-components__components__popover]] — When looking to leverage the  Popover` base class as a type and/or for extension purposes, do so via:
+- [[spectrum-web-components__components__progress-circle]] — When looking to leverage the  ProgressCircle` base class as a type and/or for extension purposes, do so via:
+- [[spectrum-web-components__components__radio]] — < sp-radio   value   =  \
+- [[spectrum-web-components__components__sidenav-item]] — </ sp-sidenav  >        Multi-level     To create a multi-level navigation, set the parent  <sp-sidenav>` to `variant=\
+- [[spectrum-web-components__components__slider]] — When leveraging the  editable` attribute, the `@spectrum-web-components/number-field/sp-number-field.js` dependency will
+- [[spectrum-web-components__components__tag]] — When looking to leverage the  Tag` base class as a type and/or for extension purposes, do so via:
+- [[spectrum-web-components__components__top-nav]] — Refer to the  Spectrum Design System documentation  for visual design guidelines and the  application frame patterns  fo
+- [[spectrum-web-components__tools__language-resolution]] — class   LocalizedGreeting   extends   LitElement   {
+- [[spectrum-web-components__tools__styles]] — **For most applications**, we recommend using `<sp-theme>` rather than directly importing these CSS files. The theme ele
+- [[spectrum-web-components__tools__system-context-resolution]] — **Note**: This is a private Beta API and is subject to changes.
+
+## MDN JavaScript (`mdn-js/`)
+
+共 1355 个页面
+
+- [[JavaScript]] — **JavaScript** (**JS**) is a lightweight interpreted (or ) programming language with . While it is most well-known as th
+- [[JavaScript__Guide]] — The JavaScript Guide shows you how to use [JavaScript](/en-US/docs/Web/JavaScript) and gives an overview of the language
+- [[JavaScript__Guide__Closures]] — A **closure** is the combination of a function bundled together (enclosed) with references to its surrounding state (the
+- [[JavaScript__Guide__Control_flow_and_error_handling]] — JavaScript supports a compact set of statements, specifically
+- [[JavaScript__Guide__Data_structures]] — Programming languages all have built-in data structures, but these often differ from one language to another. This artic
+- [[JavaScript__Guide__Enumerability_and_ownership_of_properties]] — Every property in JavaScript objects can be classified by three factors:
+- [[JavaScript__Guide__Equality_comparisons_and_sameness]] — JavaScript provides three different value-comparison operations:
+- [[JavaScript__Guide__Expressions_and_operators]] — This chapter describes JavaScript's expressions and operators, including assignment, comparison, arithmetic, bitwise, lo
+- [[JavaScript__Guide__Functions]] — Functions are one of the fundamental building blocks in JavaScript. A function in JavaScript is similar to a procedure—a
+- [[JavaScript__Guide__Grammar_and_types]] — This chapter discusses JavaScript's basic grammar, variable declarations, data types and literals.
+- [[JavaScript__Guide__Indexed_collections]] — This chapter introduces collections of data which are ordered by an index value. This includes arrays and array-like con
+- [[JavaScript__Guide__Inheritance_and_the_prototype_chain]] — In programming, _inheritance_ refers to passing down characteristics from a parent to a child so that a new piece of cod
+- [[JavaScript__Guide__Internationalization]] — The  object is the namespace for the ECMAScript Internationalization API, which provides a wide range of locale- and cul
+- [[JavaScript__Guide__Introduction]] — This chapter introduces JavaScript and discusses some of its fundamental concepts.
+- [[JavaScript__Guide__Iterators_and_generators]] — Iterators and Generators bring the concept of iteration directly into the core language and provide a mechanism for cust
+- [[JavaScript__Guide__Keyed_collections]] — This chapter introduces collections of data which are indexed by a key; `Map` and `Set` objects contain elements which a
+- [[JavaScript__Guide__Language_overview]] — JavaScript is a multi-paradigm, dynamic language with types and operators, standard built-in objects, and methods. Its s
+- [[JavaScript__Guide__Loops_and_iteration]] — Loops offer a quick and easy way to do something repeatedly. This
+- [[JavaScript__Guide__Memory_management]] — Low-level languages like C, have manual memory management primitives such as [`malloc()`](https://pubs.opengroup.org/onl
+- [[JavaScript__Guide__Meta_programming]] — The  and  objects allow you to intercept and define custom behavior for fundamental language operations (e.g., property 
+- [[JavaScript__Guide__Modules]] — This guide gives you all you need to get started with JavaScript module syntax.
+- [[JavaScript__Guide__Numbers_and_strings]] — This chapter introduces the two most fundamental data types in JavaScript: numbers and strings. We will introduce their 
+- [[JavaScript__Guide__Regular_expressions]] — Regular expressions are patterns used to match character combinations in strings.
+- [[JavaScript__Guide__Regular_expressions__Assertions]] — Assertions include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicati
+- [[JavaScript__Guide__Regular_expressions__Character_classes]] — Character classes distinguish kinds of characters such as, for example, distinguishing between letters and digits.
+- [[JavaScript__Guide__Regular_expressions__Cheatsheet]] — This page provides an overall cheat sheet of all the capabilities of `RegExp` syntax by aggregating the content of the a
+- [[JavaScript__Guide__Regular_expressions__Groups_and_backreferences]] — Groups group multiple patterns as a whole, and capturing groups provide extra submatch information when using a regular 
+- [[JavaScript__Guide__Regular_expressions__Quantifiers]] — Quantifiers indicate numbers of characters or expressions to match.
+- [[JavaScript__Guide__Representing_dates_times]] — JavaScript does not have a date data type. However, you can use the  object and its methods to work with dates and times
+- [[JavaScript__Guide__Resource_management]] — This guide talks about how to do _resource management_ in JavaScript. Resource management is not exactly the same as [me
+- [[JavaScript__Guide__Typed_arrays]] — JavaScript typed arrays are array-like objects that provide a mechanism for reading and writing raw binary data in memor
+- [[JavaScript__Guide__Using_classes]] — JavaScript is a prototype-based language — an object's behaviors are specified by its own properties and its prototype's
+- [[JavaScript__Guide__Using_promises]] — A  is an object representing the eventual completion or failure of an asynchronous operation. Since most people are cons
+- [[JavaScript__Guide__Working_with_objects]] — JavaScript is designed on an object-based paradigm. An object is a collection of [properties](/en-US/docs/Glossary/Prope
+- [[JavaScript__Reference]] — The JavaScript reference serves as a repository of facts about the JavaScript language. The entire language is described
+- [[JavaScript__Reference__Classes]] — Classes are a template for creating objects. They encapsulate data with code to work on that data. Classes in JS are bui
+- [[JavaScript__Reference__Classes__Private_elements]] — **Private elements** are counterparts of the regular class elements which are public, including [class fields](/en-US/do
+- [[JavaScript__Reference__Classes__Public_class_fields]] — **Public fields** are writable, enumerable, and configurable properties defined on each class instance or class construc
+- [[JavaScript__Reference__Classes__Static_initialization_blocks]] — **Static initialization blocks** are declared within a . It contains statements to be evaluated during class initializat
+- [[JavaScript__Reference__Classes__constructor]] — The **`constructor`** method is a special method of a [class](/en-US/docs/Web/JavaScript/Reference/Classes) for creating
+- [[JavaScript__Reference__Classes__extends]] — The **`extends`** keyword is used in [class declarations](/en-US/docs/Web/JavaScript/Reference/Statements/class) or [cla
+- [[JavaScript__Reference__Classes__static]] — The **`static`** keyword defines a [static method or field](/en-US/docs/Web/JavaScript/Reference/Classes#static_methods_
+- [[JavaScript__Reference__Deprecated_and_obsolete_features]] — This page lists features of JavaScript that are deprecated (that is, still available but planned for removal) and obsole
+- [[JavaScript__Reference__Errors]] — Below, you'll find a list of errors which are thrown by JavaScript. These errors can be a helpful debugging aid, but the
+- [[JavaScript__Reference__Errors__Already_executing_generator]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Already_has_pragma]] — The JavaScript warning \
+- [[JavaScript__Reference__Errors__Arguments_not_allowed]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Array_sort_argument]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_await]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_break]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_continue]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_new_optional]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_optional_template]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_radix]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_regexp_flag]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_return]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_strict_arguments_eval]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception \
+- [[JavaScript__Reference__Errors__Bad_super_call]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Bad_super_prop]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__BigInt_division_by_zero]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__BigInt_negative_exponent]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__BigInt_not_serializable]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Builtin_ctor_no_new]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Called_on_incompatible_type]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_access_lexical_declaration_before_init]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_assign_to_property]] — The JavaScript strict mode exception \
+- [[JavaScript__Reference__Errors__Cant_be_converted_to_BigInt_because_it_isnt_an_integer]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_convert_BigInt_to_number]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_convert_x_to_BigInt]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_define_property_object_not_extensible]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_delete]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_delete_private_fields]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_redefine_property]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_set_prototype]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cant_use_nullish_coalescing_unparenthesized]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Class_ctor_no_new]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Constructor_cant_be_used_directly]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cyclic_object_value]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Cyclic_prototype]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Delete_in_strict_mode]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception \
+- [[JavaScript__Reference__Errors__Deprecated_caller_or_arguments_usage]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception
+- [[JavaScript__Reference__Errors__Deprecated_octal_escape_sequence]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Deprecated_octal_literal]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception \
+- [[JavaScript__Reference__Errors__Deprecated_source_map_pragma]] — The JavaScript warning \
+- [[JavaScript__Reference__Errors__Duplicate_parameter]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Duplicate_proto]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Either_be_both_static_or_non-static]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Form_must_be_one_of]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Function_label]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Get_set_missing_private]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Getter_no_arguments]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Getter_only]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception \
+- [[JavaScript__Reference__Errors__Hash_outside_class]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Identifier_after_number]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Illegal_character]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_BigInt_syntax]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_array_length]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_assignment_left-hand_side]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_const_assignment]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_date]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_derived_return]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Invalid_for-in_initializer]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception
+- [[JavaScript__Reference__Errors__Invalid_for-of_initializer]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__JSON_bad_parse]] — The JavaScript exceptions thrown by  occur when string failed
+- [[JavaScript__Reference__Errors__Key_not_weakly_held]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Label_not_found]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Malformed_URI]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_bracket_after_list]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_colon_after_property_id]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_curly_after_function_body]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_curly_after_property_list]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_formal_parameter]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_initializer_in_const]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_name_after_dot_operator]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_parenthesis_after_argument_list]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Missing_parenthesis_after_condition]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__More_arguments_needed]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Negative_repetition_count]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__No_non-null_object]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__No_properties]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__No_variable_name]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Non_configurable_array_element]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Not_a_constructor]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Not_a_function]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Not_a_valid_code_point]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Not_defined]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Parameter_after_rest_parameter]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Precision_range]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Private_double_initialization]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Private_setter_only]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Promise_any_all_rejected]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Property_access_denied]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Read-only]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception
+- [[JavaScript__Reference__Errors__Redeclared_parameter]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Reduce_of_empty_array_with_no_initial_value]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_backslash_at_end_of_pattern]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_character_class_escape_in_class_range]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_duplicate_capture_group_name]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_incomplete_quantifier]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_capture_group_name]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_char_in_class]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_class_set_operation]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_decimal_escape]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_group]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_identity_escape]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_named_capture_reference]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_property_name]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_range_in_character_class]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_invalid_unicode_escape]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_negated_char_class_with_strings]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_nothing_to_repeat]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_numbers_out_of_order_in_quantifier]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Regex_raw_bracket]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Requires_global_RegExp]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Reserved_identifier]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Rest_with_default]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Resulting_string_too_large]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Setter_one_argument]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Stmt_after_return]] — The JavaScript warning \
+- [[JavaScript__Reference__Errors__Strict_non_simple_params]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__String_literal_EOL]] — The JavaScript error \
+- [[JavaScript__Reference__Errors__Super_called_twice]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Super_not_called]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Too_much_recursion]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Undeclared_private_field_or_method]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Undeclared_var]] — The JavaScript [strict mode](/en-US/docs/Web/JavaScript/Reference/Strict_mode)-only exception \
+- [[JavaScript__Reference__Errors__Unexpected_token]] — The JavaScript exceptions \
+- [[JavaScript__Reference__Errors__Unexpected_type]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Unnamed_function_statement]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__Unparenthesized_unary_expr_lhs_exponentiation]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__await_yield_in_parameter]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__import_decl_module_top_level]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__in_operator_no_object]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__invalid_right_hand_side_instanceof_operand]] — The JavaScript exception \
+- [[JavaScript__Reference__Errors__is_not_iterable]] — The JavaScript exception \
+- [[JavaScript__Reference__Execution_model]] — This page introduces the basic infrastructure of the JavaScript runtime environment. The model is largely theoretical an
+- [[JavaScript__Reference__Functions]] — Generally speaking, a function is a \
+- [[JavaScript__Reference__Functions__Arrow_functions]] — An **arrow function expression** is a compact alternative to a traditional [function expression](/en-US/docs/Web/JavaScr
+- [[JavaScript__Reference__Functions__Default_parameters]] — **Default function parameters** allow named parameters to be initialized with default values if no value or `undefined` 
+- [[JavaScript__Reference__Functions__Method_definitions]] — **Method definition** is a shorter syntax for defining a function property in an object initializer. It can also be used
+- [[JavaScript__Reference__Functions__arguments]] — **`arguments`** is an array-like object accessible inside [functions](/en-US/docs/Web/JavaScript/Guide/Functions) that c
+- [[JavaScript__Reference__Functions__arguments__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  objects implements the [iterable protocol](/en-US/docs/Web/JavaScript/Reference
+- [[JavaScript__Reference__Functions__arguments__callee]] — The **`arguments.callee`** data property contains the currently executing function that the arguments belong to.
+- [[JavaScript__Reference__Functions__arguments__length]] — The **`arguments.length`** data property contains the number of arguments passed to the function.
+- [[JavaScript__Reference__Functions__get]] — The **`get`** syntax binds an object property to a function that will be called when that property is looked up. It can 
+- [[JavaScript__Reference__Functions__rest_parameters]] — The **rest parameter** syntax allows a function to accept an indefinite number of arguments as an array, providing a way
+- [[JavaScript__Reference__Functions__set]] — The **`set`** syntax binds an object property to a function to be called when there is an attempt to set that property. 
+- [[JavaScript__Reference__Global_Objects]] — This chapter documents all of JavaScript's standard, built-in objects, including their methods and properties.
+- [[JavaScript__Reference__Global_Objects__AggregateError]] — The **`AggregateError`** object represents an error when several errors need to be wrapped in a single error. It is thro
+- [[JavaScript__Reference__Global_Objects__AggregateError__AggregateError]] — The **`AggregateError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__AggregateError__errors]] — The **`errors`** data property of an  instance contains an array representing the errors that were aggregated.
+- [[JavaScript__Reference__Global_Objects__Array]] — The **`Array`** object, as with arrays in other programming languages, enables [storing a collection of multiple items u
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer]] — The **`ArrayBuffer`** object is used to represent a generic raw binary data buffer.
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__ArrayBuffer]] — The **`ArrayBuffer()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__Symbol.species]] — The **`ArrayBuffer[Symbol.species]`** static accessor property returns the constructor used to construct return values f
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__byteLength]] — The **`byteLength`** accessor property of  instances returns the length (in bytes) of this array buffer.
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__detached]] — The **`detached`** accessor property of  instances returns a boolean indicating whether or not this buffer has been deta
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__isView]] — The **`ArrayBuffer.isView()`** static method determines whether the
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__maxByteLength]] — The **`maxByteLength`** accessor property of  instances returns the maximum length (in bytes) that this array buffer can
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__resizable]] — The **`resizable`** accessor property of  instances returns whether this array buffer can be resized or not.
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__resize]] — The **`resize()`** method of  instances resizes the `ArrayBuffer` to the specified size, in bytes.
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__slice]] — The **`slice()`** method of  instances returns a new `ArrayBuffer` whose contents are a copy of this `ArrayBuffer`'s byt
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__transfer]] — The **`transfer()`** method of  instances creates a new `ArrayBuffer` with the same byte content as this buffer, then de
+- [[JavaScript__Reference__Global_Objects__ArrayBuffer__transferToFixedLength]] — The **`transferToFixedLength()`** method of  instances creates a new non-resizable `ArrayBuffer` with the same byte cont
+- [[JavaScript__Reference__Global_Objects__Array__Array]] — The **`Array()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Array__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  instances implements the [iterable protocol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__Array__Symbol.species]] — The **`Array[Symbol.species]`** static accessor property returns the constructor used to construct return values from ar
+- [[JavaScript__Reference__Global_Objects__Array__Symbol.unscopables]] — The **`[Symbol.unscopables]`** data property of `Array.prototype` is shared by all  instances. It contains property name
+- [[JavaScript__Reference__Global_Objects__Array__at]] — The **`at()`** method of  instances takes an integer value and returns the item at that index, allowing for positive and
+- [[JavaScript__Reference__Global_Objects__Array__concat]] — The **`concat()`** method of  instances is used to merge two or more arrays.
+- [[JavaScript__Reference__Global_Objects__Array__copyWithin]] — The **`copyWithin()`** method of  instances shallow copies part of this array to another location in the same array and 
+- [[JavaScript__Reference__Global_Objects__Array__entries]] — The **`entries()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Obj
+- [[JavaScript__Reference__Global_Objects__Array__every]] — The **`every()`** method of  instances returns `false` if it finds an element in the array that does not satisfy the pro
+- [[JavaScript__Reference__Global_Objects__Array__fill]] — The **`fill()`** method of  instances changes all elements within a range of indices in an array to a static value. It r
+- [[JavaScript__Reference__Global_Objects__Array__filter]] — The **`filter()`** method of  instances creates a [shallow copy](/en-US/docs/Glossary/Shallow_copy) of a portion of a gi
+- [[JavaScript__Reference__Global_Objects__Array__find]] — The **`find()`** method of  instances returns the first element in the provided array that satisfies the provided testin
+- [[JavaScript__Reference__Global_Objects__Array__findIndex]] — The **`findIndex()`** method of  instances returns the index of the first element in an array that satisfies the provide
+- [[JavaScript__Reference__Global_Objects__Array__findLast]] — The **`findLast()`** method of  instances iterates the array in reverse order and returns the value of the first element
+- [[JavaScript__Reference__Global_Objects__Array__findLastIndex]] — The **`findLastIndex()`** method of  instances iterates the array in reverse order and returns the index of the first el
+- [[JavaScript__Reference__Global_Objects__Array__flat]] — The **`flat()`** method of  instances creates a new array with all sub-array
+- [[JavaScript__Reference__Global_Objects__Array__flatMap]] — The **`flatMap()`** method of  instances returns a new array formed by applying a given callback function to each elemen
+- [[JavaScript__Reference__Global_Objects__Array__forEach]] — The **`forEach()`** method of  instances executes a provided function once
+- [[JavaScript__Reference__Global_Objects__Array__from]] — The **`Array.from()`** static method creates a new, shallow-copied `Array` instance from an [iterable](/en-US/docs/Web/J
+- [[JavaScript__Reference__Global_Objects__Array__fromAsync]] — The **`Array.fromAsync()`** static method creates a new, shallow-copied `Array` instance from an [async iterable](/en-US
+- [[JavaScript__Reference__Global_Objects__Array__includes]] — The **`includes()`** method of  instances determines whether an array
+- [[JavaScript__Reference__Global_Objects__Array__indexOf]] — The **`indexOf()`** method of  instances returns the first index at which a
+- [[JavaScript__Reference__Global_Objects__Array__isArray]] — The **`Array.isArray()`** static method determines whether the passed value is an .
+- [[JavaScript__Reference__Global_Objects__Array__join]] — The **`join()`** method of  instances creates and
+- [[JavaScript__Reference__Global_Objects__Array__keys]] — The **`keys()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Object
+- [[JavaScript__Reference__Global_Objects__Array__lastIndexOf]] — The **`lastIndexOf()`** method of  instances returns the last index at which
+- [[JavaScript__Reference__Global_Objects__Array__length]] — The **`length`** data property of an  instance represents the number of elements in that array. The value is an unsigned
+- [[JavaScript__Reference__Global_Objects__Array__map]] — The **`map()`** method of  instances creates
+- [[JavaScript__Reference__Global_Objects__Array__of]] — The **`Array.of()`** static method creates a new `Array`
+- [[JavaScript__Reference__Global_Objects__Array__pop]] — The **`pop()`** method of  instances removes the **last**
+- [[JavaScript__Reference__Global_Objects__Array__push]] — The **`push()`** method of  instances adds the specified elements to the end of
+- [[JavaScript__Reference__Global_Objects__Array__reduce]] — The **`reduce()`** method of  instances executes a user-supplied \
+- [[JavaScript__Reference__Global_Objects__Array__reduceRight]] — The **`reduceRight()`** method of  instances applies a function against an accumulator and each value of the array (from
+- [[JavaScript__Reference__Global_Objects__Array__reverse]] — The **`reverse()`** method of  instances reverses an array _[in place](https://en.wikipedia.org/wiki/In-place_algorithm)
+- [[JavaScript__Reference__Global_Objects__Array__shift]] — The **`shift()`** method of  instances removes the **first**
+- [[JavaScript__Reference__Global_Objects__Array__slice]] — The **`slice()`** method of  instances returns a [shallow copy](/en-US/docs/Glossary/Shallow_copy) of a portion of
+- [[JavaScript__Reference__Global_Objects__Array__some]] — The **`some()`** method of  instances returns `true` if it finds an element in the array that satisfies the provided tes
+- [[JavaScript__Reference__Global_Objects__Array__sort]] — The **`sort()`** method of  instances sorts the elements of an array _[in place](https://en.wikipedia.org/wiki/In-place_
+- [[JavaScript__Reference__Global_Objects__Array__splice]] — The **`splice()`** method of  instances changes the contents of an array by
+- [[JavaScript__Reference__Global_Objects__Array__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string representing
+- [[JavaScript__Reference__Global_Objects__Array__toReversed]] — The **`toReversed()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#c
+- [[JavaScript__Reference__Global_Objects__Array__toSorted]] — The **`toSorted()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#cop
+- [[JavaScript__Reference__Global_Objects__Array__toSpliced]] — The **`toSpliced()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#co
+- [[JavaScript__Reference__Global_Objects__Array__toString]] — The **`toString()`** method of  instances returns a string representing the
+- [[JavaScript__Reference__Global_Objects__Array__unshift]] — The **`unshift()`** method of  instances adds the specified elements to the
+- [[JavaScript__Reference__Global_Objects__Array__values]] — The **`values()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Obje
+- [[JavaScript__Reference__Global_Objects__Array__with]] — The **`with()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#copying
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack]] — The **`AsyncDisposableStack`** object represents a stack of [async disposers](/en-US/docs/Web/JavaScript/Reference/State
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__AsyncDisposableStack]] — The **`AsyncDisposableStack()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__Symbol.asyncDispose]] — The **`[Symbol.asyncDispose]()`** method of  instances implements the _async disposable protocol_ and allows it to be di
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__adopt]] — The **`adopt()`** method of  instances registers a value that doesn't implement the async disposable protocol to the sta
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__defer]] — The **`defer()`** method of  instances takes a callback function to be called and awaited when the stack is disposed.
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__disposeAsync]] — The **`disposeAsync()`** method of  instances disposes this stack by calling all disposers registered to it in reverse o
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__disposed]] — The **`disposed`** accessor property of  instances returns a boolean indicating whether or not this `AsyncDisposableStac
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__move]] — The **`move()`** method of  instances creates a new `AsyncDisposableStack` instance that contains the same disposers as 
+- [[JavaScript__Reference__Global_Objects__AsyncDisposableStack__use]] — The **`use()`** method of  instances registers a value that implements the [async disposable protocol](/en-US/docs/Web/J
+- [[JavaScript__Reference__Global_Objects__AsyncFunction]] — The **`AsyncFunction`** object provides methods for [async functions](/en-US/docs/Web/JavaScript/Reference/Statements/as
+- [[JavaScript__Reference__Global_Objects__AsyncFunction__AsyncFunction]] — The **`AsyncFunction()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__AsyncGenerator]] — The **`AsyncGenerator`** object is returned by an  and it conforms to both the [async iterable protocol and the async it
+- [[JavaScript__Reference__Global_Objects__AsyncGeneratorFunction]] — The **`AsyncGeneratorFunction`** object provides methods for [async generator functions](/en-US/docs/Web/JavaScript/Refe
+- [[JavaScript__Reference__Global_Objects__AsyncGeneratorFunction__AsyncGeneratorFunction]] — The **`AsyncGeneratorFunction()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__AsyncGeneratorFunction__prototype]] — The **`prototype`** property of `AsyncGeneratorFunction.prototype` is shared by all async generator functions. Its value
+- [[JavaScript__Reference__Global_Objects__AsyncGenerator__next]] — The **`next()`** method of  instances returns the next value in the sequence.
+- [[JavaScript__Reference__Global_Objects__AsyncGenerator__return]] — The **`return()`** method of  instances acts as if a `return` statement is inserted in the generator's body at the curre
+- [[JavaScript__Reference__Global_Objects__AsyncGenerator__throw]] — The **`throw()`** method of  instances acts as if a `throw` statement is inserted in the generator's body at the current
+- [[JavaScript__Reference__Global_Objects__AsyncIterator]] — An **`AsyncIterator`** object is an object that conforms to the [async iterator protocol](/en-US/docs/Web/JavaScript/Ref
+- [[JavaScript__Reference__Global_Objects__AsyncIterator__Symbol.asyncDispose]] — The **`[Symbol.asyncDispose]()`** method of  instances implements the _async disposable protocol_ and allows it to be di
+- [[JavaScript__Reference__Global_Objects__AsyncIterator__Symbol.asyncIterator]] — The **`[Symbol.asyncIterator]()`** method of  instances implements the [async iterable protocol](/en-US/docs/Web/JavaScr
+- [[JavaScript__Reference__Global_Objects__Atomics]] — The **`Atomics`** namespace object contains static methods for carrying out atomic operations. They are used with  and  
+- [[JavaScript__Reference__Global_Objects__Atomics__add]] — The **`Atomics.add()`** static method adds a given value at a given position in the array, and returns the old value at 
+- [[JavaScript__Reference__Global_Objects__Atomics__and]] — The **`Atomics.and()`** static method computes a bitwise AND with a given value at a given position in the array, and re
+- [[JavaScript__Reference__Global_Objects__Atomics__compareExchange]] — The **`Atomics.compareExchange()`** static method exchanges a given replacement value at a given position in the array, 
+- [[JavaScript__Reference__Global_Objects__Atomics__exchange]] — The **`Atomics.exchange()`** static method exchanges a given value at a given position in the array, and returns the old
+- [[JavaScript__Reference__Global_Objects__Atomics__isLockFree]] — The **`Atomics.isLockFree()`** static method is used to determine whether the `Atomics` methods use locks or atomic hard
+- [[JavaScript__Reference__Global_Objects__Atomics__load]] — The **`Atomics.load()`** static method returns a value at a given position in the array. This atomic operation guarantee
+- [[JavaScript__Reference__Global_Objects__Atomics__notify]] — The **`Atomics.notify()`** static method notifies up some agents that are sleeping in the wait queue.
+- [[JavaScript__Reference__Global_Objects__Atomics__or]] — The **`Atomics.or()`** static method computes a bitwise OR with a given value at a given position in the array, and retu
+- [[JavaScript__Reference__Global_Objects__Atomics__pause]] — The **`Atomics.pause()`** static method provides a micro-wait primitive that hints to the CPU that the caller is spinnin
+- [[JavaScript__Reference__Global_Objects__Atomics__store]] — The **`Atomics.store()`** static method stores a given value at a given position in the array and returns that value. Th
+- [[JavaScript__Reference__Global_Objects__Atomics__sub]] — The **`Atomics.sub()`** static method subtracts a given value at a given position in the array, and returns the old valu
+- [[JavaScript__Reference__Global_Objects__Atomics__wait]] — The **`Atomics.wait()`** static method verifies that a shared memory location contains a given value and if so sleeps, a
+- [[JavaScript__Reference__Global_Objects__Atomics__waitAsync]] — The **`Atomics.waitAsync()`** static method verifies that a shared memory location contains a given value, immediately r
+- [[JavaScript__Reference__Global_Objects__Atomics__xor]] — The **`Atomics.xor()`** static method computes a bitwise XOR with a given value at a given position in the array, and re
+- [[JavaScript__Reference__Global_Objects__BigInt]] — **`BigInt`** values represent integer values which are [too high](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Nu
+- [[JavaScript__Reference__Global_Objects__BigInt64Array]] — The **`BigInt64Array`** typed array represents an array of 64-bit signed integers in the platform byte order. If control
+- [[JavaScript__Reference__Global_Objects__BigInt64Array__BigInt64Array]] — The **`BigInt64Array()`** constructor creates  objects. The contents are initialized to `0n` unless initialization data 
+- [[JavaScript__Reference__Global_Objects__BigInt__BigInt]] — The **`BigInt()`** function returns primitive values of type BigInt.
+- [[JavaScript__Reference__Global_Objects__BigInt__asIntN]] — The **`BigInt.asIntN()`** static method truncates a `BigInt` value to the given number of least significant bits and ret
+- [[JavaScript__Reference__Global_Objects__BigInt__asUintN]] — The **`BigInt.asUintN()`** static method truncates a `BigInt` value to the given number of least significant bits and re
+- [[JavaScript__Reference__Global_Objects__BigInt__toLocaleString]] — The **`toLocaleString()`** method of  values returns a string with a language-sensitive representation of this BigInt. I
+- [[JavaScript__Reference__Global_Objects__BigInt__toString]] — The **`toString()`** method of  values returns a string representing the specified  value. The trailing \
+- [[JavaScript__Reference__Global_Objects__BigInt__valueOf]] — The **`valueOf()`** method of  values returns the wrapped primitive value
+- [[JavaScript__Reference__Global_Objects__BigUint64Array]] — The **`BigUint64Array`** typed array represents an array of 64-bit unsigned integers in the platform byte order. If cont
+- [[JavaScript__Reference__Global_Objects__BigUint64Array__BigUint64Array]] — The **`BigUint64Array()`** constructor creates  objects. The contents are initialized to `0n` unless initialization data
+- [[JavaScript__Reference__Global_Objects__Boolean]] — **`Boolean`** values can be one of two values: `true` or `false`, representing the truth value of a logical proposition.
+- [[JavaScript__Reference__Global_Objects__Boolean__Boolean]] — The **`Boolean()`** constructor creates  objects. When called as a function, it returns primitive values of type Boolean
+- [[JavaScript__Reference__Global_Objects__Boolean__toString]] — The **`toString()`** method of  values returns a string representing the specified boolean value.
+- [[JavaScript__Reference__Global_Objects__Boolean__valueOf]] — The **`valueOf()`** method of  values returns the primitive value of a
+- [[JavaScript__Reference__Global_Objects__DataView]] — The **`DataView`** view provides a low-level interface for reading and writing multiple number types in a binary , witho
+- [[JavaScript__Reference__Global_Objects__DataView__DataView]] — The **`DataView()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__DataView__buffer]] — The **`buffer`** accessor property of  instances returns the  or  referenced by this view at construction time.
+- [[JavaScript__Reference__Global_Objects__DataView__byteLength]] — The **`byteLength`** accessor property of  instances returns the length (in bytes) of this view.
+- [[JavaScript__Reference__Global_Objects__DataView__byteOffset]] — The **`byteOffset`** accessor property of  instances returns the offset (in bytes) of this view from the start of its  o
+- [[JavaScript__Reference__Global_Objects__DataView__getBigInt64]] — The **`getBigInt64()`** method of  instances reads 8 bytes starting at the specified byte offset of this `DataView` and 
+- [[JavaScript__Reference__Global_Objects__DataView__getBigUint64]] — The **`getBigUint64()`** method of  instances reads 8 bytes starting at the specified byte offset of this `DataView` and
+- [[JavaScript__Reference__Global_Objects__DataView__getFloat16]] — The **`getFloat16()`** method of  instances reads 2 bytes starting at the specified byte offset of this `DataView` and i
+- [[JavaScript__Reference__Global_Objects__DataView__getFloat32]] — The **`getFloat32()`** method of  instances reads 4 bytes starting at the specified byte offset of this `DataView` and i
+- [[JavaScript__Reference__Global_Objects__DataView__getFloat64]] — The **`getFloat64()`** method of  instances reads 8 bytes starting at the specified byte offset of this `DataView` and i
+- [[JavaScript__Reference__Global_Objects__DataView__getInt16]] — The **`getInt16()`** method of  instances reads 2 bytes starting at the specified byte offset of this `DataView` and int
+- [[JavaScript__Reference__Global_Objects__DataView__getInt32]] — The **`getInt32()`** method of  instances reads 4 bytes starting at the specified byte offset of this `DataView` and int
+- [[JavaScript__Reference__Global_Objects__DataView__getInt8]] — The **`getInt8()`** method of  instances reads 1 byte at the specified byte offset of this `DataView` and interprets it 
+- [[JavaScript__Reference__Global_Objects__DataView__getUint16]] — The **`getUint16()`** method of  instances reads 2 bytes starting at the specified byte offset of this `DataView` and in
+- [[JavaScript__Reference__Global_Objects__DataView__getUint32]] — The **`getUint32()`** method of  instances reads 4 bytes starting at the specified byte offset of this `DataView` and in
+- [[JavaScript__Reference__Global_Objects__DataView__getUint8]] — The **`getUint8()`** method of  instances reads 1 byte at the specified byte offset of this `DataView` and interprets it
+- [[JavaScript__Reference__Global_Objects__DataView__setBigInt64]] — The **`setBigInt64()`** method of  instances takes a BigInt and stores it as a 64-bit signed integer in the 8 bytes star
+- [[JavaScript__Reference__Global_Objects__DataView__setBigUint64]] — The **`setBigUint64()`** method of  instances takes a BigInt and stores it as a 64-bit unsigned integer in the 8 bytes s
+- [[JavaScript__Reference__Global_Objects__DataView__setFloat16]] — The **`setFloat16()`** method of  instances takes a number and stores it as a 16-bit floating point number in the 2 byte
+- [[JavaScript__Reference__Global_Objects__DataView__setFloat32]] — The **`setFloat32()`** method of  instances takes a number and stores it as a 32-bit floating point number in the 4 byte
+- [[JavaScript__Reference__Global_Objects__DataView__setFloat64]] — The **`setFloat64()`** method of  instances takes a number and stores it as a 64-bit floating point number in the 8 byte
+- [[JavaScript__Reference__Global_Objects__DataView__setInt16]] — The **`setInt16()`** method of  instances takes a number and stores it as a 16-bit signed integer in the 2 bytes startin
+- [[JavaScript__Reference__Global_Objects__DataView__setInt32]] — The **`setInt32()`** method of  instances takes a number and stores it as a 32-bit signed integer in the 4 bytes startin
+- [[JavaScript__Reference__Global_Objects__DataView__setInt8]] — The **`setInt8()`** method of  instances takes a number and stores it as an 8-bit signed integer in the byte at the spec
+- [[JavaScript__Reference__Global_Objects__DataView__setUint16]] — The **`setUint16()`** method of  instances takes a number and stores it as a 16-bit unsigned integer in the 2 bytes star
+- [[JavaScript__Reference__Global_Objects__DataView__setUint32]] — The **`setUint32()`** method of  instances takes a number and stores it as a 32-bit unsigned integer in the 4 bytes star
+- [[JavaScript__Reference__Global_Objects__DataView__setUint8]] — The **`setUint8()`** method of  instances takes a number and stores it as an 8-bit unsigned integer in the byte at the s
+- [[JavaScript__Reference__Global_Objects__Date]] — JavaScript **`Date`** objects represent a single moment in time in a platform-independent format. `Date` objects encapsu
+- [[JavaScript__Reference__Global_Objects__Date__Date]] — The **`Date()`** constructor creates  objects. When called as a function, it returns a string representing the current t
+- [[JavaScript__Reference__Global_Objects__Date__Symbol.toPrimitive]] — The **`[Symbol.toPrimitive]()`** method of  instances returns a primitive value representing this date. It may either be
+- [[JavaScript__Reference__Global_Objects__Date__UTC]] — The **`Date.UTC()`** static method accepts parameters representing the date and time components similar to the  construc
+- [[JavaScript__Reference__Global_Objects__Date__getDate]] — The **`getDate()`** method of  instances returns the day of the month for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getDay]] — The **`getDay()`** method of  instances returns the day of the week for this date according to local time, where 0 repre
+- [[JavaScript__Reference__Global_Objects__Date__getFullYear]] — The **`getFullYear()`** method of  instances returns the year for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getHours]] — The **`getHours()`** method of  instances returns the hours for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getMilliseconds]] — The **`getMilliseconds()`** method of  instances returns the milliseconds for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getMinutes]] — The **`getMinutes()`** method of  instances returns the minutes for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getMonth]] — The **`getMonth()`** method of  instances returns the month for this date according to local time, as a zero-based value
+- [[JavaScript__Reference__Global_Objects__Date__getSeconds]] — The **`getSeconds()`** method of  instances returns the seconds for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__getTime]] — The **`getTime()`** method of  instances returns the number of milliseconds for this date since the [epoch](/en-US/docs/
+- [[JavaScript__Reference__Global_Objects__Date__getTimezoneOffset]] — The **`getTimezoneOffset()`** method of  instances returns the difference, in minutes, between this date as evaluated in
+- [[JavaScript__Reference__Global_Objects__Date__getUTCDate]] — The **`getUTCDate()`** method of  instances returns the day of the month for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getUTCDay]] — The **`getUTCDay()`** method of  instances returns the day of the week for this date according to universal time, where 
+- [[JavaScript__Reference__Global_Objects__Date__getUTCFullYear]] — The **`getUTCFullYear()`** method of  instances returns the year for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getUTCHours]] — The **`getUTCHours()`** method of  instances returns the hours for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getUTCMilliseconds]] — The **`getUTCMilliseconds()`** method of  instances returns the milliseconds for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getUTCMinutes]] — The **`getUTCMinutes()`** method of  instances returns the minutes for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getUTCMonth]] — The **`getUTCMonth()`** method of  instances returns the month for this date according to universal time, as a zero-base
+- [[JavaScript__Reference__Global_Objects__Date__getUTCSeconds]] — The **`getUTCSeconds()`** method of  instances returns the seconds in the specified date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__getYear]] — The **`getYear()`** method of  instances returns the year for this date according to local time. Because `getYear()` doe
+- [[JavaScript__Reference__Global_Objects__Date__now]] — The **`Date.now()`** static method returns the number of milliseconds elapsed since the [epoch](/en-US/docs/Web/JavaScri
+- [[JavaScript__Reference__Global_Objects__Date__parse]] — The **`Date.parse()`** static method parses a string representation of a date, and returns the date's [timestamp](/en-US
+- [[JavaScript__Reference__Global_Objects__Date__setDate]] — The **`setDate()`** method of  instances changes the day of the month for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__setFullYear]] — The **`setFullYear()`** method of  instances changes the year, month, and/or day of month for this date according to loc
+- [[JavaScript__Reference__Global_Objects__Date__setHours]] — The **`setHours()`** method of  instances changes the hours, minutes, seconds, and/or milliseconds for this date accordi
+- [[JavaScript__Reference__Global_Objects__Date__setMilliseconds]] — The **`setMilliseconds()`** method of  instances changes the milliseconds for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__setMinutes]] — The **`setMinutes()`** method of  instances changes the minutes for this date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__setMonth]] — The **`setMonth()`** method of  instances changes the month and/or day of the month for this date according to local tim
+- [[JavaScript__Reference__Global_Objects__Date__setSeconds]] — The **`setSeconds()`** method of  instances changes the seconds and/or milliseconds for this date according to local tim
+- [[JavaScript__Reference__Global_Objects__Date__setTime]] — The **`setTime()`** method of  instances changes the [timestamp](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Dat
+- [[JavaScript__Reference__Global_Objects__Date__setUTCDate]] — The **`setUTCDate()`** method of  instances changes the day of the month for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__setUTCFullYear]] — The **`setUTCFullYear()`** method of  instances changes the year for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__setUTCHours]] — The **`setUTCHours()`** method of  instances changes the hours, minutes, seconds, and/or milliseconds for this date acco
+- [[JavaScript__Reference__Global_Objects__Date__setUTCMilliseconds]] — The **`setUTCMilliseconds()`** method of  instances changes the milliseconds for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__setUTCMinutes]] — The **`setUTCMinutes()`** method of  instances changes the minutes for this date according to universal time.
+- [[JavaScript__Reference__Global_Objects__Date__setUTCMonth]] — The **`setUTCMonth()`** method of  instances changes the month and/or day of the month for this date according to univer
+- [[JavaScript__Reference__Global_Objects__Date__setUTCSeconds]] — The **`setUTCSeconds()`** method of  instances changes the seconds and/or milliseconds for this date according to univer
+- [[JavaScript__Reference__Global_Objects__Date__setYear]] — The **`setYear()`** method of  instances sets the year for a specified date according to local time.
+- [[JavaScript__Reference__Global_Objects__Date__toDateString]] — The **`toDateString()`** method of  instances returns a string representing the date portion of this date interpreted in
+- [[JavaScript__Reference__Global_Objects__Date__toISOString]] — The **`toISOString()`** method of  instances returns a string representing this date in the [date time string format](/e
+- [[JavaScript__Reference__Global_Objects__Date__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this date in the same ISO format as .
+- [[JavaScript__Reference__Global_Objects__Date__toLocaleDateString]] — The **`toLocaleDateString()`** method of  instances returns a string with a language-sensitive representation of the dat
+- [[JavaScript__Reference__Global_Objects__Date__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this date i
+- [[JavaScript__Reference__Global_Objects__Date__toLocaleTimeString]] — The **`toLocaleTimeString()`** method of  instances returns a string with a language-sensitive representation of the tim
+- [[JavaScript__Reference__Global_Objects__Date__toString]] — The **`toString()`** method of  instances returns a string representing this date interpreted in the local timezone.
+- [[JavaScript__Reference__Global_Objects__Date__toTemporalInstant]] — The **`toTemporalInstant()`** method of  instances returns a new  object with the same  value as this date's [timestamp]
+- [[JavaScript__Reference__Global_Objects__Date__toTimeString]] — The **`toTimeString()`** method of  instances returns a string representing the time portion of this date interpreted in
+- [[JavaScript__Reference__Global_Objects__Date__toUTCString]] — The **`toUTCString()`** method of  instances returns a string representing this date in the [RFC 7231](https://datatrack
+- [[JavaScript__Reference__Global_Objects__Date__valueOf]] — The **`valueOf()`** method of  instances returns the number of milliseconds for this date since the [epoch](/en-US/docs/
+- [[JavaScript__Reference__Global_Objects__DisposableStack]] — The **`DisposableStack`** object represents a stack of [disposers](/en-US/docs/Web/JavaScript/Reference/Statements/using
+- [[JavaScript__Reference__Global_Objects__DisposableStack__DisposableStack]] — The **`DisposableStack()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__DisposableStack__Symbol.dispose]] — The **`[Symbol.dispose]()`** method of  instances implements the _disposable protocol_ and allows it to be disposed when
+- [[JavaScript__Reference__Global_Objects__DisposableStack__adopt]] — The **`adopt()`** method of  instances registers a value that doesn't implement the disposable protocol to the stack by 
+- [[JavaScript__Reference__Global_Objects__DisposableStack__defer]] — The **`defer()`** method of  instances takes a callback function to be called when the stack is disposed.
+- [[JavaScript__Reference__Global_Objects__DisposableStack__dispose]] — The **`dispose()`** method of  instances disposes this stack by calling all disposers registered to it in reverse order 
+- [[JavaScript__Reference__Global_Objects__DisposableStack__disposed]] — The **`disposed`** accessor property of  instances returns a boolean indicating whether or not this `DisposableStack` ha
+- [[JavaScript__Reference__Global_Objects__DisposableStack__move]] — The **`move()`** method of  instances creates a new `DisposableStack` instance that contains the same disposers as this 
+- [[JavaScript__Reference__Global_Objects__DisposableStack__use]] — The **`use()`** method of  instances registers a value that implements the [disposable protocol](/en-US/docs/Web/JavaScr
+- [[JavaScript__Reference__Global_Objects__Error]] — **`Error`** objects are thrown when runtime errors occur. The `Error` object can also be used as a base object for user-
+- [[JavaScript__Reference__Global_Objects__Error__Error]] — The **`Error()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Error__captureStackTrace]] — The **`Error.captureStackTrace()`** static method installs stack trace information on a provided object as the [`stack`]
+- [[JavaScript__Reference__Global_Objects__Error__cause]] — The **`cause`** data property of an  instance indicates the specific original cause of the error.
+- [[JavaScript__Reference__Global_Objects__Error__columnNumber]] — The **`columnNumber`** data property of an  instance contains the column number in the line of the file that raised this
+- [[JavaScript__Reference__Global_Objects__Error__fileName]] — The **`fileName`** data property of an  instance contains the path to the file that raised this error.
+- [[JavaScript__Reference__Global_Objects__Error__isError]] — The **`Error.isError()`** static method determines whether the passed value is an .
+- [[JavaScript__Reference__Global_Objects__Error__lineNumber]] — The **`lineNumber`** data property of an  instance contains the line number in the file that raised this error.
+- [[JavaScript__Reference__Global_Objects__Error__message]] — The **`message`** data property of an  instance is a human-readable description of the error.
+- [[JavaScript__Reference__Global_Objects__Error__name]] — The **`name`** data property of `Error.prototype` is shared by all  instances. It represents the name for the type of er
+- [[JavaScript__Reference__Global_Objects__Error__stack]] — The non-standard **`stack`** property of an  instance offers a trace of which functions were called, in what order, from
+- [[JavaScript__Reference__Global_Objects__Error__stackTraceLimit]] — The **`Error.stackTraceLimit`** static data property indicates the maximum number of stack frames captured by the stack 
+- [[JavaScript__Reference__Global_Objects__Error__toString]] — The **`toString()`** method of  instances returns a string representing this error.
+- [[JavaScript__Reference__Global_Objects__EvalError]] — The **`EvalError`** object indicates an error regarding the global  function. This exception is not thrown by JavaScript
+- [[JavaScript__Reference__Global_Objects__EvalError__EvalError]] — The **`EvalError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__FinalizationRegistry]] — A **`FinalizationRegistry`** object lets you request a callback when a value is garbage-collected.
+- [[JavaScript__Reference__Global_Objects__FinalizationRegistry__FinalizationRegistry]] — The **`FinalizationRegistry()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__FinalizationRegistry__register]] — The **`register()`** method of  instances registers a value with this `FinalizationRegistry` so that if the value is gar
+- [[JavaScript__Reference__Global_Objects__FinalizationRegistry__unregister]] — The **`unregister()`** method of  instances unregisters a target value from this `FinalizationRegistry`.
+- [[JavaScript__Reference__Global_Objects__Float16Array]] — The **`Float16Array`** typed array represents an array of 16-bit floating point numbers in the platform byte order. If c
+- [[JavaScript__Reference__Global_Objects__Float16Array__Float16Array]] — The **`Float16Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is
+- [[JavaScript__Reference__Global_Objects__Float32Array]] — The **`Float32Array`** typed array represents an array of 32-bit floating point numbers in the platform byte order. If c
+- [[JavaScript__Reference__Global_Objects__Float32Array__Float32Array]] — The **`Float32Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is
+- [[JavaScript__Reference__Global_Objects__Float64Array]] — The **`Float64Array`** typed array represents an array of 64-bit floating point numbers in the platform byte order. If c
+- [[JavaScript__Reference__Global_Objects__Float64Array__Float64Array]] — The **`Float64Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is
+- [[JavaScript__Reference__Global_Objects__Function]] — The **`Function`** object provides methods for [functions](/en-US/docs/Web/JavaScript/Reference/Functions). In JavaScrip
+- [[JavaScript__Reference__Global_Objects__Function__Function]] — The **`Function()`** constructor creates  objects. Calling the constructor directly can create functions dynamically, bu
+- [[JavaScript__Reference__Global_Objects__Function__Symbol.hasInstance]] — The **`[Symbol.hasInstance]()`** method of  instances specifies the default procedure for determining if a constructor f
+- [[JavaScript__Reference__Global_Objects__Function__apply]] — The **`apply()`** method of  instances calls this function with a given `this` value, and `arguments` provided as an arr
+- [[JavaScript__Reference__Global_Objects__Function__arguments]] — The **`arguments`** accessor property of  instances returns the arguments passed to this function. For [strict](/en-US/d
+- [[JavaScript__Reference__Global_Objects__Function__bind]] — The **`bind()`** method of  instances creates a new function that, when called, calls this function with its `this` keyw
+- [[JavaScript__Reference__Global_Objects__Function__call]] — The **`call()`** method of  instances calls this function with a given `this` value and arguments provided individually.
+- [[JavaScript__Reference__Global_Objects__Function__caller]] — The **`caller`** accessor property of  instances returns the function that invoked this function. For [strict](/en-US/do
+- [[JavaScript__Reference__Global_Objects__Function__displayName]] — The optional **`displayName`** property of a  instance specifies the display name of the function.
+- [[JavaScript__Reference__Global_Objects__Function__length]] — The **`length`** data property of a  instance indicates the number of parameters expected by the function.
+- [[JavaScript__Reference__Global_Objects__Function__name]] — The **`name`** data property of a  instance indicates the function's name as specified when it was created, or it may be
+- [[JavaScript__Reference__Global_Objects__Function__prototype]] — The **`prototype`** data property of a  instance is used when the function is used as a constructor with the [`new`](/en
+- [[JavaScript__Reference__Global_Objects__Function__toString]] — The **`toString()`** method of  instances returns a string representing the source code of this function.
+- [[JavaScript__Reference__Global_Objects__Generator]] — The **`Generator`** object is returned by a  and it conforms to both the [iterable protocol](/en-US/docs/Web/JavaScript/
+- [[JavaScript__Reference__Global_Objects__GeneratorFunction]] — The **`GeneratorFunction`** object provides methods for [generator functions](/en-US/docs/Web/JavaScript/Reference/State
+- [[JavaScript__Reference__Global_Objects__GeneratorFunction__GeneratorFunction]] — The **`GeneratorFunction()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__GeneratorFunction__prototype]] — The **`prototype`** property of `GeneratorFunction.prototype` is shared by all generator functions. Its value is [`Gener
+- [[JavaScript__Reference__Global_Objects__Generator__next]] — The **`next()`** method of  instances returns an
+- [[JavaScript__Reference__Global_Objects__Generator__return]] — The **`return()`** method of  instances acts as if a `return` statement is inserted in the generator's body at the curre
+- [[JavaScript__Reference__Global_Objects__Generator__throw]] — The **`throw()`** method of  instances acts as if a `throw` statement is inserted in the generator's body at the current
+- [[JavaScript__Reference__Global_Objects__Infinity]] — The **`Infinity`** global property is a numeric value representing infinity.
+- [[JavaScript__Reference__Global_Objects__Int16Array]] — The **`Int16Array`** typed array represents an array of 16-bit signed integers in the platform byte order. If control ov
+- [[JavaScript__Reference__Global_Objects__Int16Array__Int16Array]] — The **`Int16Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is e
+- [[JavaScript__Reference__Global_Objects__Int32Array]] — The **`Int32Array`** typed array represents an array of 32-bit signed integers in the platform byte order. If control ov
+- [[JavaScript__Reference__Global_Objects__Int32Array__Int32Array]] — The **`Int32Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is e
+- [[JavaScript__Reference__Global_Objects__Int8Array]] — The **`Int8Array`** typed array represents an array of 8-bit signed integers. The contents are initialized to `0` unless
+- [[JavaScript__Reference__Global_Objects__Int8Array__Int8Array]] — The **`Int8Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is ex
+- [[JavaScript__Reference__Global_Objects__InternalError]] — The **`InternalError`** object indicates an error that occurred internally in the JavaScript engine.
+- [[JavaScript__Reference__Global_Objects__InternalError__InternalError]] — The **`InternalError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl]] — The **`Intl`** namespace object contains several constructors as well as functionality common to the internationalizatio
+- [[JavaScript__Reference__Global_Objects__Intl__Collator]] — The **`Intl.Collator`** object enables language-sensitive string comparison.
+- [[JavaScript__Reference__Global_Objects__Intl__Collator__Collator]] — The **`Intl.Collator()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__Collator__compare]] — The **`compare()`** method of  instances compares two
+- [[JavaScript__Reference__Global_Objects__Intl__Collator__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__Collator__supportedLocalesOf]] — The **`Intl.Collator.supportedLocalesOf()`** static method returns an array containing those of the provided locales tha
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat]] — The **`Intl.DateTimeFormat`** object enables language-sensitive date and time formatting.
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__DateTimeFormat]] — The **`Intl.DateTimeFormat()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__format]] — The **`format()`** method of  instances formats a date according to the locale and formatting options of this `Intl.Date
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__formatRange]] — The **`formatRange()`** method of  instances formats a
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__formatRangeToParts]] — The **`formatRangeToParts()`** method of  instances returns an array of objects representing each part of the formatted 
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__formatToParts]] — The **`formatToParts()`** method of  instances returns an array of objects representing each part of the formatted strin
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__DateTimeFormat__supportedLocalesOf]] — The **`Intl.DateTimeFormat.supportedLocalesOf()`** static method returns an array containing those of the provided local
+- [[JavaScript__Reference__Global_Objects__Intl__DisplayNames]] — The **`Intl.DisplayNames`** object enables the consistent translation of language, region and script display names.
+- [[JavaScript__Reference__Global_Objects__Intl__DisplayNames__DisplayNames]] — The **`Intl.DisplayNames()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__DisplayNames__of]] — The **`of()`** method of  instances receives a code and returns a string based on the locale and options provided when i
+- [[JavaScript__Reference__Global_Objects__Intl__DisplayNames__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__DisplayNames__supportedLocalesOf]] — The **`Intl.DisplayNames.supportedLocalesOf()`** static method returns an array containing those of the provided locales
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat]] — The **`Intl.DurationFormat`** object enables language-sensitive duration formatting.
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat__DurationFormat]] — The **`Intl.DurationFormat()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat__format]] — The **`format()`** method of  instances formats a duration according to the locale and formatting options of this  objec
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat__formatToParts]] — The **`formatToParts()`** method of  instances returns an array of objects representing each part of the formatted strin
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__DurationFormat__supportedLocalesOf]] — The **`Intl.DurationFormat.supportedLocalesOf()`** static method returns an array containing those of the provided local
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat]] — The **`Intl.ListFormat`** object enables language-sensitive list formatting.
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat__ListFormat]] — The **`Intl.ListFormat()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat__format]] — The **`format()`** method of  instances returns a string with a
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat__formatToParts]] — The **`formatToParts()`** method of  instances returns an array of objects representing each part of the formatted strin
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__ListFormat__supportedLocalesOf]] — The **`Intl.ListFormat.supportedLocalesOf()`** static method returns an array containing those of the provided locales t
+- [[JavaScript__Reference__Global_Objects__Intl__Locale]] — The **`Intl.Locale`** object is a standard built-in property of the Intl object that represents a Unicode locale identif
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__Locale]] — The **`Intl.Locale()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__baseName]] — The **`baseName`** accessor property of  instances returns a substring of this locale's string representation, containin
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__calendar]] — The **`calendar`** accessor property of  instances returns the calendar type for this locale.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__caseFirst]] — The **`caseFirst`** accessor property of  instances returns whether case is taken into account for this locale's collati
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__collation]] — The **`collation`** accessor property of  instances returns the [collation type](https://www.unicode.org/reports/tr35/tr
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getCalendars]] — The **`getCalendars()`** method of  instances returns a list of one or more unique calendar identifiers for this locale.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getCollations]] — The **`getCollations()`** method of  instances returns a list of one or more [collation types](https://www.unicode.org/r
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getHourCycles]] — The **`getHourCycles()`** method of  instances returns a list of one or more unique hour cycle identifiers for this loca
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getNumberingSystems]] — The **`getNumberingSystems()`** method of  instances returns a list of one or more unique [numbering system](https://en.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getTextInfo]] — The **`getTextInfo()`** method of  instances returns the ordering of characters indicated by either `ltr` (left-to-right
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getTimeZones]] — The **`getTimeZones()`** method of  instances returns a list of supported time zones for this locale.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__getWeekInfo]] — The **`getWeekInfo()`** method of  instances returns a `weekInfo` object with the properties `firstDay`, `weekend` and `
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__hourCycle]] — The **`hourCycle`** accessor property of  instances returns the hour cycle type for this locale.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__language]] — The **`language`** accessor property of  instances returns the language associated with this locale.
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__maximize]] — The **`maximize()`** method of  instances gets the
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__minimize]] — The **`minimize()`** method of  instances attempts to
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__numberingSystem]] — The **`numberingSystem`** accessor property of  instances returns the [numeral system](https://en.wikipedia.org/wiki/Num
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__numeric]] — The **`numeric`** accessor property of  instances returns whether this locale has special collation handling for numeric
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__region]] — The **`region`** accessor property of  instances returns the region of the world (usually a country) associated with thi
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__script]] — The **`script`** accessor property of  instances returns the script used for writing the particular language used in thi
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__toString]] — The **`toString()`** method of  instances returns this Locale's full [locale identifier string](https://www.unicode.org/
+- [[JavaScript__Reference__Global_Objects__Intl__Locale__variants]] — The **`variants`** accessor property of  instances returns the variants associated with this locale, as a string of dash
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat]] — The **`Intl.NumberFormat`** object enables language-sensitive number formatting.
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__NumberFormat]] — The **`Intl.NumberFormat()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__format]] — The **`format()`** method of  instances formats a number according to the [locale and formatting options](/en-US/docs/We
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__formatRange]] — The **`formatRange()`** method of  instances formats a range of numbers according to the locale and formatting options o
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__formatRangeToParts]] — The **`formatRangeToParts()`** method of  instances returns an  of objects containing the locale-specific tokens from wh
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__formatToParts]] — The **`formatToParts()`** method of  instances returns an array of objects representing each part of the formatted strin
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__NumberFormat__supportedLocalesOf]] — The **`Intl.NumberFormat.supportedLocalesOf()`** static method returns an array containing those of the provided locales
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules]] — The **`Intl.PluralRules`** object enables plural-sensitive formatting and plural-related language rules.
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules__PluralRules]] — The **`Intl.PluralRules()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules__select]] — The **`select()`** method of  instances returns a string indicating which plural rule to use for locale-aware formatting
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules__selectRange]] — The **`selectRange()`** method of  instances receives two values and returns a string indicating which plural rule to us
+- [[JavaScript__Reference__Global_Objects__Intl__PluralRules__supportedLocalesOf]] — The **`Intl.PluralRules.supportedLocalesOf()`** static method returns an array containing those of the provided locales 
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat]] — The **`Intl.RelativeTimeFormat`** object enables language-sensitive relative time formatting.
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat__RelativeTimeFormat]] — The **`Intl.RelativeTimeFormat()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat__format]] — The **`format()`** method of  instances formats a `value` and `unit` according to the locale and formatting options of t
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat__formatToParts]] — The **`formatToParts()`** method of  instances returns an array of objects representing each part of the formatted strin
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__RelativeTimeFormat__supportedLocalesOf]] — The **`Intl.RelativeTimeFormat.supportedLocalesOf()`** static method returns an array containing those of the provided l
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter]] — The **`Intl.Segmenter`** object enables locale-sensitive text segmentation, enabling you to get meaningful items (graphe
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__Segmenter]] — The **`Intl.Segmenter()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__resolvedOptions]] — The **`resolvedOptions()`** method of  instances returns a new object with properties reflecting the options computed du
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__segment]] — The **`segment()`** method of  instances segments a string according to the locale and granularity of this `Intl.Segment
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__segment__Segments]] — A **`Segments`** object is an iterable collection of the segments of a text string. It is returned by a call to the [`se
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__segment__Segments__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of [`Segments`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__segment__Segments__containing]] — The **`containing()`** method of [`Segments`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment
+- [[JavaScript__Reference__Global_Objects__Intl__Segmenter__supportedLocalesOf]] — The **`Intl.Segmenter.supportedLocalesOf()`** static method returns an array containing those of the provided locales th
+- [[JavaScript__Reference__Global_Objects__Intl__getCanonicalLocales]] — The **`Intl.getCanonicalLocales()`** static method returns an array
+- [[JavaScript__Reference__Global_Objects__Intl__supportedValuesOf]] — The **`Intl.supportedValuesOf()`** static method returns an array containing the supported calendar, collation, currency
+- [[JavaScript__Reference__Global_Objects__Iterator]] — An **`Iterator`** object is an object that conforms to the [iterator protocol](/en-US/docs/Web/JavaScript/Reference/Iter
+- [[JavaScript__Reference__Global_Objects__Iterator__Iterator]] — The **`Iterator()`** constructor is intended to be used as the [superclass](/en-US/docs/Web/JavaScript/Reference/Classes
+- [[JavaScript__Reference__Global_Objects__Iterator__Symbol.dispose]] — The **`[Symbol.dispose]()`** method of  instances implements the _disposable protocol_ and allows it to be disposed when
+- [[JavaScript__Reference__Global_Objects__Iterator__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  instances implements the [iterable protocol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__Iterator__concat]] — The **`Iterator.concat()`** static method creates a new  object from a list of iterable objects. The new iterator yields
+- [[JavaScript__Reference__Global_Objects__Iterator__drop]] — The **`drop()`** method of  instances returns a new [iterator helper object](/en-US/docs/Web/JavaScript/Reference/Global
+- [[JavaScript__Reference__Global_Objects__Iterator__every]] — The **`every()`** method of  instances is similar to : it returns `false` if it finds an element that does not satisfy t
+- [[JavaScript__Reference__Global_Objects__Iterator__filter]] — The **`filter()`** method of  instances returns a new [iterator helper object](/en-US/docs/Web/JavaScript/Reference/Glob
+- [[JavaScript__Reference__Global_Objects__Iterator__find]] — The **`find()`** method of  instances is similar to : it returns the first element produced by the iterator that satisfi
+- [[JavaScript__Reference__Global_Objects__Iterator__flatMap]] — The **`flatMap()`** method of  instances returns a new [iterator helper object](/en-US/docs/Web/JavaScript/Reference/Glo
+- [[JavaScript__Reference__Global_Objects__Iterator__forEach]] — The **`forEach()`** method of  instances is similar to : it executes a provided function once for each element produced 
+- [[JavaScript__Reference__Global_Objects__Iterator__from]] — The **`Iterator.from()`** static method creates a new  object from an iterator or iterable object.
+- [[JavaScript__Reference__Global_Objects__Iterator__map]] — The **`map()`** method of  instances returns a new [iterator helper object](/en-US/docs/Web/JavaScript/Reference/Global_
+- [[JavaScript__Reference__Global_Objects__Iterator__reduce]] — The **`reduce()`** method of  instances is similar to : it executes a user-supplied \
+- [[JavaScript__Reference__Global_Objects__Iterator__some]] — The **`some()`** method of  instances is similar to : it returns `true` if it finds an element that satisfies the provid
+- [[JavaScript__Reference__Global_Objects__Iterator__take]] — The **`take()`** method of  instances returns a new [iterator helper object](/en-US/docs/Web/JavaScript/Reference/Global
+- [[JavaScript__Reference__Global_Objects__Iterator__toArray]] — The **`toArray()`** method of  instances creates a new  instance populated with the elements yielded from the iterator.
+- [[JavaScript__Reference__Global_Objects__Iterator__zip]] — The **`Iterator.zip()`** static method creates a new  object that aggregates elements from multiple iterable objects by 
+- [[JavaScript__Reference__Global_Objects__Iterator__zipKeyed]] — The **`Iterator.zipKeyed()`** static method creates a new  object that aggregates elements from multiple iterable object
+- [[JavaScript__Reference__Global_Objects__JSON]] — The **`JSON`** namespace object contains static methods for parsing values from and converting values to [JavaScript Obj
+- [[JavaScript__Reference__Global_Objects__JSON__isRawJSON]] — The **`JSON.isRawJSON()`** static method tests whether a value is an object returned by .
+- [[JavaScript__Reference__Global_Objects__JSON__parse]] — The **`JSON.parse()`** static method parses a JSON string, constructing the JavaScript value or object described by the 
+- [[JavaScript__Reference__Global_Objects__JSON__rawJSON]] — The **`JSON.rawJSON()`** static method creates a \
+- [[JavaScript__Reference__Global_Objects__JSON__stringify]] — The **`JSON.stringify()`** static method converts a JavaScript value to a JSON string, optionally replacing values if a 
+- [[JavaScript__Reference__Global_Objects__Map]] — The **`Map`** object holds key-value pairs and remembers the original insertion order of the keys.
+- [[JavaScript__Reference__Global_Objects__Map__Map]] — The **`Map()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Map__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  instances implements the [iterable protocol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__Map__Symbol.species]] — The **`Map[Symbol.species]`** static accessor property is an unused accessor property specifying how to copy `Map` objec
+- [[JavaScript__Reference__Global_Objects__Map__clear]] — The **`clear()`** method of  instances removes all elements from this map.
+- [[JavaScript__Reference__Global_Objects__Map__delete]] — The **`delete()`** method of  instances removes the entry specified by the key from this `Map`.
+- [[JavaScript__Reference__Global_Objects__Map__entries]] — The **`entries()`** method of  instances returns a new _[map iterator](/en-US/docs/Web/JavaScript/Reference/Global_Objec
+- [[JavaScript__Reference__Global_Objects__Map__forEach]] — The **`forEach()`** method of  instances executes a provided function once per each key/value
+- [[JavaScript__Reference__Global_Objects__Map__get]] — The **`get()`** method of  instances returns the value corresponding to the key in this `Map`, or `undefined` if there i
+- [[JavaScript__Reference__Global_Objects__Map__getOrInsert]] — The **`getOrInsert()`** method of  instances returns the value corresponding to the specified key in this `Map`. If the 
+- [[JavaScript__Reference__Global_Objects__Map__getOrInsertComputed]] — The **`getOrInsertComputed()`** method of  instances returns the value corresponding to the specified key in this `Map`.
+- [[JavaScript__Reference__Global_Objects__Map__groupBy]] — The **`Map.groupBy()`** static method groups the elements of a given iterable using the values returned by a provided ca
+- [[JavaScript__Reference__Global_Objects__Map__has]] — The **`has()`** method of  instances returns a boolean indicating whether an entry with the specified key exists in this
+- [[JavaScript__Reference__Global_Objects__Map__keys]] — The **`keys()`** method of  instances returns a new _[map iterator](/en-US/docs/Web/JavaScript/Reference/Global_Objects/
+- [[JavaScript__Reference__Global_Objects__Map__set]] — The **`set()`** method of  instances adds a new entry with a specified key and value to this `Map`, or updates an existi
+- [[JavaScript__Reference__Global_Objects__Map__size]] — The **`size`** accessor property of  instances returns the number of elements in this map.
+- [[JavaScript__Reference__Global_Objects__Map__values]] — The **`values()`** method of  instances returns a new _[map iterator](/en-US/docs/Web/JavaScript/Reference/Global_Object
+- [[JavaScript__Reference__Global_Objects__Math]] — The **`Math`** namespace object contains static properties and methods for mathematical constants and functions.
+- [[JavaScript__Reference__Global_Objects__Math__E]] — The **`Math.E`** static data property represents Euler's number, the base of natural logarithms, e, which is approximate
+- [[JavaScript__Reference__Global_Objects__Math__LN10]] — The **`Math.LN10`** static data property represents the natural logarithm of 10, approximately 2.303.
+- [[JavaScript__Reference__Global_Objects__Math__LN2]] — The **`Math.LN2`** static data property represents the natural logarithm of 2, approximately 0.693:
+- [[JavaScript__Reference__Global_Objects__Math__LOG10E]] — The **`Math.LOG10E`** static data property represents the base 10 logarithm of [e](/en-US/docs/Web/JavaScript/Reference/
+- [[JavaScript__Reference__Global_Objects__Math__LOG2E]] — The **`Math.LOG2E`** static data property represents the base 2 logarithm of [e](/en-US/docs/Web/JavaScript/Reference/Gl
+- [[JavaScript__Reference__Global_Objects__Math__PI]] — The **`Math.PI`** static data property represents the ratio of the circumference of a circle to its diameter, approximat
+- [[JavaScript__Reference__Global_Objects__Math__SQRT1_2]] — The **`Math.SQRT1_2`** static data property represents the square root of 1/2, which is approximately 0.707.
+- [[JavaScript__Reference__Global_Objects__Math__SQRT2]] — The **`Math.SQRT2`** static data property represents the square root of 2, approximately 1.414.
+- [[JavaScript__Reference__Global_Objects__Math__abs]] — The **`Math.abs()`** static method returns the absolute value of a number.
+- [[JavaScript__Reference__Global_Objects__Math__acos]] — The **`Math.acos()`** static method returns the inverse cosine (in radians) of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__acosh]] — The **`Math.acosh()`** static method returns the inverse hyperbolic cosine of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__asin]] — The **`Math.asin()`** static method returns the inverse sine (in radians) of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__asinh]] — The **`Math.asinh()`** static method returns the inverse hyperbolic sine of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__atan]] — The **`Math.atan()`** static method returns the inverse tangent (in radians) of a number, that is
+- [[JavaScript__Reference__Global_Objects__Math__atan2]] — The **`Math.atan2()`** static method returns the angle in the plane (in radians) between the positive x-axis and the ray
+- [[JavaScript__Reference__Global_Objects__Math__atanh]] — The **`Math.atanh()`** static method returns the inverse hyperbolic tangent of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__cbrt]] — The **`Math.cbrt()`** static method returns the cube root of a number. That is
+- [[JavaScript__Reference__Global_Objects__Math__ceil]] — The **`Math.ceil()`** static method always rounds up and returns the smallest integer greater than or equal to a given n
+- [[JavaScript__Reference__Global_Objects__Math__clz32]] — The **`Math.clz32()`** static method returns the number of leading zero bits in the 32-bit binary representation of a nu
+- [[JavaScript__Reference__Global_Objects__Math__cos]] — The **`Math.cos()`** static method returns the cosine of a number in radians.
+- [[JavaScript__Reference__Global_Objects__Math__cosh]] — The **`Math.cosh()`** static method returns the hyperbolic cosine of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__exp]] — The **`Math.exp()`** static method returns [e](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/E) raised to the
+- [[JavaScript__Reference__Global_Objects__Math__expm1]] — The **`Math.expm1()`** static method returns [e](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/E) raised to t
+- [[JavaScript__Reference__Global_Objects__Math__f16round]] — The **`Math.f16round()`** static method returns the nearest [16-bit half precision](https://en.wikipedia.org/wiki/Half-p
+- [[JavaScript__Reference__Global_Objects__Math__floor]] — The **`Math.floor()`** static method always rounds down and returns the largest integer less than or equal to a given nu
+- [[JavaScript__Reference__Global_Objects__Math__fround]] — The **`Math.fround()`** static method returns the nearest [32-bit single precision](https://en.wikipedia.org/wiki/Single
+- [[JavaScript__Reference__Global_Objects__Math__hypot]] — The **`Math.hypot()`** static method returns the square root of the sum of squares of its arguments. That is,
+- [[JavaScript__Reference__Global_Objects__Math__imul]] — The **`Math.imul()`** static method returns the result of the C-like 32-bit multiplication of the two parameters.
+- [[JavaScript__Reference__Global_Objects__Math__log]] — The **`Math.log()`** static method returns the natural logarithm (base [e](/en-US/docs/Web/JavaScript/Reference/Global_O
+- [[JavaScript__Reference__Global_Objects__Math__log10]] — The **`Math.log10()`** static method returns the base 10 logarithm of a number. That is
+- [[JavaScript__Reference__Global_Objects__Math__log1p]] — The **`Math.log1p()`** static method returns the natural logarithm (base [e](/en-US/docs/Web/JavaScript/Reference/Global
+- [[JavaScript__Reference__Global_Objects__Math__log2]] — The **`Math.log2()`** static method returns the base 2 logarithm of a number. That is
+- [[JavaScript__Reference__Global_Objects__Math__max]] — The **`Math.max()`** static method returns the largest of the numbers given as input parameters, or - if there are no pa
+- [[JavaScript__Reference__Global_Objects__Math__min]] — The **`Math.min()`** static method returns the smallest of the numbers given as input parameters, or  if there are no pa
+- [[JavaScript__Reference__Global_Objects__Math__pow]] — The **`Math.pow()`** static method returns the value of a base raised to a power. That is
+- [[JavaScript__Reference__Global_Objects__Math__random]] — The **`Math.random()`** static method returns a floating-point, pseudo-random number that's greater than or equal to 0 a
+- [[JavaScript__Reference__Global_Objects__Math__round]] — The **`Math.round()`** static method returns the value of a number rounded to the nearest integer.
+- [[JavaScript__Reference__Global_Objects__Math__sign]] — The **`Math.sign()`** static method returns 1 or -1, indicating the sign of the number passed as argument. If the input 
+- [[JavaScript__Reference__Global_Objects__Math__sin]] — The **`Math.sin()`** static method returns the sine of a number in radians.
+- [[JavaScript__Reference__Global_Objects__Math__sinh]] — The **`Math.sinh()`** static method returns the hyperbolic sine of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__sqrt]] — The **`Math.sqrt()`** static method returns the square root of a number. That is
+- [[JavaScript__Reference__Global_Objects__Math__sumPrecise]] — The **`Math.sumPrecise()`** static method takes an iterable of numbers and returns the sum of them. It is more precise t
+- [[JavaScript__Reference__Global_Objects__Math__tan]] — The **`Math.tan()`** static method returns the tangent of a number in radians.
+- [[JavaScript__Reference__Global_Objects__Math__tanh]] — The **`Math.tanh()`** static method returns the hyperbolic tangent of a number. That is,
+- [[JavaScript__Reference__Global_Objects__Math__trunc]] — The **`Math.trunc()`** static method returns the integer part of a number by removing any fractional digits.
+- [[JavaScript__Reference__Global_Objects__NaN]] — The **`NaN`** global property is a value representing Not-A-Number.
+- [[JavaScript__Reference__Global_Objects__Number]] — **`Number`** values represent floating-point numbers like `37` or `-9.25`.
+- [[JavaScript__Reference__Global_Objects__Number__EPSILON]] — The **`Number.EPSILON`** static data property represents the difference between 1 and the smallest floating point number
+- [[JavaScript__Reference__Global_Objects__Number__MAX_SAFE_INTEGER]] — The **`Number.MAX_SAFE_INTEGER`** static data property represents the maximum safe integer in JavaScript (253 – 1).
+- [[JavaScript__Reference__Global_Objects__Number__MAX_VALUE]] — The **`Number.MAX_VALUE`** static data property represents the maximum numeric value representable in JavaScript.
+- [[JavaScript__Reference__Global_Objects__Number__MIN_SAFE_INTEGER]] — The **`Number.MIN_SAFE_INTEGER`** static data property represents the minimum safe integer in JavaScript, or -(253 - 1).
+- [[JavaScript__Reference__Global_Objects__Number__MIN_VALUE]] — The **`Number.MIN_VALUE`** static data property represents the smallest positive numeric value representable in JavaScri
+- [[JavaScript__Reference__Global_Objects__Number__NEGATIVE_INFINITY]] — The **`Number.NEGATIVE_INFINITY`** static data property represents the negative Infinity value.
+- [[JavaScript__Reference__Global_Objects__Number__NaN]] — The **`Number.NaN`** static data property represents Not-A-Number, which is equivalent to . For more information about t
+- [[JavaScript__Reference__Global_Objects__Number__Number]] — The **`Number()`** constructor creates  objects. When called as a function, it returns primitive values of type Number.
+- [[JavaScript__Reference__Global_Objects__Number__POSITIVE_INFINITY]] — The **`Number.POSITIVE_INFINITY`** static data property represents the positive Infinity value.
+- [[JavaScript__Reference__Global_Objects__Number__isFinite]] — The **`Number.isFinite()`** static method determines whether the passed value is a finite number — that is, it checks th
+- [[JavaScript__Reference__Global_Objects__Number__isInteger]] — The **`Number.isInteger()`** static method determines whether the passed value is an integer.
+- [[JavaScript__Reference__Global_Objects__Number__isNaN]] — The **`Number.isNaN()`** static method determines whether the passed value is the number value , and returns `false` if 
+- [[JavaScript__Reference__Global_Objects__Number__isSafeInteger]] — The **`Number.isSafeInteger()`** static method determines whether the provided value is a number that is a _safe integer
+- [[JavaScript__Reference__Global_Objects__Number__parseFloat]] — The **`Number.parseFloat()`** static method parses an argument and returns a floating point number. If a number cannot b
+- [[JavaScript__Reference__Global_Objects__Number__parseInt]] — The **`Number.parseInt()`** static method parses a string argument and
+- [[JavaScript__Reference__Global_Objects__Number__toExponential]] — The **`toExponential()`** method of  values returns a string representing
+- [[JavaScript__Reference__Global_Objects__Number__toFixed]] — The **`toFixed()`** method of  values returns a string representing this number using [fixed-point notation](https://en.
+- [[JavaScript__Reference__Global_Objects__Number__toLocaleString]] — The **`toLocaleString()`** method of  values returns a string with a language-sensitive representation of this number. I
+- [[JavaScript__Reference__Global_Objects__Number__toPrecision]] — The **`toPrecision()`** method of  values returns a string representing this number to the specified number of significa
+- [[JavaScript__Reference__Global_Objects__Number__toString]] — The **`toString()`** method of  values returns a string representing this number value.
+- [[JavaScript__Reference__Global_Objects__Number__valueOf]] — The **`valueOf()`** method of  values returns the value of this number.
+- [[JavaScript__Reference__Global_Objects__Object]] — The **`Object`** type represents one of [JavaScript's data types](/en-US/docs/Web/JavaScript/Guide/Data_structures). It 
+- [[JavaScript__Reference__Global_Objects__Object__Object]] — The **`Object()`** constructor turns the input into an object. Its behavior depends on the input's type.
+- [[JavaScript__Reference__Global_Objects__Object____defineGetter__]] — The **`__defineGetter__()`** method of  instances binds an object's property to a function to be called when that proper
+- [[JavaScript__Reference__Global_Objects__Object____defineSetter__]] — The **`__defineSetter__()`** method of  instances binds an object's property to a function to be called when an attempt 
+- [[JavaScript__Reference__Global_Objects__Object____lookupGetter__]] — The **`__lookupGetter__()`** method of  instances returns the function bound as a getter to the specified property.
+- [[JavaScript__Reference__Global_Objects__Object____lookupSetter__]] — The **`__lookupSetter__()`** method of  instances returns the function bound as a setter to the specified property.
+- [[JavaScript__Reference__Global_Objects__Object__assign]] — The **`Object.assign()`** static method
+- [[JavaScript__Reference__Global_Objects__Object__constructor]] — The **`constructor`** data property of an  instance returns a reference to the constructor function that created the ins
+- [[JavaScript__Reference__Global_Objects__Object__create]] — The **`Object.create()`** static method creates a new object, using an existing object as the prototype of the newly cre
+- [[JavaScript__Reference__Global_Objects__Object__defineProperties]] — The **`Object.defineProperties()`** static method defines new or
+- [[JavaScript__Reference__Global_Objects__Object__defineProperty]] — The **`Object.defineProperty()`** static method defines a new property directly on an object, or modifies an existing pr
+- [[JavaScript__Reference__Global_Objects__Object__entries]] — The **`Object.entries()`** static method returns an array of a given object's own enumerable string-keyed property key-v
+- [[JavaScript__Reference__Global_Objects__Object__freeze]] — The **`Object.freeze()`** static method _freezes_ an object. Freezing an object [prevents extensions](/en-US/docs/Web/Ja
+- [[JavaScript__Reference__Global_Objects__Object__fromEntries]] — The **`Object.fromEntries()`** static method transforms a list of key-value pairs into an object.
+- [[JavaScript__Reference__Global_Objects__Object__getOwnPropertyDescriptor]] — The **`Object.getOwnPropertyDescriptor()`** static method returns an
+- [[JavaScript__Reference__Global_Objects__Object__getOwnPropertyDescriptors]] — The **`Object.getOwnPropertyDescriptors()`** static method returns all
+- [[JavaScript__Reference__Global_Objects__Object__getOwnPropertyNames]] — The **`Object.getOwnPropertyNames()`** static method returns an array of all properties (including non-enumerable proper
+- [[JavaScript__Reference__Global_Objects__Object__getOwnPropertySymbols]] — The **`Object.getOwnPropertySymbols()`** static method returns an array of all symbol properties found directly upon a g
+- [[JavaScript__Reference__Global_Objects__Object__getPrototypeOf]] — The **`Object.getPrototypeOf()`** static method returns the prototype
+- [[JavaScript__Reference__Global_Objects__Object__groupBy]] — The **`Object.groupBy()`** static method groups the elements of a given iterable according to the string values returned
+- [[JavaScript__Reference__Global_Objects__Object__hasOwn]] — The **`Object.hasOwn()`** static method returns `true` if the specified object has the indicated property as its _own_ p
+- [[JavaScript__Reference__Global_Objects__Object__hasOwnProperty]] — The **`hasOwnProperty()`** method of  instances returns a boolean indicating whether this
+- [[JavaScript__Reference__Global_Objects__Object__is]] — The **`Object.is()`** static method determines whether two values are [the same value](/en-US/docs/Web/JavaScript/Guide/
+- [[JavaScript__Reference__Global_Objects__Object__isExtensible]] — The **`Object.isExtensible()`** static method determines if an object
+- [[JavaScript__Reference__Global_Objects__Object__isFrozen]] — The **`Object.isFrozen()`** static method determines if an object is
+- [[JavaScript__Reference__Global_Objects__Object__isPrototypeOf]] — The **`isPrototypeOf()`** method of  instances checks if this object exists in another object's prototype chain.
+- [[JavaScript__Reference__Global_Objects__Object__isSealed]] — The **`Object.isSealed()`** static method determines if an object is [sealed](/en-US/docs/Web/JavaScript/Reference/Globa
+- [[JavaScript__Reference__Global_Objects__Object__keys]] — The **`Object.keys()`** static method returns an array of a given object's own enumerable string-keyed property names.
+- [[JavaScript__Reference__Global_Objects__Object__preventExtensions]] — The **`Object.preventExtensions()`** static method prevents new
+- [[JavaScript__Reference__Global_Objects__Object__propertyIsEnumerable]] — The **`propertyIsEnumerable()`** method of  instances returns a boolean indicating whether the specified property is thi
+- [[JavaScript__Reference__Global_Objects__Object__proto]] — The **`__proto__`** accessor property of  instances exposes the [`[[Prototype]]`](/en-US/docs/Web/JavaScript/Guide/Inher
+- [[JavaScript__Reference__Global_Objects__Object__seal]] — The **`Object.seal()`** static method _seals_ an object. Sealing an object [prevents extensions](/en-US/docs/Web/JavaScr
+- [[JavaScript__Reference__Global_Objects__Object__setPrototypeOf]] — The **`Object.setPrototypeOf()`** static method sets the prototype (i.e., the internal `[[Prototype]]` property) of a sp
+- [[JavaScript__Reference__Global_Objects__Object__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string representing this object. This method is meant to be ov
+- [[JavaScript__Reference__Global_Objects__Object__toString]] — The **`toString()`** method of  instances returns a string representing this object. This method is meant to be overridd
+- [[JavaScript__Reference__Global_Objects__Object__valueOf]] — The **`valueOf()`** method of  instances converts the `this` value [to an object](/en-US/docs/Web/JavaScript/Reference/G
+- [[JavaScript__Reference__Global_Objects__Object__values]] — The **`Object.values()`** static method returns an array of a given object's own enumerable string-keyed property values
+- [[JavaScript__Reference__Global_Objects__Promise]] — The **`Promise`** object represents the eventual completion (or failure) of an asynchronous operation and its resulting 
+- [[JavaScript__Reference__Global_Objects__Promise__Promise]] — The **`Promise()`** constructor creates  objects. It is primarily used to wrap callback-based APIs that do not already s
+- [[JavaScript__Reference__Global_Objects__Promise__Symbol.species]] — The **`Promise[Symbol.species]`** static accessor property returns the constructor used to construct return values from 
+- [[JavaScript__Reference__Global_Objects__Promise__all]] — The **`Promise.all()`** static method takes an iterable of promises as input and returns a single . This returned promis
+- [[JavaScript__Reference__Global_Objects__Promise__allSettled]] — The **`Promise.allSettled()`** static method takes an iterable of promises as input and returns a single . This returned
+- [[JavaScript__Reference__Global_Objects__Promise__any]] — The **`Promise.any()`** static method takes an iterable of promises as input and returns a single . This returned promis
+- [[JavaScript__Reference__Global_Objects__Promise__catch]] — The **`catch()`** method of  instances schedules a function to be called when the promise is rejected. It immediately re
+- [[JavaScript__Reference__Global_Objects__Promise__finally]] — The **`finally()`** method of  instances schedules a function to be called when the promise is settled (either fulfilled
+- [[JavaScript__Reference__Global_Objects__Promise__race]] — The **`Promise.race()`** static method takes an iterable of promises as input and returns a single . This returned promi
+- [[JavaScript__Reference__Global_Objects__Promise__reject]] — The **`Promise.reject()`** static method returns a `Promise` object that is rejected with a given reason.
+- [[JavaScript__Reference__Global_Objects__Promise__resolve]] — The **`Promise.resolve()`** static method \
+- [[JavaScript__Reference__Global_Objects__Promise__then]] — The **`then()`** method of  instances takes up to two arguments: callback functions for the fulfilled and rejected cases
+- [[JavaScript__Reference__Global_Objects__Promise__try]] — The **`Promise.try()`** static method takes a callback of any kind (returns or throws, synchronously or asynchronously) 
+- [[JavaScript__Reference__Global_Objects__Promise__withResolvers]] — The **`Promise.withResolvers()`** static method returns an object containing a new  object and two functions to resolve 
+- [[JavaScript__Reference__Global_Objects__Proxy]] — The **`Proxy`** object enables you to create a proxy for another object, which can intercept and redefine fundamental op
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy]] — The **`Proxy()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__apply]] — The **`handler.apply()`** method is a trap for the `[[Call]]` [object internal method](/en-US/docs/Web/JavaScript/Refere
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__construct]] — The **`handler.construct()`** method is a trap for the `[[Construct]]` [object internal method](/en-US/docs/Web/JavaScri
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__defineProperty]] — The **`handler.defineProperty()`** method is a trap for the `[[DefineOwnProperty]]` [object internal method](/en-US/docs
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__deleteProperty]] — The **`handler.deleteProperty()`** method is a trap for the `[[Delete]]` [object internal method](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__get]] — The **`handler.get()`** method is a trap for the `[[Get]]` [object internal method](/en-US/docs/Web/JavaScript/Reference
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__getOwnPropertyDescriptor]] — The **`handler.getOwnPropertyDescriptor()`** method is a trap for the `[[GetOwnProperty]]` [object internal method](/en-
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__getPrototypeOf]] — The **`handler.getPrototypeOf()`** method is a trap for the `[[GetPrototypeOf]]` [object internal method](/en-US/docs/We
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__has]] — The **`handler.has()`** method is a trap for the `[[HasProperty]]` [object internal method](/en-US/docs/Web/JavaScript/R
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__isExtensible]] — The **`handler.isExtensible()`** method is a trap for the `[[IsExtensible]]` [object internal method](/en-US/docs/Web/Ja
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__ownKeys]] — The **`handler.ownKeys()`** method is a trap for the `[[OwnPropertyKeys]]` [object internal method](/en-US/docs/Web/Java
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__preventExtensions]] — The **`handler.preventExtensions()`** method is a trap for the `[[PreventExtensions]]` [object internal method](/en-US/d
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__set]] — The **`handler.set()`** method is a trap for the `[[Set]]` [object internal method](/en-US/docs/Web/JavaScript/Reference
+- [[JavaScript__Reference__Global_Objects__Proxy__Proxy__setPrototypeOf]] — The **`handler.setPrototypeOf()`** method is a trap for the `[[SetPrototypeOf]]` [object internal method](/en-US/docs/We
+- [[JavaScript__Reference__Global_Objects__Proxy__revocable]] — The **`Proxy.revocable()`** static method creates a revocable  object.
+- [[JavaScript__Reference__Global_Objects__RangeError]] — The **`RangeError`** object indicates an error when a value is not in the set or range of allowed values.
+- [[JavaScript__Reference__Global_Objects__RangeError__RangeError]] — The **`RangeError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__ReferenceError]] — The **`ReferenceError`** object represents an error when a variable that doesn't exist (or hasn't yet been initialized) 
+- [[JavaScript__Reference__Global_Objects__ReferenceError__ReferenceError]] — The **`ReferenceError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Reflect]] — The **`Reflect`** namespace object contains static methods for invoking interceptable JavaScript object internal methods
+- [[JavaScript__Reference__Global_Objects__Reflect__apply]] — The **`Reflect.apply()`** static method calls a target function with arguments as specified.
+- [[JavaScript__Reference__Global_Objects__Reflect__construct]] — The **`Reflect.construct()`** static method is like the  operator, but as a function. It is equivalent to calling `new t
+- [[JavaScript__Reference__Global_Objects__Reflect__defineProperty]] — The **`Reflect.defineProperty()`** static method is like  but returns a .
+- [[JavaScript__Reference__Global_Objects__Reflect__deleteProperty]] — The **`Reflect.deleteProperty()`** static method is like the  operator, but as a function. It deletes a property from an
+- [[JavaScript__Reference__Global_Objects__Reflect__get]] — The **`Reflect.get()`** static method is like the [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Pro
+- [[JavaScript__Reference__Global_Objects__Reflect__getOwnPropertyDescriptor]] — The **`Reflect.getOwnPropertyDescriptor()`** static method is like . It returns a property descriptor of the given prope
+- [[JavaScript__Reference__Global_Objects__Reflect__getPrototypeOf]] — The **`Reflect.getPrototypeOf()`** static method is like . It returns the prototype of the specified object.
+- [[JavaScript__Reference__Global_Objects__Reflect__has]] — The **`Reflect.has()`** static method is like the [`in`](/en-US/docs/Web/JavaScript/Reference/Operators/in) operator, bu
+- [[JavaScript__Reference__Global_Objects__Reflect__isExtensible]] — The **`Reflect.isExtensible()`** static method is like . It determines if an object is extensible (whether it can have n
+- [[JavaScript__Reference__Global_Objects__Reflect__ownKeys]] — The **`Reflect.ownKeys()`** static method returns an array of the `target` object's own property keys.
+- [[JavaScript__Reference__Global_Objects__Reflect__preventExtensions]] — The **`Reflect.preventExtensions()`** static method is like . It prevents new properties from ever being added to an obj
+- [[JavaScript__Reference__Global_Objects__Reflect__set]] — The **`Reflect.set()`** static method is like the [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Pro
+- [[JavaScript__Reference__Global_Objects__Reflect__setPrototypeOf]] — The **`Reflect.setPrototypeOf()`** static method is like  but returns a . It sets the prototype (i.e., the internal `[[P
+- [[JavaScript__Reference__Global_Objects__RegExp]] — The **`RegExp`** object is used for matching text with a pattern.
+- [[JavaScript__Reference__Global_Objects__RegExp__RegExp]] — The **`RegExp()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.match]] — The **`[Symbol.match]()`** method of  instances specifies how [`String.prototype.match()`](/en-US/docs/Web/JavaScript/Re
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.matchAll]] — The **`[Symbol.matchAll]()`** method of  instances specifies how [`String.prototype.matchAll`](/en-US/docs/Web/JavaScrip
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.replace]] — The **`[Symbol.replace]()`** method of  instances specifies how [`String.prototype.replace()`](/en-US/docs/Web/JavaScrip
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.search]] — The **`[Symbol.search]()`** method of  instances specifies how [`String.prototype.search`](/en-US/docs/Web/JavaScript/Re
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.species]] — The **`RegExp[Symbol.species]`** static accessor property returns the constructor used to construct copied regular expre
+- [[JavaScript__Reference__Global_Objects__RegExp__Symbol.split]] — The **`[Symbol.split]()`** method of  instances specifies how [`String.prototype.split`](/en-US/docs/Web/JavaScript/Refe
+- [[JavaScript__Reference__Global_Objects__RegExp__compile]] — The **`compile()`** method of  instances is used to recompile a regular expression with new source and flags after the `
+- [[JavaScript__Reference__Global_Objects__RegExp__dotAll]] — The **`dotAll`** accessor property of  instances returns whether or not the `s` flag is used with this regular expressio
+- [[JavaScript__Reference__Global_Objects__RegExp__escape]] — The **`RegExp.escape()`** static method [escapes](/en-US/docs/Web/JavaScript/Reference/Regular_expressions#escape_sequen
+- [[JavaScript__Reference__Global_Objects__RegExp__exec]] — The **`exec()`** method of  instances executes a search with this regular expression for a match in a specified string a
+- [[JavaScript__Reference__Global_Objects__RegExp__flags]] — The **`flags`** accessor property of  instances returns the [flags](/en-US/docs/Web/JavaScript/Guide/Regular_expressions
+- [[JavaScript__Reference__Global_Objects__RegExp__global]] — The **`global`** accessor property of  instances returns whether or not the `g` flag is used with this regular expressio
+- [[JavaScript__Reference__Global_Objects__RegExp__hasIndices]] — The **`hasIndices`** accessor property of  instances returns whether or not the `d` flag is used with this regular expre
+- [[JavaScript__Reference__Global_Objects__RegExp__ignoreCase]] — The **`ignoreCase`** accessor property of  instances returns whether or not the `i` flag is used with this regular expre
+- [[JavaScript__Reference__Global_Objects__RegExp__input]] — The **`RegExp.input`** static accessor property returns the string against which a regular expression is matched. `RegEx
+- [[JavaScript__Reference__Global_Objects__RegExp__lastIndex]] — The **`lastIndex`** data property of a  instance specifies the index at which to start the next match.
+- [[JavaScript__Reference__Global_Objects__RegExp__lastMatch]] — The **`RegExp.lastMatch`** static accessor property returns the last matched substring. `RegExp[\
+- [[JavaScript__Reference__Global_Objects__RegExp__lastParen]] — The **`RegExp.lastParen`** static accessor property returns the last parenthesized substring match, if any. `RegExp[\
+- [[JavaScript__Reference__Global_Objects__RegExp__leftContext]] — The **`RegExp.leftContext`** static accessor property returns the substring preceding the most recent match. ``RegExp[\
+- [[JavaScript__Reference__Global_Objects__RegExp__multiline]] — The **`multiline`** accessor property of  instances returns whether or not the `m` flag is used with this regular expres
+- [[JavaScript__Reference__Global_Objects__RegExp__n]] — The **`RegExp.$1, …, RegExp.$9`** static accessor properties return parenthesized substring matches.
+- [[JavaScript__Reference__Global_Objects__RegExp__rightContext]] — The **`RegExp.rightContext`** static accessor property returns the substring following the most recent match. `RegExp[\
+- [[JavaScript__Reference__Global_Objects__RegExp__source]] — The **`source`** accessor property of  instances returns a string containing the source text of this regular expression,
+- [[JavaScript__Reference__Global_Objects__RegExp__sticky]] — The **`sticky`** accessor property of  instances returns whether or not the `y` flag is used with this regular expressio
+- [[JavaScript__Reference__Global_Objects__RegExp__test]] — The **`test()`** method of  instances executes a search with this regular expression for a match between a regular expre
+- [[JavaScript__Reference__Global_Objects__RegExp__toString]] — The **`toString()`** method of  instances returns a string representing this regular expression.
+- [[JavaScript__Reference__Global_Objects__RegExp__unicode]] — The **`unicode`** accessor property of  instances returns whether or not the `u` flag is used with this regular expressi
+- [[JavaScript__Reference__Global_Objects__RegExp__unicodeSets]] — The **`unicodeSets`** accessor property of  instances returns whether or not the `v` flag is used with this regular expr
+- [[JavaScript__Reference__Global_Objects__Set]] — The **`Set`** object lets you store unique values of any type, whether  or object references.
+- [[JavaScript__Reference__Global_Objects__Set__Set]] — The **`Set()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Set__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  instances implements the [iterable protocol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__Set__Symbol.species]] — The **`Set[Symbol.species]`** static accessor property is an unused accessor property specifying how to copy `Set` objec
+- [[JavaScript__Reference__Global_Objects__Set__add]] — The **`add()`** method of  instances inserts the specified value into this set, if it is not already present.
+- [[JavaScript__Reference__Global_Objects__Set__clear]] — The **`clear()`** method of  instances removes all elements from this set.
+- [[JavaScript__Reference__Global_Objects__Set__delete]] — The **`delete()`** method of  instances removes the specified value from this set, if it is in the set.
+- [[JavaScript__Reference__Global_Objects__Set__difference]] — The **`difference()`** method of  instances takes a set and returns a new set containing elements in this set but not in
+- [[JavaScript__Reference__Global_Objects__Set__entries]] — The **`entries()`** method of  instances returns a new _[set iterator](/en-US/docs/Web/JavaScript/Reference/Global_Objec
+- [[JavaScript__Reference__Global_Objects__Set__forEach]] — The **`forEach()`** method of  instances executes a provided function once
+- [[JavaScript__Reference__Global_Objects__Set__has]] — The **`has()`** method of  instances returns a boolean indicating whether the specified value exists in this `Set` or no
+- [[JavaScript__Reference__Global_Objects__Set__intersection]] — The **`intersection()`** method of  instances takes a set and returns a new set containing elements in both this set and
+- [[JavaScript__Reference__Global_Objects__Set__isDisjointFrom]] — The **`isDisjointFrom()`** method of  instances takes a set and returns a boolean indicating if this set has no elements
+- [[JavaScript__Reference__Global_Objects__Set__isSubsetOf]] — The **`isSubsetOf()`** method of  instances takes a set and returns a boolean indicating if all elements of this set are
+- [[JavaScript__Reference__Global_Objects__Set__isSupersetOf]] — The **`isSupersetOf()`** method of  instances takes a set and returns a boolean indicating if all elements of the given 
+- [[JavaScript__Reference__Global_Objects__Set__keys]] — The **`keys()`** method of  instances is an alias for the [`values()`](/en-US/docs/Web/JavaScript/Reference/Global_Objec
+- [[JavaScript__Reference__Global_Objects__Set__size]] — The **`size`** accessor property of  instances returns the number of (unique) elements in this set.
+- [[JavaScript__Reference__Global_Objects__Set__symmetricDifference]] — The **`symmetricDifference()`** method of  instances takes a set and returns a new set containing elements which are in 
+- [[JavaScript__Reference__Global_Objects__Set__union]] — The **`union()`** method of  instances takes a set and returns a new set containing elements which are in either or both
+- [[JavaScript__Reference__Global_Objects__Set__values]] — The **`values()`** method of  instances returns a new _[set iterator](/en-US/docs/Web/JavaScript/Reference/Global_Object
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer]] — The **`SharedArrayBuffer`** object is used to represent a generic raw binary data buffer, similar to the  object, but in
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__SharedArrayBuffer]] — The **`SharedArrayBuffer()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__Symbol.species]] — The **`SharedArrayBuffer[Symbol.species]`** static accessor property returns the constructor used to construct return va
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__byteLength]] — The **`byteLength`** accessor property of  instances returns the length (in bytes) of this `SharedArrayBuffer`.
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__grow]] — The **`grow()`** method of  instances grows the `SharedArrayBuffer` to the specified size, in bytes.
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__growable]] — The **`growable`** accessor property of  instances returns whether this `SharedArrayBuffer` can be grow or not.
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__maxByteLength]] — The **`maxByteLength`** accessor property of  instances returns the maximum length (in bytes) that this `SharedArrayBuff
+- [[JavaScript__Reference__Global_Objects__SharedArrayBuffer__slice]] — The **`slice()`** method of  instances returns a new `SharedArrayBuffer` whose contents are a copy of this `SharedArrayB
+- [[JavaScript__Reference__Global_Objects__String]] — The **`String`** object is used to represent and manipulate a
+- [[JavaScript__Reference__Global_Objects__String__String]] — The **`String()`** constructor creates  objects. When called as a function, it returns primitive values of type String.
+- [[JavaScript__Reference__Global_Objects__String__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  values implements the [iterable protocol](/en-US/docs/Web/JavaScript/Reference/
+- [[JavaScript__Reference__Global_Objects__String__anchor]] — The **`anchor()`** method of  values creates a string that embeds this string in an  element with a name (`str`).
+- [[JavaScript__Reference__Global_Objects__String__at]] — The **`at()`** method of  values takes an integer value and returns a new  consisting of the single UTF-16 code unit loc
+- [[JavaScript__Reference__Global_Objects__String__big]] — The **`big()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this stri
+- [[JavaScript__Reference__Global_Objects__String__blink]] — The **`blink()`** method of  values creates a string that embeds this string in a `` element (`str`), which used to caus
+- [[JavaScript__Reference__Global_Objects__String__bold]] — The **`bold()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this str
+- [[JavaScript__Reference__Global_Objects__String__charAt]] — The **`charAt()`** method of  values returns a new string consisting of the single UTF-16 code unit at the given index.
+- [[JavaScript__Reference__Global_Objects__String__charCodeAt]] — The **`charCodeAt()`** method of  values returns an integer between `0` and `65535` representing the UTF-16 code unit at
+- [[JavaScript__Reference__Global_Objects__String__codePointAt]] — The **`codePointAt()`** method of  values returns a non-negative integer that is the Unicode code point value of the cha
+- [[JavaScript__Reference__Global_Objects__String__concat]] — The **`concat()`** method of  values concatenates
+- [[JavaScript__Reference__Global_Objects__String__endsWith]] — The **`endsWith()`** method of  values determines whether a string ends with the characters of this string, returning `t
+- [[JavaScript__Reference__Global_Objects__String__fixed]] — The **`fixed()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this st
+- [[JavaScript__Reference__Global_Objects__String__fontcolor]] — The **`fontcolor()`** method of  values creates a string that embeds this string in a  element (`str`), which causes thi
+- [[JavaScript__Reference__Global_Objects__String__fontsize]] — The **`fontsize()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this
+- [[JavaScript__Reference__Global_Objects__String__fromCharCode]] — The **`String.fromCharCode()`** static method returns a string created from the specified sequence of UTF-16 code units.
+- [[JavaScript__Reference__Global_Objects__String__fromCodePoint]] — The **`String.fromCodePoint()`** static method returns a string created from the specified sequence of code points.
+- [[JavaScript__Reference__Global_Objects__String__includes]] — The **`includes()`** method of  values performs a case-sensitive search to determine whether a given string may be found
+- [[JavaScript__Reference__Global_Objects__String__indexOf]] — The **`indexOf()`** method of  values searches this string and returns the index of the first occurrence of the specifie
+- [[JavaScript__Reference__Global_Objects__String__isWellFormed]] — The **`isWellFormed()`** method of  values returns a boolean indicating whether this string contains any [lone surrogate
+- [[JavaScript__Reference__Global_Objects__String__italics]] — The **`italics()`** method of  values creates a string that embeds this string in an  element (`str`), which causes this
+- [[JavaScript__Reference__Global_Objects__String__lastIndexOf]] — The **`lastIndexOf()`** method of  values searches this string and returns the index of the last occurrence of the speci
+- [[JavaScript__Reference__Global_Objects__String__length]] — The **`length`** data property of a  value contains the length of the string in UTF-16 code units.
+- [[JavaScript__Reference__Global_Objects__String__link]] — The **`link()`** method of  values creates a string that embeds this string in an  element (`str`), to be used as a hype
+- [[JavaScript__Reference__Global_Objects__String__localeCompare]] — The **`localeCompare()`** method of  values returns a number indicating whether this string comes before, or after, or i
+- [[JavaScript__Reference__Global_Objects__String__match]] — The **`match()`** method of  values retrieves the result of matching this string against a [regular expression](/en-US/d
+- [[JavaScript__Reference__Global_Objects__String__matchAll]] — The **`matchAll()`** method of  values returns an iterator of all results matching this string against a [regular expres
+- [[JavaScript__Reference__Global_Objects__String__normalize]] — The **`normalize()`** method of  values returns the Unicode Normalization
+- [[JavaScript__Reference__Global_Objects__String__padEnd]] — The **`padEnd()`** method of  values pads this string with a given string (repeated and/or truncated, if needed) so that
+- [[JavaScript__Reference__Global_Objects__String__padStart]] — The **`padStart()`** method of  values pads this string with a given string (repeated and/or truncated, if needed) so th
+- [[JavaScript__Reference__Global_Objects__String__raw]] — The **`String.raw()`** static method is a tag function of [template literals](/en-US/docs/Web/JavaScript/Reference/Templ
+- [[JavaScript__Reference__Global_Objects__String__repeat]] — The **`repeat()`** method of  values constructs and returns a new string
+- [[JavaScript__Reference__Global_Objects__String__replace]] — The **`replace()`** method of  values returns a new string with one, some, or all matches of a `pattern` replaced by a `
+- [[JavaScript__Reference__Global_Objects__String__replaceAll]] — The **`replaceAll()`** method of  values returns a new string with all matches of a `pattern` replaced by a `replacement
+- [[JavaScript__Reference__Global_Objects__String__search]] — The **`search()`** method of  values executes a search for a match between a regular expression and this string, returni
+- [[JavaScript__Reference__Global_Objects__String__slice]] — The **`slice()`** method of  values extracts a section of this string and
+- [[JavaScript__Reference__Global_Objects__String__small]] — The **`small()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this st
+- [[JavaScript__Reference__Global_Objects__String__split]] — The **`split()`** method of  values takes a pattern and divides this string into an ordered list of substrings by search
+- [[JavaScript__Reference__Global_Objects__String__startsWith]] — The **`startsWith()`** method of  values determines whether this string begins with the characters of a specified string
+- [[JavaScript__Reference__Global_Objects__String__strike]] — The **`strike()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this s
+- [[JavaScript__Reference__Global_Objects__String__sub]] — The **`sub()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this stri
+- [[JavaScript__Reference__Global_Objects__String__substr]] — The **`substr()`** method of  values returns a portion of this string, starting at the specified index and extending for
+- [[JavaScript__Reference__Global_Objects__String__substring]] — The **`substring()`** method of  values returns the part of this string from the start index up to and excluding the end
+- [[JavaScript__Reference__Global_Objects__String__sup]] — The **`sup()`** method of  values creates a string that embeds this string in a  element (`str`), which causes this stri
+- [[JavaScript__Reference__Global_Objects__String__toLocaleLowerCase]] — The **`toLocaleLowerCase()`** method of  values returns this string converted to lower case, according to any locale-spe
+- [[JavaScript__Reference__Global_Objects__String__toLocaleUpperCase]] — The **`toLocaleUpperCase()`** method of  values returns this string converted to upper case, according to any locale-spe
+- [[JavaScript__Reference__Global_Objects__String__toLowerCase]] — The **`toLowerCase()`** method of  values returns this string converted to lower case.
+- [[JavaScript__Reference__Global_Objects__String__toString]] — The **`toString()`** method of  values returns this string value.
+- [[JavaScript__Reference__Global_Objects__String__toUpperCase]] — The **`toUpperCase()`** method of  values returns this string converted to uppercase.
+- [[JavaScript__Reference__Global_Objects__String__toWellFormed]] — The **`toWellFormed()`** method of  values returns a string where all [lone surrogates](/en-US/docs/Web/JavaScript/Refer
+- [[JavaScript__Reference__Global_Objects__String__trim]] — The **`trim()`** method of  values removes whitespace from both ends of this string and returns a new string, without mo
+- [[JavaScript__Reference__Global_Objects__String__trimEnd]] — The **`trimEnd()`** method of  values removes whitespace from the end of this string and returns a new string, without m
+- [[JavaScript__Reference__Global_Objects__String__trimStart]] — The **`trimStart()`** method of  values removes whitespace from the beginning of this string and returns a new string, w
+- [[JavaScript__Reference__Global_Objects__String__valueOf]] — The **`valueOf()`** method of  values returns this string value.
+- [[JavaScript__Reference__Global_Objects__SuppressedError]] — The **`SuppressedError`** object represents an error generated while handing another error. It is generated during resou
+- [[JavaScript__Reference__Global_Objects__SuppressedError__SuppressedError]] — The **`SuppressedError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__SuppressedError__error]] — The **`error`** data property of a  instance contains a reference to the error that results in the suppression.
+- [[JavaScript__Reference__Global_Objects__SuppressedError__suppressed]] — The **`suppressed`** data property of a  instance contains a reference to the original error that got suppressed because
+- [[JavaScript__Reference__Global_Objects__Symbol]] — **`Symbol`** is a built-in object whose constructor returns a `symbol` [primitive](/en-US/docs/Glossary/Primitive) — als
+- [[JavaScript__Reference__Global_Objects__Symbol__Symbol]] — The **`Symbol()`** function returns primitive values of type Symbol.
+- [[JavaScript__Reference__Global_Objects__Symbol__Symbol.toPrimitive]] — The **`[Symbol.toPrimitive]()`** method of  values returns this symbol value.
+- [[JavaScript__Reference__Global_Objects__Symbol__asyncDispose]] — The **`Symbol.asyncDispose`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__Symbol__asyncIterator]] — The **`Symbol.asyncIterator`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Refere
+- [[JavaScript__Reference__Global_Objects__Symbol__description]] — The **`description`** accessor property of  values returns a string containing the description of this symbol, or `undef
+- [[JavaScript__Reference__Global_Objects__Symbol__dispose]] — The **`Symbol.dispose`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Gl
+- [[JavaScript__Reference__Global_Objects__Symbol__for]] — The **`Symbol.for()`** static method searches for existing symbols
+- [[JavaScript__Reference__Global_Objects__Symbol__hasInstance]] — The **`Symbol.hasInstance`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Referenc
+- [[JavaScript__Reference__Global_Objects__Symbol__isConcatSpreadable]] — The **`Symbol.isConcatSpreadable`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/R
+- [[JavaScript__Reference__Global_Objects__Symbol__iterator]] — The **`Symbol.iterator`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/G
+- [[JavaScript__Reference__Global_Objects__Symbol__keyFor]] — The **`Symbol.keyFor()`** static method retrieves a shared symbol
+- [[JavaScript__Reference__Global_Objects__Symbol__match]] — The **`Symbol.match`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Glob
+- [[JavaScript__Reference__Global_Objects__Symbol__matchAll]] — The **`Symbol.matchAll`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/G
+- [[JavaScript__Reference__Global_Objects__Symbol__replace]] — The **`Symbol.replace`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Gl
+- [[JavaScript__Reference__Global_Objects__Symbol__search]] — The **`Symbol.search`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Glo
+- [[JavaScript__Reference__Global_Objects__Symbol__species]] — The **`Symbol.species`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Gl
+- [[JavaScript__Reference__Global_Objects__Symbol__split]] — The **`Symbol.split`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Reference/Glob
+- [[JavaScript__Reference__Global_Objects__Symbol__toPrimitive]] — The **`Symbol.toPrimitive`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Referenc
+- [[JavaScript__Reference__Global_Objects__Symbol__toString]] — The **`toString()`** method of  values returns a string representing this symbol value.
+- [[JavaScript__Reference__Global_Objects__Symbol__toStringTag]] — The **`Symbol.toStringTag`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Referenc
+- [[JavaScript__Reference__Global_Objects__Symbol__unscopables]] — The **`Symbol.unscopables`** static data property represents the [well-known symbol](/en-US/docs/Web/JavaScript/Referenc
+- [[JavaScript__Reference__Global_Objects__Symbol__valueOf]] — The **`valueOf()`** method of  values returns this symbol value.
+- [[JavaScript__Reference__Global_Objects__SyntaxError]] — The **`SyntaxError`** object represents an error when trying to interpret syntactically invalid code. It is thrown when 
+- [[JavaScript__Reference__Global_Objects__SyntaxError__SyntaxError]] — The **`SyntaxError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal]] — The **`Temporal`** object enables date and time management in various scenarios, including built-in time zone and calend
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration]] — The **`Temporal.Duration`** object represents a difference between two time points, which can be used in date/time arith
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__Duration]] — The **`Temporal.Duration()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__abs]] — The **`abs()`** method of  instances returns a new `Temporal.Duration` object with the absolute value of this duration (
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__add]] — The **`add()`** method of  instances returns a new `Temporal.Duration` object with the sum of this duration and a given 
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__blank]] — The **`blank`** accessor property of  instances returns a boolean that is `true` if this duration represents a zero dura
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__compare]] — The **`Temporal.Duration.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first duration
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__days]] — The **`days`** accessor property of  instances returns an integer representing the number of days in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__from]] — The **`Temporal.Duration.from()`** static method creates a new `Temporal.Duration` object from another `Temporal.Duratio
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__hours]] — The **`hours`** accessor property of  instances returns an integer representing the number of hours in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__microseconds]] — The **`microseconds`** accessor property of  instances returns an integer representing the number of microseconds in the
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__milliseconds]] — The **`milliseconds`** accessor property of  instances returns an integer representing the number of milliseconds in the
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__minutes]] — The **`minutes`** accessor property of  instances returns an integer representing the number of minutes in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__months]] — The **`months`** accessor property of  instances returns an integer representing the number of months in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__nanoseconds]] — The **`nanoseconds`** accessor property of  instances returns an integer representing the number of nanoseconds in the d
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__negated]] — The **`negated()`** method of  instances returns a new `Temporal.Duration` object with the negated value of this duratio
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__round]] — The **`round()`** method of  instances returns a new `Temporal.Duration` object with the duration rounded to the given s
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__seconds]] — The **`seconds`** accessor property of  instances returns an integer representing the number of seconds in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__sign]] — The **`sign`** accessor property of  instances returns `1` if this duration is positive, `-1` if negative, and `0` if ze
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.Duration` object with the difference between this dura
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this duration in the same [ISO 8601 format](/en-US
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this durati
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__toString]] — The **`toString()`** method of  instances returns a string representing this duration in the [ISO 8601 format](/en-US/do
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__total]] — The **`total()`** method of  instances returns a number representing the total duration in the given unit.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.Duration` instances from being [implicitly 
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__weeks]] — The **`weeks`** accessor property of  instances returns an integer representing the number of weeks in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__with]] — The **`with()`** method of  instances returns a new `Temporal.Duration` object representing this duration with some fiel
+- [[JavaScript__Reference__Global_Objects__Temporal__Duration__years]] — The **`years`** accessor property of  instances returns an integer representing the number of years in the duration.
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant]] — The **`Temporal.Instant`** object represents a unique point in time, with nanosecond precision. It is fundamentally repr
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__Instant]] — The **`Temporal.Instant()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__add]] — The **`add()`** method of  instances returns a new `Temporal.Instant` object representing this instant moved forward by 
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__compare]] — The **`Temporal.Instant.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first instant c
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__epochMilliseconds]] — The **`epochMilliseconds`** accessor property of  instances returns an integer representing the number of milliseconds e
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__epochNanoseconds]] — The **`epochNanoseconds`** accessor property of  instances returns a  representing the number of nanoseconds elapsed sin
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__equals]] — The **`equals()`** method of  instances returns `true` if this instant is equivalent in value to another instant (in a f
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__from]] — The **`Temporal.Instant.from()`** static method creates a new `Temporal.Instant` object from another `Temporal.Instant` 
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__fromEpochMilliseconds]] — The **`Temporal.Instant.fromEpochMilliseconds()`** static method creates a new `Temporal.Instant` object from the number
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__fromEpochNanoseconds]] — The **`Temporal.Instant.fromEpochNanoseconds()`** static method creates a new `Temporal.Instant` object from the number 
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__round]] — The **`round()`** method of  instances returns a new `Temporal.Instant` object representing this instant rounded to the 
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another instant (in a form c
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.Instant` object representing this instant moved backwa
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this instant in the same [RFC 9557 format](/en-US/
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this instan
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__toString]] — The **`toString()`** method of  instances returns a string representing this instant in the [RFC 9557 format](/en-US/doc
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__toZonedDateTimeISO]] — The **`toZonedDateTimeISO()`** method of  instances returns a new  object representing this instant in the specified tim
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this instant to another inst
+- [[JavaScript__Reference__Global_Objects__Temporal__Instant__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.Instant` instances from being [implicitly c
+- [[JavaScript__Reference__Global_Objects__Temporal__Now]] — The **`Temporal.Now`** namespace object contains static methods for getting the current time in various formats.
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__instant]] — The **`Temporal.Now.instant()`** static method returns the current time as a  object.
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__plainDateISO]] — The **`Temporal.Now.plainDateISO()`** static method returns the current date as a  object, in the ISO 8601 calendar and 
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__plainDateTimeISO]] — The **`Temporal.Now.plainDateTimeISO()`** static method returns the current date and time as a  object, in the ISO 8601 
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__plainTimeISO]] — The **`Temporal.Now.plainTimeISO()`** static method returns the current time as a  object, in the specified time zone.
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__timeZoneId]] — The **`Temporal.Now.timeZoneId()`** static method returns a [time zone identifier](/en-US/docs/Web/JavaScript/Reference/
+- [[JavaScript__Reference__Global_Objects__Temporal__Now__zonedDateTimeISO]] — The **`Temporal.Now.zonedDateTimeISO()`** static method returns the current date and time as a  object, in the ISO 8601 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate]] — The **`Temporal.PlainDate`** object represents a calendar date (a date without a time or time zone); for example, an eve
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime]] — The **`Temporal.PlainDateTime`** object represents a date (calendar date) and time (wall-clock time) without a time zone
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__PlainDateTime]] — The **`Temporal.PlainDateTime()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__add]] — The **`add()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time moved for
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__calendarId]] — The **`calendarId`** accessor property of  instances returns a string representing the [calendar](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__compare]] — The **`Temporal.PlainDateTime.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first dat
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__day]] — The **`day`** accessor property of  instances returns a positive integer representing the 1-based day index in the month
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__dayOfWeek]] — The **`dayOfWeek`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__dayOfYear]] — The **`dayOfYear`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__daysInMonth]] — The **`daysInMonth`** accessor property of  instances returns a positive integer representing the number of days in the 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__daysInWeek]] — The **`daysInWeek`** accessor property of  instances returns a positive integer representing the number of days in the w
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__daysInYear]] — The **`daysInYear`** accessor property of  instances returns a positive integer representing the number of days in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__equals]] — The **`equals()`** method of  instances returns `true` if this date-time is equivalent in value to another date-time (in
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__era]] — The **`era`** accessor property of  instances returns a calendar-specific lowercase string representing the era of this 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__eraYear]] — The **`eraYear`** accessor property of  instances returns a non-negative integer representing the year of this date with
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__from]] — The **`Temporal.PlainDateTime.from()`** static method creates a new `Temporal.PlainDateTime` object from another `Tempor
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__hour]] — The **`hour`** accessor property of  instances returns an integer from 0 to 23 representing the hour component of this t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__inLeapYear]] — The **`inLeapYear`** accessor property of  instances returns a boolean indicating whether this date is in a leap year. A
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__microsecond]] — The **`microsecond`** accessor property of  instances returns an integer from 0 to 999 representing the microsecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__millisecond]] — The **`millisecond`** accessor property of  instances returns an integer from 0 to 999 representing the millisecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__minute]] — The **`minute`** accessor property of  instances returns an integer from 0 to 59 representing the minute component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__month]] — The **`month`** accessor property of  instances returns a positive integer representing the 1-based month index in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__monthCode]] — The **`monthCode`** accessor property of  instances returns a calendar-specific string representing the month of this da
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__monthsInYear]] — The **`monthsInYear`** accessor property of  instances returns a positive integer representing the number of months in t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__nanosecond]] — The **`nanosecond`** accessor property of  instances returns an integer from 0 to 999 representing the nanosecond (10-9 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__round]] — The **`round()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time rounded
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__second]] — The **`second`** accessor property of  instances returns an integer from 0 to 59 representing the second component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another date-time (in a form
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time move
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this date-time in the same [RFC 9557 format](/en-U
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this date-t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toPlainDate]] — The **`toPlainDate()`** method of  instances returns a new  object representing the date part (year, month, day) of this
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toPlainTime]] — The **`toPlainTime()`** method of  instances returns a new  object representing the time part (hour, minute, second, and
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toString]] — The **`toString()`** method of  instances returns a string representing this date-time in the [RFC 9557 format](/en-US/d
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__toZonedDateTime]] — The **`toZonedDateTime()`** method of  instances returns a new  instance representing the same date-time as this plain d
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this date-time to another da
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.PlainDateTime` instances from being [implic
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__weekOfYear]] — The **`weekOfYear`** accessor property of  instances returns a positive integer representing the 1-based week index in t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__with]] — The **`with()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time with som
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__withCalendar]] — The **`withCalendar()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__withPlainTime]] — The **`withPlainTime()`** method of  instances returns a new `Temporal.PlainDateTime` object representing this date-time
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__year]] — The **`year`** accessor property of  instances returns an integer representing the number of years of this date relative
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDateTime__yearOfWeek]] — The **`yearOfWeek`** accessor property of  instances returns an integer representing the year to be paired with the  of 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__PlainDate]] — The **`Temporal.PlainDate()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__add]] — The **`add()`** method of  instances returns a new `Temporal.PlainDate` object representing this date moved forward by a
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__calendarId]] — The **`calendarId`** accessor property of  instances returns a string representing the [calendar](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__compare]] — The **`Temporal.PlainDate.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first date co
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__day]] — The **`day`** accessor property of  instances returns a positive integer representing the 1-based day index in the month
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__dayOfWeek]] — The **`dayOfWeek`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__dayOfYear]] — The **`dayOfYear`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__daysInMonth]] — The **`daysInMonth`** accessor property of  instances returns a positive integer representing the number of days in the 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__daysInWeek]] — The **`daysInWeek`** accessor property of  instances returns a positive integer representing the number of days in the w
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__daysInYear]] — The **`daysInYear`** accessor property of  instances returns a positive integer representing the number of days in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__equals]] — The **`equals()`** method of  instances returns `true` if this date is equivalent in value to another date (in a form co
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__era]] — The **`era`** accessor property of  instances returns a calendar-specific lowercase string representing the era of this 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__eraYear]] — The **`eraYear`** accessor property of  instances returns a non-negative integer representing the year of this date with
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__from]] — The **`Temporal.PlainDate.from()`** static method creates a new `Temporal.PlainDate` object from another `Temporal.Plain
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__inLeapYear]] — The **`inLeapYear`** accessor property of  instances returns a boolean indicating whether this date is in a leap year. A
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__month]] — The **`month`** accessor property of  instances returns a positive integer representing the 1-based month index in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__monthCode]] — The **`monthCode`** accessor property of  instances returns a calendar-specific string representing the month of this da
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__monthsInYear]] — The **`monthsInYear`** accessor property of  instances returns a positive integer representing the number of months in t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another date (in a form conv
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.PlainDate` object representing this date moved backwar
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this date in the same [RFC 9557 format](/en-US/doc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this date. 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toPlainDateTime]] — The **`toPlainDateTime()`** method of  instances returns a new  object representing this date and a supplied time in the
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toPlainMonthDay]] — The **`toPlainMonthDay()`** method of  instances returns a new  object representing the  and  of this date in the same c
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toPlainYearMonth]] — The **`toPlainYearMonth()`** method of  instances returns a new  object representing the  and  of this date in the same 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toString]] — The **`toString()`** method of  instances returns a string representing this date in the [RFC 9557 format](/en-US/docs/W
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__toZonedDateTime]] — The **`toZonedDateTime()`** method of  instances returns a new  object representing this date, a supplied time, and a su
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this date to another date (i
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.PlainDate` instances from being [implicitly
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__weekOfYear]] — The **`weekOfYear`** accessor property of  instances returns a positive integer representing the 1-based week index in t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__with]] — The **`with()`** method of  instances returns a new `Temporal.PlainDate` object representing this date with some fields 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__withCalendar]] — The **`withCalendar()`** method of  instances returns a new `Temporal.PlainDate` object representing this date interpret
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__year]] — The **`year`** accessor property of  instances returns an integer representing the number of years of this date relative
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainDate__yearOfWeek]] — The **`yearOfWeek`** accessor property of  instances returns an integer representing the year to be paired with the  of 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay]] — The **`Temporal.PlainMonthDay`** object represents the month and day of a calendar date, without a year or time zone; fo
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__PlainMonthDay]] — The **`Temporal.PlainMonthDay()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__calendarId]] — The **`calendarId`** accessor property of  instances returns a string representing the [calendar](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__day]] — The **`day`** accessor property of  instances returns a positive integer representing the 1-based day index in the month
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__equals]] — The **`equals()`** method of  instances returns `true` if this month-day is equivalent in value to another month-day (in
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__from]] — The **`Temporal.PlainMonthDay.from()`** static method creates a new `Temporal.PlainMonthDay` object from another `Tempor
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__monthCode]] — The **`monthCode`** accessor property of  instances returns a calendar-specific string representing the month of this da
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this month-day in the same [RFC 9557 format](/en-U
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this month-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__toPlainDate]] — The **`toPlainDate()`** method of  instances returns a new  object representing this month-day and a supplied year in th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__toString]] — The **`toString()`** method of  instances returns a string representing this month-day in the [RFC 9557 format](/en-US/d
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.PlainMonthDay` instances from being [implic
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainMonthDay__with]] — The **`with()`** method of  instances returns a new `Temporal.PlainMonthDay` object representing this month-day with som
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime]] — The **`Temporal.PlainTime`** object represents a time without a date or time zone; for example, a recurring event that h
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__PlainTime]] — The **`Temporal.PlainTime()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__add]] — The **`add()`** method of  instances returns a new `Temporal.PlainTime` object representing this time moved forward by a
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__compare]] — The **`Temporal.PlainTime.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first time co
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__equals]] — The **`equals()`** method of  instances returns `true` if this time is equivalent in value to another time (in a form co
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__from]] — The **`Temporal.PlainTime.from()`** static method creates a new `Temporal.PlainTime` object from another `Temporal.Plain
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__hour]] — The **`hour`** accessor property of  instances returns an integer from 0 to 23 representing the hour component of this t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__microsecond]] — The **`microsecond`** accessor property of  instances returns an integer from 0 to 999 representing the microsecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__millisecond]] — The **`millisecond`** accessor property of  instances returns an integer from 0 to 999 representing the millisecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__minute]] — The **`minute`** accessor property of  instances returns an integer from 0 to 59 representing the minute component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__nanosecond]] — The **`nanosecond`** accessor property of  instances returns an integer from 0 to 999 representing the nanosecond (10-9 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__round]] — The **`round()`** method of  instances returns a new `Temporal.PlainTime` object representing this time rounded to the g
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__second]] — The **`second`** accessor property of  instances returns an integer from 0 to 59 representing the second component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another time (in a form conv
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.PlainTime` object representing this time moved backwar
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this time in the same [RFC 9557 format](/en-US/doc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this time. 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__toString]] — The **`toString()`** method of  instances returns a string representing this time in the [RFC 9557 format](/en-US/docs/W
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this time to another time (i
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.PlainTime` instances from being [implicitly
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainTime__with]] — The **`with()`** method of  instances returns a new `Temporal.PlainTime` object representing this time with some fields 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth]] — The **`Temporal.PlainYearMonth`** object represents the year and month of a calendar date, without a day or time zone; f
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__PlainYearMonth]] — The **`Temporal.PlainYearMonth()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__add]] — The **`add()`** method of  instances returns a new `Temporal.PlainYearMonth` object representing this year-month moved f
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__calendarId]] — The **`calendarId`** accessor property of  instances returns a string representing the [calendar](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__compare]] — The **`Temporal.PlainYearMonth.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first ye
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__daysInMonth]] — The **`daysInMonth`** accessor property of  instances returns a positive integer representing the number of days in the 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__daysInYear]] — The **`daysInYear`** accessor property of  instances returns a positive integer representing the number of days in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__equals]] — The **`equals()`** method of  instances returns `true` if this year-month is equivalent in value to another year-month (
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__era]] — The **`era`** accessor property of  instances returns a calendar-specific lowercase string representing the era of this 
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__eraYear]] — The **`eraYear`** accessor property of  instances returns a non-negative integer representing the year of this year-mont
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__from]] — The **`Temporal.PlainYearMonth.from()`** static method creates a new `Temporal.PlainYearMonth` object from another `Temp
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__inLeapYear]] — The **`inLeapYear`** accessor property of  instances returns a boolean indicating whether this year-month is in a leap y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__month]] — The **`month`** accessor property of  instances returns a positive integer representing the 1-based month index in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__monthCode]] — The **`monthCode`** accessor property of  instances returns a calendar-specific string representing the month of this ye
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__monthsInYear]] — The **`monthsInYear`** accessor property of  instances returns a positive integer representing the number of months in t
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another year-month (in a for
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.PlainYearMonth` object representing this year-month mo
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this year-month in the same [RFC 9557 format](/en-
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this year-m
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__toPlainDate]] — The **`toPlainDate()`** method of  instances returns a new  object representing this year-month and a supplied day in th
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__toString]] — The **`toString()`** method of  instances returns a string representing this year-month in the [RFC 9557 format](/en-US/
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this year-month to another y
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.PlainYearMonth` instances from being [impli
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__with]] — The **`with()`** method of  instances returns a new `Temporal.PlainYearMonth` object representing this year-month with s
+- [[JavaScript__Reference__Global_Objects__Temporal__PlainYearMonth__year]] — The **`year`** accessor property of  instances returns an integer representing the number of years of this year-month re
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime]] — The **`Temporal.ZonedDateTime`** object represents a date and time with a time zone. It is fundamentally represented as 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__ZonedDateTime]] — The **`Temporal.ZonedDateTime()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__add]] — The **`add()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time moved for
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__calendarId]] — The **`calendarId`** accessor property of  instances returns a string representing the [calendar](/en-US/docs/Web/JavaSc
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__compare]] — The **`Temporal.ZonedDateTime.compare()`** static method returns a number (-1, 0, or 1) indicating whether the first dat
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__day]] — The **`day`** accessor property of  instances returns a positive integer representing the 1-based day index in the month
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__dayOfWeek]] — The **`dayOfWeek`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__dayOfYear]] — The **`dayOfYear`** accessor property of  instances returns a positive integer representing the 1-based day index in the
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__daysInMonth]] — The **`daysInMonth`** accessor property of  instances returns a positive integer representing the number of days in the 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__daysInWeek]] — The **`daysInWeek`** accessor property of  instances returns a positive integer representing the number of days in the w
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__daysInYear]] — The **`daysInYear`** accessor property of  instances returns a positive integer representing the number of days in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__epochMilliseconds]] — The **`epochMilliseconds`** accessor property of  instances returns an integer representing the number of milliseconds e
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__epochNanoseconds]] — The **`epochNanoseconds`** accessor property of  instances returns a  representing the number of nanoseconds elapsed sin
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__equals]] — The **`equals()`** method of  instances returns `true` if this date-time is equivalent in value to another date-time (in
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__era]] — The **`era`** accessor property of  instances returns a calendar-specific lowercase string representing the era of this 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__eraYear]] — The **`eraYear`** accessor property of  instances returns a non-negative integer representing the year of this date with
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__from]] — The **`Temporal.ZonedDateTime.from()`** static method creates a new `Temporal.ZonedDateTime` object from another `Tempor
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__getTimeZoneTransition]] — The **`getTimeZoneTransition()`** method of  instances returns a  object representing the closest instant after or befor
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__hour]] — The **`hour`** accessor property of  instances returns an integer from 0 to 23 representing the hour component of this t
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__hoursInDay]] — The **`hoursInDay`** accessor property of  instances returns a positive integer representing the number of hours in the 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__inLeapYear]] — The **`inLeapYear`** accessor property of  instances returns a boolean indicating whether this date is in a leap year. A
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__microsecond]] — The **`microsecond`** accessor property of  instances returns an integer from 0 to 999 representing the microsecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__millisecond]] — The **`millisecond`** accessor property of  instances returns an integer from 0 to 999 representing the millisecond (10-
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__minute]] — The **`minute`** accessor property of  instances returns an integer from 0 to 59 representing the minute component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__month]] — The **`month`** accessor property of  instances returns a positive integer representing the 1-based month index in the y
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__monthCode]] — The **`monthCode`** accessor property of  instances returns a calendar-specific string representing the month of this da
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__monthsInYear]] — The **`monthsInYear`** accessor property of  instances returns a positive integer representing the number of months in t
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__nanosecond]] — The **`nanosecond`** accessor property of  instances returns an integer from 0 to 999 representing the nanosecond (10-9 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__offset]] — The **`offset`** accessor property of  instances returns a string representing the [offset](/en-US/docs/Web/JavaScript/R
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__offsetNanoseconds]] — The **`offsetNanoseconds`** accessor property of  instances returns an integer representing the [offset](/en-US/docs/Web
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__round]] — The **`round()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time rounded
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__second]] — The **`second`** accessor property of  instances returns an integer from 0 to 59 representing the second component of th
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__since]] — The **`since()`** method of  instances returns a new  object representing the duration from another date-time (in a form
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__startOfDay]] — The **`startOfDay()`** method of  instances returns a  object representing the first instant of this date in the time zo
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__subtract]] — The **`subtract()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time move
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__timeZoneId]] — The **`timeZoneId`** accessor property of  instances returns a string representing the [time zone identifier](/en-US/doc
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toInstant]] — The **`toInstant()`** method of  instances returns a new  object representing the instant of this date-time.
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toJSON]] — The **`toJSON()`** method of  instances returns a string representing this date-time in the same [RFC 9557 format](/en-U
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string with a language-sensitive representation of this date-t
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toPlainDate]] — The **`toPlainDate()`** method of  instances returns a new  object representing the date portion of this date-time.
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toPlainDateTime]] — The **`toPlainDateTime()`** method of  instances returns a new  object representing the date and time portions of this d
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toPlainTime]] — The **`toPlainTime()`** method of  instances returns a new  object representing the time portion of this date-time.
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__toString]] — The **`toString()`** method of  instances returns a string representing this date-time in the [RFC 9557 format](/en-US/d
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__until]] — The **`until()`** method of  instances returns a new  object representing the duration from this date-time to another da
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__valueOf]] — The **`valueOf()`** method of  instances throws a , which prevents `Temporal.ZonedDateTime` instances from being [implic
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__weekOfYear]] — The **`weekOfYear`** accessor property of  instances returns a positive integer representing the 1-based week index in t
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__with]] — The **`with()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time with som
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__withCalendar]] — The **`withCalendar()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time 
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__withPlainTime]] — The **`withPlainTime()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing this date-time
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__withTimeZone]] — The **`withTimeZone()`** method of  instances returns a new `Temporal.ZonedDateTime` object representing the same instan
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__year]] — The **`year`** accessor property of  instances returns an integer representing the number of years of this date relative
+- [[JavaScript__Reference__Global_Objects__Temporal__ZonedDateTime__yearOfWeek]] — The **`yearOfWeek`** accessor property of  instances returns an integer representing the year to be paired with the  of 
+- [[JavaScript__Reference__Global_Objects__TypeError]] — The **`TypeError`** object represents an error when an operation could not be performed, typically (but not exclusively)
+- [[JavaScript__Reference__Global_Objects__TypeError__TypeError]] — The **`TypeError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__TypedArray]] — A **_TypedArray_** object describes an array-like view of an
+- [[JavaScript__Reference__Global_Objects__TypedArray__BYTES_PER_ELEMENT]] — The **`TypedArray.BYTES_PER_ELEMENT`** static data property represents the size in bytes of each element in a typed arra
+- [[JavaScript__Reference__Global_Objects__TypedArray__Symbol.iterator]] — The **`[Symbol.iterator]()`** method of  instances implements the [iterable protocol](/en-US/docs/Web/JavaScript/Referen
+- [[JavaScript__Reference__Global_Objects__TypedArray__Symbol.species]] — The **`TypedArray[Symbol.species]`** static accessor property returns the constructor used to construct return values fr
+- [[JavaScript__Reference__Global_Objects__TypedArray__at]] — The **`at()`** method of  instances takes an integer value and returns the item at that index, allowing for positive and
+- [[JavaScript__Reference__Global_Objects__TypedArray__buffer]] — The **`buffer`** accessor property of  instances returns the  or  referenced by this typed array at construction time.
+- [[JavaScript__Reference__Global_Objects__TypedArray__byteLength]] — The **`byteLength`** accessor property of  instances returns the length (in bytes) of this typed array.
+- [[JavaScript__Reference__Global_Objects__TypedArray__byteOffset]] — The **`byteOffset`** accessor property of  instances returns the offset (in bytes) of this typed array from the start of
+- [[JavaScript__Reference__Global_Objects__TypedArray__copyWithin]] — The **`copyWithin()`** method of  instances shallow copies part of this typed array to another location in the same type
+- [[JavaScript__Reference__Global_Objects__TypedArray__entries]] — The **`entries()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Obj
+- [[JavaScript__Reference__Global_Objects__TypedArray__every]] — The **`every()`** method of  instances returns `false` if it finds an element in the array that does not satisfy the pro
+- [[JavaScript__Reference__Global_Objects__TypedArray__fill]] — The **`fill()`** method of  instances changes all elements within a range of indices in a typed array to a static value.
+- [[JavaScript__Reference__Global_Objects__TypedArray__filter]] — The **`filter()`** method of  instances creates a copy of a portion of a given typed array, filtered down to just the el
+- [[JavaScript__Reference__Global_Objects__TypedArray__find]] — The **`find()`** method of  instances returns the first element in the provided typed array that satisfies the provided 
+- [[JavaScript__Reference__Global_Objects__TypedArray__findIndex]] — The **`findIndex()`** method of  instances returns the index of the first element in a typed array that satisfies the pr
+- [[JavaScript__Reference__Global_Objects__TypedArray__findLast]] — The **`findLast()`** method of  instances iterates the typed array in reverse order and returns the value of the first e
+- [[JavaScript__Reference__Global_Objects__TypedArray__findLastIndex]] — The **`findLastIndex()`** method of  instances iterates the typed array in reverse order and returns the index of the fi
+- [[JavaScript__Reference__Global_Objects__TypedArray__forEach]] — The **`forEach()`** method of  instances executes a provided function once for each typed array element. This method has
+- [[JavaScript__Reference__Global_Objects__TypedArray__from]] — The **`TypedArray.from()`** static method creates a new
+- [[JavaScript__Reference__Global_Objects__TypedArray__includes]] — The **`includes()`** method of  instances determines whether a typed array includes a certain value among its entries, r
+- [[JavaScript__Reference__Global_Objects__TypedArray__indexOf]] — The **`indexOf()`** method of  instances returns the first index at which a given element can be found in the typed arra
+- [[JavaScript__Reference__Global_Objects__TypedArray__join]] — The **`join()`** method of  instances creates and returns a new string by concatenating all of the elements in this type
+- [[JavaScript__Reference__Global_Objects__TypedArray__keys]] — The **`keys()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Object
+- [[JavaScript__Reference__Global_Objects__TypedArray__lastIndexOf]] — The **`lastIndexOf()`** method of  instances returns the last index at which a given element can be found in the typed a
+- [[JavaScript__Reference__Global_Objects__TypedArray__length]] — The **`length`** accessor property of  instances returns the length (in elements) of this typed array.
+- [[JavaScript__Reference__Global_Objects__TypedArray__map]] — The **`map()`** method of  instances creates a new typed array populated with the results of calling a provided function
+- [[JavaScript__Reference__Global_Objects__TypedArray__of]] — The **`TypedArray.of()`** static method creates a new
+- [[JavaScript__Reference__Global_Objects__TypedArray__reduce]] — The **`reduce()`** method of  instances executes a user-supplied \
+- [[JavaScript__Reference__Global_Objects__TypedArray__reduceRight]] — The **`reduceRight()`** method of  instances applies a function against an accumulator and each value of the typed array
+- [[JavaScript__Reference__Global_Objects__TypedArray__reverse]] — The **`reverse()`** method of  instances reverses a typed array _[in place](https://en.wikipedia.org/wiki/In-place_algor
+- [[JavaScript__Reference__Global_Objects__TypedArray__set]] — The **`set()`** method of  instances stores multiple values in the typed
+- [[JavaScript__Reference__Global_Objects__TypedArray__slice]] — The **`slice()`** method of  instances returns a copy of a portion of a typed array into a new typed array object select
+- [[JavaScript__Reference__Global_Objects__TypedArray__some]] — The **`some()`** method of  instances returns `true` if it finds an element in the array that satisfies the provided tes
+- [[JavaScript__Reference__Global_Objects__TypedArray__sort]] — The **`sort()`** method of  instances sorts the elements of a typed array _[in place](https://en.wikipedia.org/wiki/In-p
+- [[JavaScript__Reference__Global_Objects__TypedArray__subarray]] — The **`subarray()`** method of  instances returns a new typed array
+- [[JavaScript__Reference__Global_Objects__TypedArray__toLocaleString]] — The **`toLocaleString()`** method of  instances returns a string representing the elements of the typed array. The eleme
+- [[JavaScript__Reference__Global_Objects__TypedArray__toReversed]] — The **`toReversed()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#c
+- [[JavaScript__Reference__Global_Objects__TypedArray__toSorted]] — The **`toSorted()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#cop
+- [[JavaScript__Reference__Global_Objects__TypedArray__toString]] — The **`toString()`** method of  instances returns a string representing the specified typed array and its elements. This
+- [[JavaScript__Reference__Global_Objects__TypedArray__values]] — The **`values()`** method of  instances returns a new _[array iterator](/en-US/docs/Web/JavaScript/Reference/Global_Obje
+- [[JavaScript__Reference__Global_Objects__TypedArray__with]] — The **`with()`** method of  instances is the [copying](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#copying
+- [[JavaScript__Reference__Global_Objects__URIError]] — The **`URIError`** object represents an error when a global URI handling function was used in a wrong way.
+- [[JavaScript__Reference__Global_Objects__URIError__URIError]] — The **`URIError()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__Uint16Array]] — The **`Uint16Array`** typed array represents an array of 16-bit unsigned integers in the platform byte order. If control
+- [[JavaScript__Reference__Global_Objects__Uint16Array__Uint16Array]] — The **`Uint16Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is 
+- [[JavaScript__Reference__Global_Objects__Uint32Array]] — The **`Uint32Array`** typed array represents an array of 32-bit unsigned integers in the platform byte order. If control
+- [[JavaScript__Reference__Global_Objects__Uint32Array__Uint32Array]] — The **`Uint32Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is 
+- [[JavaScript__Reference__Global_Objects__Uint8Array]] — The **`Uint8Array`** typed array represents an array of 8-bit unsigned integers. The contents are initialized to `0` unl
+- [[JavaScript__Reference__Global_Objects__Uint8Array__Uint8Array]] — The **`Uint8Array()`** constructor creates  objects. The contents are initialized to `0` unless initialization data is e
+- [[JavaScript__Reference__Global_Objects__Uint8Array__fromBase64]] — The **`Uint8Array.fromBase64()`** static method creates a new  object from a [base64](/en-US/docs/Glossary/Base64)-encod
+- [[JavaScript__Reference__Global_Objects__Uint8Array__fromHex]] — The **`Uint8Array.fromHex()`** static method creates a new  object from a hexadecimal string.
+- [[JavaScript__Reference__Global_Objects__Uint8Array__setFromBase64]] — The **`setFromBase64()`** method of  instances populates this `Uint8Array` object with bytes from a [base64](/en-US/docs
+- [[JavaScript__Reference__Global_Objects__Uint8Array__setFromHex]] — The **`setFromHex()`** method of  instances populates this `Uint8Array` object with bytes from a hex-encoded string, ret
+- [[JavaScript__Reference__Global_Objects__Uint8Array__toBase64]] — The **`toBase64()`** method of  instances returns a [base64](/en-US/docs/Glossary/Base64)-encoded string based on the da
+- [[JavaScript__Reference__Global_Objects__Uint8Array__toHex]] — The **`toHex()`** method of  instances returns a hex-encoded string based on the data in this `Uint8Array` object.
+- [[JavaScript__Reference__Global_Objects__Uint8ClampedArray]] — The **`Uint8ClampedArray`** typed array represents an array of 8-bit unsigned integers clamped to 0–255. The contents ar
+- [[JavaScript__Reference__Global_Objects__Uint8ClampedArray__Uint8ClampedArray]] — The **`Uint8ClampedArray()`** constructor creates  objects. The contents are initialized to `0` unless initialization da
+- [[JavaScript__Reference__Global_Objects__WeakMap]] — A **`WeakMap`** is a collection of key/value pairs whose keys must be objects or [non-registered symbols](/en-US/docs/We
+- [[JavaScript__Reference__Global_Objects__WeakMap__WeakMap]] — The **`WeakMap()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__WeakMap__delete]] — The **`delete()`** method of  instances removes the entry specified by the key from this `WeakMap`.
+- [[JavaScript__Reference__Global_Objects__WeakMap__get]] — The **`get()`** method of  instances returns the value corresponding to the key in this `WeakMap`, or `undefined` if the
+- [[JavaScript__Reference__Global_Objects__WeakMap__getOrInsert]] — The **`getOrInsert()`** method of  instances returns the value corresponding to the specified key in this `WeakMap`. If 
+- [[JavaScript__Reference__Global_Objects__WeakMap__getOrInsertComputed]] — The **`getOrInsertComputed()`** method of  instances returns the value corresponding to the specified key in this `WeakM
+- [[JavaScript__Reference__Global_Objects__WeakMap__has]] — The **`has()`** method of  instances returns a boolean indicating whether an entry with the specified key exists in this
+- [[JavaScript__Reference__Global_Objects__WeakMap__set]] — The **`set()`** method of  instances adds a new entry with a specified key and value to this `WeakMap`, or updates an ex
+- [[JavaScript__Reference__Global_Objects__WeakRef]] — A **`WeakRef`** object lets you hold a weak reference to another object, without preventing that object from getting gar
+- [[JavaScript__Reference__Global_Objects__WeakRef__WeakRef]] — The **`WeakRef()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__WeakRef__deref]] — The **`deref()`** method of  instances returns this `WeakRef`'s target value, or `undefined` if the target value has bee
+- [[JavaScript__Reference__Global_Objects__WeakSet]] — A **`WeakSet`** is a collection of garbage-collectable values, including objects and [non-registered symbols](/en-US/doc
+- [[JavaScript__Reference__Global_Objects__WeakSet__WeakSet]] — The **`WeakSet()`** constructor creates  objects.
+- [[JavaScript__Reference__Global_Objects__WeakSet__add]] — The **`add()`** method of  instances inserts the specified value into this set, if it is not already present.
+- [[JavaScript__Reference__Global_Objects__WeakSet__delete]] — The **`delete()`** method of  instances removes the specified value from this set, if it is in the set.
+- [[JavaScript__Reference__Global_Objects__WeakSet__has]] — The **`has()`** method of  instances returns a boolean indicating whether the specified value exists in this `WeakSet` o
+- [[JavaScript__Reference__Global_Objects__decodeURI]] — The **`decodeURI()`** function decodes a Uniform Resource Identifier (URI) previously created by  or a similar routine.
+- [[JavaScript__Reference__Global_Objects__decodeURIComponent]] — The **`decodeURIComponent()`** function decodes a Uniform Resource Identifier (URI) component previously created by  or 
+- [[JavaScript__Reference__Global_Objects__encodeURI]] — The **`encodeURI()`** function encodes a  by replacing each instance of certain characters by one, two, three, or four e
+- [[JavaScript__Reference__Global_Objects__encodeURIComponent]] — The **`encodeURIComponent()`** function encodes a  by replacing each instance of certain characters by one, two, three, 
+- [[JavaScript__Reference__Global_Objects__escape]] — The **`escape()`** function computes a new string in which certain characters have been replaced by hexadecimal escape s
+- [[JavaScript__Reference__Global_Objects__eval]] — The **`eval()`** function evaluates JavaScript code represented as a string and returns its completion value. The source
+- [[JavaScript__Reference__Global_Objects__globalThis]] — The **`globalThis`** global property contains the [global `this`](/en-US/docs/Web/JavaScript/Reference/Operators/this#gl
+- [[JavaScript__Reference__Global_Objects__isFinite]] — The **`isFinite()`** function determines whether a value is finite, first converting the value to a number if necessary.
+- [[JavaScript__Reference__Global_Objects__isNaN]] — The **`isNaN()`** function determines whether a value is , first converting the value to a number if necessary. Because 
+- [[JavaScript__Reference__Global_Objects__parseFloat]] — The **`parseFloat()`** function parses a string argument and returns a floating point number.
+- [[JavaScript__Reference__Global_Objects__parseInt]] — The **`parseInt()`** function parses a string argument and returns an integer of the specified [radix](https://en.wikipe
+- [[JavaScript__Reference__Global_Objects__undefined]] — The **`undefined`** global property represents the primitive value [`undefined`](/en-US/docs/Web/JavaScript/Guide/Data_s
+- [[JavaScript__Reference__Global_Objects__unescape]] — The **`unescape()`** function computes a new string in which hexadecimal escape sequences are replaced with the characte
+- [[JavaScript__Reference__Iteration_protocols]] — **Iteration protocols** aren't new built-ins or syntax, but _protocols_. These protocols can be implemented by any objec
+- [[JavaScript__Reference__JavaScript_technologies_overview]] — Whereas [HTML](/en-US/docs/Web/HTML) defines a webpage's structure and content and [CSS](/en-US/docs/Web/CSS) sets the f
+- [[JavaScript__Reference__Lexical_grammar]] — This page describes JavaScript's lexical grammar. JavaScript source text is just a sequence of characters — in order for
+- [[JavaScript__Reference__Operators]] — This chapter documents all the JavaScript language operators, expressions and keywords.
+- [[JavaScript__Reference__Operators__Addition]] — The **addition (`+`)** operator produces the sum of numeric operands or string concatenation.
+- [[JavaScript__Reference__Operators__Addition_assignment]] — The **addition assignment (`+=`)** operator performs [addition](/en-US/docs/Web/JavaScript/Reference/Operators/Addition)
+- [[JavaScript__Reference__Operators__Assignment]] — The **assignment (`=`)** operator is used to assign a value to a variable or property. The assignment expression itself 
+- [[JavaScript__Reference__Operators__Bitwise_AND]] — The **bitwise AND (`&`)** operator returns a number or BigInt whose binary representation has a `1` in each bit position
+- [[JavaScript__Reference__Operators__Bitwise_AND_assignment]] — The **bitwise AND assignment (`&=`)** operator performs [bitwise AND](/en-US/docs/Web/JavaScript/Reference/Operators/Bit
+- [[JavaScript__Reference__Operators__Bitwise_NOT]] — The **bitwise NOT (`~`)** operator returns a number or BigInt whose binary representation has a `1` in each bit position
+- [[JavaScript__Reference__Operators__Bitwise_OR]] — The **bitwise OR (`|`)** operator returns a number or BigInt whose binary representation has a `1` in each bit position 
+- [[JavaScript__Reference__Operators__Bitwise_OR_assignment]] — The **bitwise OR assignment (`|=`)** operator performs [bitwise OR](/en-US/docs/Web/JavaScript/Reference/Operators/Bitwi
+- [[JavaScript__Reference__Operators__Bitwise_XOR]] — The **bitwise XOR (`^`)** operator returns a number or BigInt whose binary representation has a `1` in each bit position
+- [[JavaScript__Reference__Operators__Bitwise_XOR_assignment]] — The **bitwise XOR assignment (`^=`)** operator performs [bitwise XOR](/en-US/docs/Web/JavaScript/Reference/Operators/Bit
+- [[JavaScript__Reference__Operators__Comma_operator]] — The **comma (`,`)** operator evaluates each of its operands (from left to right) and returns the value of the last opera
+- [[JavaScript__Reference__Operators__Conditional_operator]] — The **conditional (ternary) operator** is the only JavaScript operator that takes three operands:
+- [[JavaScript__Reference__Operators__Decrement]] — The **decrement (`--`)** operator decrements (subtracts one from) its operand and returns the value before or after the 
+- [[JavaScript__Reference__Operators__Destructuring]] — The **destructuring** syntax is a JavaScript syntax that makes it possible to unpack values from arrays, or properties f
+- [[JavaScript__Reference__Operators__Division]] — The **division (`/`)** operator produces the quotient of its operands where the left operand is the dividend and the rig
+- [[JavaScript__Reference__Operators__Division_assignment]] — The **division assignment (`/=`)** operator performs [division](/en-US/docs/Web/JavaScript/Reference/Operators/Division)
+- [[JavaScript__Reference__Operators__Equality]] — The **equality (`==`)** operator checks whether its two operands are equal,
+- [[JavaScript__Reference__Operators__Exponentiation]] — The **exponentiation (`**`)** operator returns the result of raising the first operand to the power of the second operan
+- [[JavaScript__Reference__Operators__Exponentiation_assignment]] — The **exponentiation assignment (`**=`)** operator performs [exponentiation](/en-US/docs/Web/JavaScript/Reference/Operat
+- [[JavaScript__Reference__Operators__Greater_than]] — The **greater than (`>`)** operator returns `true` if the left
+- [[JavaScript__Reference__Operators__Greater_than_or_equal]] — The **greater than or equal (`>=`)** operator returns `true` if
+- [[JavaScript__Reference__Operators__Grouping]] — The **grouping `( )`** operator controls the precedence of evaluation in expressions. It also acts as a container for ar
+- [[JavaScript__Reference__Operators__Increment]] — The **increment (`++`)** operator increments (adds one to) its operand and returns the value before or after the increme
+- [[JavaScript__Reference__Operators__Inequality]] — The **inequality (`!=`)** operator checks whether its two operands are not
+- [[JavaScript__Reference__Operators__Left_shift]] — For BigInts, there's no truncation. Conceptually, understand positive BigInts as having an infinite number of leading `0
+- [[JavaScript__Reference__Operators__Left_shift_assignment]] — The **left shift assignment (`<<=`)** operator performs [left shift](/en-US/docs/Web/JavaScript/Reference/Operators/Left
+- [[JavaScript__Reference__Operators__Less_than]] — The **less than (``](/en-US/docs/Web/JavaScript/Reference/Operators/Greater_than), [`>=`](/en-US/docs/Web/JavaScript/Ref
+- [[JavaScript__Reference__Operators__Less_than_or_equal]] — The **less than or equal (` y` are both `false`:
+- [[JavaScript__Reference__Operators__Logical_AND]] — The **logical AND (`&&`)** (logical conjunction) operator for a set of boolean operands will be `true` if and only if al
+- [[JavaScript__Reference__Operators__Logical_AND_assignment]] — The **logical AND assignment (`&&=`)** operator only evaluates the right operand and assigns to the left if the left ope
+- [[JavaScript__Reference__Operators__Logical_NOT]] — The **logical NOT (`!`)** (logical complement, negation) operator takes truth to
+- [[JavaScript__Reference__Operators__Logical_OR]] — The **logical OR (`||`)** (logical disjunction) operator for a set of operands
+- [[JavaScript__Reference__Operators__Logical_OR_assignment]] — The **logical OR assignment (`||=`)** operator only evaluates the right operand and assigns to the left if the left oper
+- [[JavaScript__Reference__Operators__Multiplication]] — The **multiplication (`*`)** operator produces the product of the operands.
+- [[JavaScript__Reference__Operators__Multiplication_assignment]] — The **multiplication assignment (`*=`)** operator performs [multiplication](/en-US/docs/Web/JavaScript/Reference/Operato
+- [[JavaScript__Reference__Operators__Nullish_coalescing]] — The **nullish coalescing (`??`)** operator is a logical
+- [[JavaScript__Reference__Operators__Nullish_coalescing_assignment]] — The **nullish coalescing assignment (`??=`)** operator, also known as the **logical nullish assignment** operator, only 
+- [[JavaScript__Reference__Operators__Object_initializer]] — An **object initializer** is a comma-delimited list of zero or more pairs of property names and associated values of an 
+- [[JavaScript__Reference__Operators__Operator_precedence]] — **Operator precedence** determines how operators are parsed concerning each other. Operators with higher precedence beco
+- [[JavaScript__Reference__Operators__Optional_chaining]] — The **optional chaining (`?.`)** operator accesses an object's property or calls a function. If the object accessed or f
+- [[JavaScript__Reference__Operators__Property_accessors]] — **Property accessors** provide access to an object's properties by using the dot notation or the bracket notation.
+- [[JavaScript__Reference__Operators__Remainder]] — The **remainder (`%`)** operator returns the remainder left over when one operand is divided by a second operand. It alw
+- [[JavaScript__Reference__Operators__Remainder_assignment]] — The **remainder assignment (`%=`)** operator performs [remainder](/en-US/docs/Web/JavaScript/Reference/Operators/Remaind
+- [[JavaScript__Reference__Operators__Right_shift]] — The **right shift (`>>`)** operator returns a number or BigInt whose binary representation is the first operand shifted 
+- [[JavaScript__Reference__Operators__Right_shift_assignment]] — The **right shift assignment (`>>=`)** operator performs [right shift](/en-US/docs/Web/JavaScript/Reference/Operators/Ri
+- [[JavaScript__Reference__Operators__Spread_syntax]] — The **spread (`...`)** syntax allows an iterable, such as an array or string, to be expanded in places where zero or mor
+- [[JavaScript__Reference__Operators__Strict_equality]] — The **strict equality (`===`)** operator checks whether its two operands are
+- [[JavaScript__Reference__Operators__Strict_inequality]] — The **strict inequality (`!==`)** operator checks whether its two operands are
+- [[JavaScript__Reference__Operators__Subtraction]] — The **subtraction (`-`)** operator subtracts the two operands, producing their difference.
+- [[JavaScript__Reference__Operators__Subtraction_assignment]] — The **subtraction assignment (`-=`)** operator performs [subtraction](/en-US/docs/Web/JavaScript/Reference/Operators/Sub
+- [[JavaScript__Reference__Operators__Unary_negation]] — The **unary negation (`-`)** operator precedes its operand and negates it.
+- [[JavaScript__Reference__Operators__Unary_plus]] — The **unary plus (`+`)** operator precedes its operand and evaluates to its
+- [[JavaScript__Reference__Operators__Unsigned_right_shift]] — The **unsigned right shift (`>>>`)** operator returns a number whose binary representation is the first operand shifted 
+- [[JavaScript__Reference__Operators__Unsigned_right_shift_assignment]] — The **unsigned right shift assignment (`>>>=`)** operator performs [unsigned right shift](/en-US/docs/Web/JavaScript/Ref
+- [[JavaScript__Reference__Operators__async_function*]] — The **`async function*`** keywords can be used to define an async generator function inside an expression.
+- [[JavaScript__Reference__Operators__async_function]] — The **`async function`** keywords can be used to define an async function inside an expression.
+- [[JavaScript__Reference__Operators__await]] — The **`await`** operator is used to wait for a  and get its fulfillment value. It can only be used inside an [async func
+- [[JavaScript__Reference__Operators__class]] — The **`class`** keyword can be used to define a class inside an expression.
+- [[JavaScript__Reference__Operators__delete]] — The **`delete`** operator removes a property from an object. If the property's value is an object and there are no more 
+- [[JavaScript__Reference__Operators__function*]] — The **`function*`** keyword can be used to define a generator function inside an expression.
+- [[JavaScript__Reference__Operators__function]] — The **`function`** keyword can be used to define a function inside an expression.
+- [[JavaScript__Reference__Operators__import]] — The **`import()`** syntax, commonly called _dynamic import_, is a function-like expression that allows loading an ECMASc
+- [[JavaScript__Reference__Operators__import.meta]] — The **`import.meta`** meta-property exposes context-specific metadata to a JavaScript module. It contains information ab
+- [[JavaScript__Reference__Operators__import.meta__resolve]] — **`import.meta.resolve()`** is a built-in function defined on the [`import.meta`](/en-US/docs/Web/JavaScript/Reference/O
+- [[JavaScript__Reference__Operators__in]] — The **`in`** operator returns `true` if the specified property is in the specified object or its prototype chain.
+- [[JavaScript__Reference__Operators__instanceof]] — The **`instanceof`** operator tests to see if the `prototype` property of a constructor appears anywhere in the prototyp
+- [[JavaScript__Reference__Operators__new]] — The **`new`** operator lets developers create an instance of a user-defined object type or of one of the built-in object
+- [[JavaScript__Reference__Operators__new.target]] — The **`new.target`** meta-property lets you detect whether a function or constructor was called using the [`new`](/en-US
+- [[JavaScript__Reference__Operators__null]] — The **`null`** keyword refers to the [`null`](/en-US/docs/Web/JavaScript/Guide/Data_structures#null_type) [primitive val
+- [[JavaScript__Reference__Operators__super]] — The **`super`** keyword is used to access properties on an object literal or class's [[Prototype]], or invoke a supercla
+- [[JavaScript__Reference__Operators__this]] — The **`this`** keyword refers to the context where a piece of code, such as a function's body, is supposed to run. Most 
+- [[JavaScript__Reference__Operators__typeof]] — The **`typeof`** operator returns a string indicating the type of the operand's value.
+- [[JavaScript__Reference__Operators__void]] — The **`void`** operator evaluates the given
+- [[JavaScript__Reference__Operators__yield*]] — The **`yield*`** operator can be used within generator (sync or async) functions to delegate to another [iterable](/en-U
+- [[JavaScript__Reference__Operators__yield]] — The **`yield`** operator is used to pause and resume a [generator function](/en-US/docs/Web/JavaScript/Reference/Stateme
+- [[JavaScript__Reference__Regular_expressions]] — A **regular expression** (_regex_ for short) allow developers to match strings against a pattern, extract submatch infor
+- [[JavaScript__Reference__Regular_expressions__Backreference]] — A **backreference** refers to the submatch of a previous [capturing group](/en-US/docs/Web/JavaScript/Reference/Regular_
+- [[JavaScript__Reference__Regular_expressions__Capturing_group]] — A **capturing group** groups a subpattern, allowing you to apply a [quantifier](/en-US/docs/Web/JavaScript/Reference/Reg
+- [[JavaScript__Reference__Regular_expressions__Character_class]] — A **character class** matches any character in or not in a custom set of characters. When the [`v`](/en-US/docs/Web/Java
+- [[JavaScript__Reference__Regular_expressions__Character_class_escape]] — A **character class escape** is an escape sequence that represents a set of characters.
+- [[JavaScript__Reference__Regular_expressions__Character_escape]] — A **character escape** represents a character that may not be able to be conveniently represented in its literal form.
+- [[JavaScript__Reference__Regular_expressions__Disjunction]] — A **disjunction** specifies multiple alternatives. Any alternative matching the input causes the entire disjunction to b
+- [[JavaScript__Reference__Regular_expressions__Input_boundary_assertion]] — An **input boundary assertion** checks if the current position in the string is an input boundary. An input boundary is 
+- [[JavaScript__Reference__Regular_expressions__Literal_character]] — A **literal character** specifies exactly itself to be matched in the input text.
+- [[JavaScript__Reference__Regular_expressions__Lookahead_assertion]] — A **lookahead assertion** \
+- [[JavaScript__Reference__Regular_expressions__Lookbehind_assertion]] — A **lookbehind assertion** \
+- [[JavaScript__Reference__Regular_expressions__Modifier]] — A **modifier** overrides [flag](/en-US/docs/Web/JavaScript/Reference/Regular_expressions#regex_flags) settings in a spec
+- [[JavaScript__Reference__Regular_expressions__Named_backreference]] — A **named backreference** refers to the submatch of a previous [named capturing group](/en-US/docs/Web/JavaScript/Refere
+- [[JavaScript__Reference__Regular_expressions__Named_capturing_group]] — A **named capturing group** is a particular kind of [capturing group](/en-US/docs/Web/JavaScript/Reference/Regular_expre
+- [[JavaScript__Reference__Regular_expressions__Non-capturing_group]] — A **non-capturing group** groups a subpattern, allowing you to apply a [quantifier](/en-US/docs/Web/JavaScript/Reference
+- [[JavaScript__Reference__Regular_expressions__Quantifier]] — A **quantifier** repeats an [atom](/en-US/docs/Web/JavaScript/Reference/Regular_expressions#atoms) a certain number of t
+- [[JavaScript__Reference__Regular_expressions__Unicode_character_class_escape]] — A **unicode character class escape** is a kind of [character class escape](/en-US/docs/Web/JavaScript/Reference/Regular_
+- [[JavaScript__Reference__Regular_expressions__Wildcard]] — A **wildcard** matches all characters except line terminators. It also matches line terminators if the `s` flag is set.
+- [[JavaScript__Reference__Regular_expressions__Word_boundary_assertion]] — A **word boundary assertion** checks if the current position in the string is a word boundary. A word boundary is where 
+- [[JavaScript__Reference__Statements]] — JavaScript applications consist of statements with an appropriate syntax. A single statement may span multiple lines. Mu
+- [[JavaScript__Reference__Statements__Empty]] — An **empty statement** is used to provide no statement, although the
+- [[JavaScript__Reference__Statements__Expression_statement]] — An **expression statement** is an expression used in a place where a statement is expected. The expression is evaluated 
+- [[JavaScript__Reference__Statements__async_function*]] — The **`async function*`** declaration creates a  of a new async generator function to a given name.
+- [[JavaScript__Reference__Statements__async_function]] — The **`async function`** declaration creates a  of a new async function to a given name. The `await` keyword is permitte
+- [[JavaScript__Reference__Statements__await_using]] — The **`await using`** declaration declares block-scoped local variables that are _asynchronously disposed_. Like , varia
+- [[JavaScript__Reference__Statements__block]] — A **block statement** is used to group zero or more statements. The block is delimited by a pair of braces (\
+- [[JavaScript__Reference__Statements__break]] — The **`break`** statement terminates the current loop or  statement and transfers program control to the statement follo
+- [[JavaScript__Reference__Statements__class]] — The **`class`** declaration creates a  of a new [class](/en-US/docs/Web/JavaScript/Reference/Classes) to a given name.
+- [[JavaScript__Reference__Statements__const]] — The **`const`** declaration declares block-scoped local variables. The value of a constant can't be changed through reas
+- [[JavaScript__Reference__Statements__continue]] — The **`continue`** statement terminates execution of the statements in the current iteration of the current or labeled l
+- [[JavaScript__Reference__Statements__debugger]] — The **`debugger`** statement invokes any available debugging
+- [[JavaScript__Reference__Statements__do...while]] — The **`do...while`** statement creates a loop that executes a specified statement as long as the test condition evaluate
+- [[JavaScript__Reference__Statements__export]] — The **`export`** declaration is used to export values from a JavaScript module. Exported values can then be imported int
+- [[JavaScript__Reference__Statements__for-await...of]] — The **`for await...of`** statement creates a loop iterating over [async iterable objects](/en-US/docs/Web/JavaScript/Ref
+- [[JavaScript__Reference__Statements__for...in]] — The **`for...in`** statement iterates over all [enumerable string properties](/en-US/docs/Web/JavaScript/Guide/Enumerabi
+- [[JavaScript__Reference__Statements__for...of]] — The **`for...of`** statement executes a loop that operates on a sequence of values sourced from an [iterable object](/en
+- [[JavaScript__Reference__Statements__for]] — The **`for`** statement creates a loop that consists of three optional expressions, enclosed in parentheses and separate
+- [[JavaScript__Reference__Statements__function*]] — The **`function*`** declaration creates a  of a new generator function to a given name. A generator function can be exit
+- [[JavaScript__Reference__Statements__function]] — The **`function`** declaration creates a  of a new function to a given name.
+- [[JavaScript__Reference__Statements__if...else]] — The **`if...else`** statement executes a statement if a specified condition is . If the condition is , another statement
+- [[JavaScript__Reference__Statements__import]] — The static **`import`** declaration is used to import read-only live  which are [exported](/en-US/docs/Web/JavaScript/Re
+- [[JavaScript__Reference__Statements__import__with]] — The **import attributes** feature instructs the runtime about how a module should be loaded, including the behavior of m
+- [[JavaScript__Reference__Statements__label]] — A **labeled statement** is any [statement](/en-US/docs/Web/JavaScript/Reference/Statements) that is prefixed with an ide
+- [[JavaScript__Reference__Statements__let]] — The **`let`** declaration declares re-assignable, block-scoped local variables, optionally initializing each to a value.
+- [[JavaScript__Reference__Statements__return]] — The **`return`** statement ends function execution and specifies a value to be returned to the function caller.
+- [[JavaScript__Reference__Statements__switch]] — The **`switch`** statement evaluates an [expression](/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators), matchi
+- [[JavaScript__Reference__Statements__throw]] — The **`throw`** statement throws a user-defined exception. Execution of the current function will stop (the statements a
+- [[JavaScript__Reference__Statements__try...catch]] — The **`try...catch`** statement is comprised of a `try` block and either a `catch` block, a `finally` block, or both. Th
+- [[JavaScript__Reference__Statements__using]] — The **`using`** declaration declares block-scoped local variables that are _synchronously disposed_. Like , variables de
+- [[JavaScript__Reference__Statements__var]] — The **`var`** statement declares function-scoped or globally-scoped variables, optionally initializing each to a value.
+- [[JavaScript__Reference__Statements__while]] — The **`while`** statement creates a loop that executes a specified statement as long as the test condition evaluates to 
+- [[JavaScript__Reference__Statements__with]] — The **`with`** statement extends the scope chain for a statement.
+- [[JavaScript__Reference__Strict_mode]] — JavaScript's strict mode is a way to _opt in_ to a restricted variant of JavaScript, thereby implicitly opting-out of \
+- [[JavaScript__Reference__Template_literals]] — **Template literals** are literals delimited with backtick (`` ` ``) characters, allowing for [multi-line strings](#mult
+- [[JavaScript__Reference__Trailing_commas]] — **Trailing commas** (sometimes called \
+- [[Web__JavaScript]] — JavaScript (JS) is a lightweight interpreted (or just-in-time compiled) programming language with first-class functions.
+- [[Web__JavaScript__Guide]] — The JavaScript Guide shows you how to use JavaScript and gives an overview of the language. If you need exhaustive infor
+- [[Web__JavaScript__Guide__Closures]] — A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lex
+- [[Web__JavaScript__Guide__Control_flow_and_error_handling]] — JavaScript supports a compact set of statements, specifically
+- [[Web__JavaScript__Guide__Data_structures]] — Programming languages all have built-in data structures, but these often differ from one language to another. This artic
+- [[Web__JavaScript__Guide__Enumerability_and_ownership_of_properties]] — Every property in JavaScript objects can be classified by three factors:
+- [[Web__JavaScript__Guide__Equality_comparisons_and_sameness]] — JavaScript provides three different value-comparison operations:
+- [[Web__JavaScript__Guide__Expressions_and_operators]] — This chapter describes JavaScript's expressions and operators, including assignment, comparison, arithmetic, bitwise, lo
+- [[Web__JavaScript__Guide__Functions]] — Functions are one of the fundamental building blocks in JavaScript. A function in JavaScript is similar to a procedure—a
+- [[Web__JavaScript__Guide__Grammar_and_types]] — This chapter discusses JavaScript's basic grammar, variable declarations, data types and literals.
+- [[Web__JavaScript__Guide__Indexed_collections]] — This chapter introduces collections of data which are ordered by an index value. This includes arrays and array-like con
+- [[Web__JavaScript__Guide__Inheritance_and_the_prototype_chain]] — In programming, inheritance refers to passing down characteristics from a parent to a child so that a new piece of code 
+- [[Web__JavaScript__Guide__Internationalization]] — The Intl object is the namespace for the ECMAScript Internationalization API, which provides a wide range of locale- and
+- [[Web__JavaScript__Guide__Introduction]] — This chapter introduces JavaScript and discusses some of its fundamental concepts.
+- [[Web__JavaScript__Guide__Iterators_and_generators]] — Iterators and Generators bring the concept of iteration directly into the core language and provide a mechanism for cust
+- [[Web__JavaScript__Guide__Keyed_collections]] — This chapter introduces collections of data which are indexed by a key; Map and Set objects contain elements which are i
+- [[Web__JavaScript__Guide__Language_overview]] — JavaScript is a multi-paradigm, dynamic language with types and operators, standard built-in objects, and methods. Its s
+- [[Web__JavaScript__Guide__Loops_and_iteration]] — Loops offer a quick and easy way to do something repeatedly. This
+- [[Web__JavaScript__Guide__Memory_management]] — Low-level languages like C, have manual memory management primitives such as malloc() and free(). In contrast, JavaScrip
+- [[Web__JavaScript__Guide__Meta_programming]] — The Proxy and Reflect objects allow you to intercept and define custom behavior for fundamental language operations (e.g
+- [[Web__JavaScript__Guide__Modules]] — This guide gives you all you need to get started with JavaScript module syntax.
+- [[Web__JavaScript__Guide__Numbers_and_strings]] — This chapter introduces the two most fundamental data types in JavaScript: numbers and strings. We will introduce their 
+- [[Web__JavaScript__Guide__Regular_expressions]] — Regular expressions are patterns used to match character combinations in strings.
+- [[Web__JavaScript__Guide__Regular_expressions__Assertions]] — Assertions include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicati
+- [[Web__JavaScript__Guide__Regular_expressions__Character_classes]] — Character classes distinguish kinds of characters such as, for example, distinguishing between letters and digits.
+- [[Web__JavaScript__Guide__Regular_expressions__Cheatsheet]] — This page provides an overall cheat sheet of all the capabilities of RegExp syntax by aggregating the content of the art
+
+## MDN CSS (`mdn-css/`)
+
+共 1225 个页面
+
+- [[CSS]] — **Cascading Style Sheets** (**CSS**) is a [stylesheet](/en-US/docs/Web/API/StyleSheet) language used to describe the pre
+- [[CSS__Guides]] — This page lists CSS modules, which reflect how CSS specifications are structured. Each module provides an overview of th
+- [[CSS__Guides__Anchor_positioning]] — The **CSS anchor positioning** module defines features that allow you to tether elements together. Certain elements are 
+- [[CSS__Guides__Anchor_positioning__Anchored_container_queries]] — [CSS anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning) includes mechanisms for providing [fallback opti
+- [[CSS__Guides__Anchor_positioning__Try_options_hiding]] — When using [CSS anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning), an important consideration is ensuri
+- [[CSS__Guides__Anchor_positioning__Using]] — The **CSS anchor positioning** module defines features that allow you to tether elements together. Elements can be defin
+- [[CSS__Guides__Animations]] — The **CSS animations** module lets you animate the values of CSS properties, such as background-position and transform, 
+- [[CSS__Guides__Animations__Animatable_properties]] — [CSS Animations](/en-US/docs/Web/CSS/Guides/Animations) and [Transitions](/en-US/docs/Web/CSS/Guides/Transitions) rely o
+- [[CSS__Guides__Animations__Using]] — **CSS animations** make it possible to animate transitions from one CSS style configuration to another. Animations consi
+- [[CSS__Guides__Backgrounds_and_borders]] — The **CSS backgrounds and borders** module provides properties for adding backgrounds, borders, rounded corners, and box
+- [[CSS__Guides__Backgrounds_and_borders__Border-image_generator]] — This tool can be used to generate CSS  values.
+- [[CSS__Guides__Backgrounds_and_borders__Border-radius_generator]] — This tool can be used to generate CSS  effects.
+- [[CSS__Guides__Backgrounds_and_borders__Box-shadow_generator]] — This tool lets you construct CSS  effects, to add box shadow effects to your CSS objects.
+- [[CSS__Guides__Backgrounds_and_borders__Resizing_background_images]] — The **** [CSS](/en-US/docs/Web/CSS) property lets you resize the background image of an element, overriding the default 
+- [[CSS__Guides__Backgrounds_and_borders__Scaling_SVG_backgrounds]] — Given the flexibility of SVG images, there's a lot to keep in mind when using them as background images with the  proper
+- [[CSS__Guides__Backgrounds_and_borders__Using_multiple_backgrounds]] — You can apply **multiple backgrounds** to elements. These are layered atop one another with the first background you pro
+- [[CSS__Guides__Basic_user_interface]] — The **CSS basic user interface** module allows you to define the rendering and functionality of features related to the 
+- [[CSS__Guides__Borders_and_box_decorations]] — The **CSS borders and box decorations** module provides properties for adding borders, shaped corners, and box shadows t
+- [[CSS__Guides__Box_alignment]] — The **CSS box alignment** module specifies CSS features relating to the alignment of boxes within their containers. It d
+- [[CSS__Guides__Box_alignment__In_block_abspos_tables]] — The [CSS box alignment](/en-US/docs/Web/CSS/Guides/Box_alignment) module details how alignment works in various layout m
+- [[CSS__Guides__Box_alignment__In_flexbox]] — The [box alignment](/en-US/docs/Web/CSS/Guides/Box_alignment) module details how alignment works in various layout metho
+- [[CSS__Guides__Box_alignment__In_grid_layout]] — The [CSS box alignment](/en-US/docs/Web/CSS/Guides/Box_alignment) module details how alignment works in various layout m
+- [[CSS__Guides__Box_alignment__In_multi-column_layout]] — The [CSS box alignment](/en-US/docs/Web/CSS/Guides/Box_alignment) module details how alignment works in various layout m
+- [[CSS__Guides__Box_alignment__Overview]] — The [CSS box alignment](/en-US/docs/Web/CSS/Guides/Box_alignment) module specifies CSS features that relate to the align
+- [[CSS__Guides__Box_model]] — The **CSS box model** module defines the `margin` and `padding` properties, which along with the [height](/en-US/docs/We
+- [[CSS__Guides__Box_model__Introduction]] — When laying out a document, the browser's rendering engine represents each element as a rectangular box according to the
+- [[CSS__Guides__Box_model__Margin_collapsing]] — The [top](/en-US/docs/Web/CSS/Reference/Properties/margin-top) and [bottom](/en-US/docs/Web/CSS/Reference/Properties/mar
+- [[CSS__Guides__Box_sizing]] — The **CSS box sizing** module enables you to specify how elements fit their content or fit into a particular layout cont
+- [[CSS__Guides__Box_sizing__Aspect_ratios]] — Every element rendered to the page has a height and a width, and, therefore, an , which is the ratio between the width a
+- [[CSS__Guides__CSSOM_view]] — The **CSSOM view** module lets you manipulate the visual view of a document, including getting the position of element l
+- [[CSS__Guides__CSSOM_view__Viewport_concepts]] — This article explains the concept of the  — what it is and its impact in terms of CSS, SVG, and mobile devices. This art
+- [[CSS__Guides__Cascade]] — The **CSS cascading and inheritance** module defines the rules for assigning values to properties by way of cascading an
+- [[CSS__Guides__Cascade__Inheritance]] — In CSS, **inheritance** controls what happens when no value is specified for a property on an element.
+- [[CSS__Guides__Cascade__Introduction]] — The **cascade** is an algorithm that defines how user agents combine property values originating from different sources.
+- [[CSS__Guides__Cascade__Property_value_processing]] — For every element in a document tree, the browser assigns a value to every CSS property that applies to that element. Th
+- [[CSS__Guides__Cascade__Shorthand_properties]] — **_Shorthand properties_** are CSS properties that let you set the values of multiple other CSS properties in one declar
+- [[CSS__Guides__Cascade__Specificity]] — **Specificity** is the algorithm used by browsers to determine the [CSS declaration](/en-US/docs/Learn_web_development/C
+- [[CSS__Guides__Cascading_variables]] — The **CSS custom properties for cascading variables** module adds support for cascading variables in CSS properties and 
+- [[CSS__Guides__Cascading_variables__Using_custom_properties]] — **Custom properties** (sometimes referred to as **CSS variables** or **cascading variables**) are entities defined by CS
+- [[CSS__Guides__Color_adjustment]] — The **CSS color adjustment** module provides a model and controls automatic color adjustment by the user agent to handle
+- [[CSS__Guides__Colors]] — The **CSS colors** module defines colors, color types, color blending, opacity, and how you can apply these colors and e
+- [[CSS__Guides__Colors__Applying_color]] — With [CSS](/en-US/docs/Web/CSS), there are lots of ways to add color to your [HTML](/en-US/docs/Web/HTML) [elements](/en
+- [[CSS__Guides__Colors__Color_format_converter]] — This tool lets you enter or pick a color and copy its corresponding value in any CSS [color format](/en-US/docs/Web/CSS/
+- [[CSS__Guides__Colors__Color_mixer]] — This tool lets you mix two colors in any color space using the  function and copy the resulting color in any CSS color f
+- [[CSS__Guides__Colors__Color_values]] — To represent a color in CSS, you have to find a way to translate the analog concept of \
+- [[CSS__Guides__Colors__Using_color_wisely]] — Choosing the right colors for a website can be tricky, especially if you aren't well-grounded in art, design, or at leas
+- [[CSS__Guides__Colors__Using_relative_colors]] — The [CSS colors module](/en-US/docs/Web/CSS/Guides/Colors) defines **relative color syntax**, which allows a CSS  value 
+- [[CSS__Guides__Compositing_and_blending]] — The **CSS compositing and blending** module defines how an element's background layers can be blended together, how an e
+- [[CSS__Guides__Conditional_rules]] — The **CSS conditional rules** module defines CSS media and support queries, enabling you to define styles that are only 
+- [[CSS__Guides__Conditional_rules__Container_scroll-state_queries]] — **Container scroll-state queries** are a type of [container query](/en-US/docs/Web/CSS/Reference/At-rules/@container). R
+- [[CSS__Guides__Conditional_rules__Using_feature_queries]] — **Feature queries** are conditional group rules that test whether the user agent supports or doesn't support one or more
+- [[CSS__Guides__Containment]] — The **CSS containment** module defines containment and container queries.
+- [[CSS__Guides__Containment__Container_queries]] — Container queries enable you to apply styles to an element based on certain attributes of its container:
+- [[CSS__Guides__Containment__Container_size_and_style_queries]] — [Container queries](/en-US/docs/Web/CSS/Guides/Containment/Container_queries) enable you to apply styles to elements nes
+- [[CSS__Guides__Containment__Using]] — CSS containment improves the performance of web pages by allowing the browser to isolate a subtree of the page from the 
+- [[CSS__Guides__Counter_styles]] — The **CSS counter styles** module lets you define your own counter styles to manage the appearance of [markers](/en-US/d
+- [[CSS__Guides__Counter_styles__Using_counters]] — **CSS counters** let you adjust the appearance of content based on its location in a document.
+- [[CSS__Guides__Custom_functions_and_mixins]] — The **CSS custom functions and mixins** module allows developers to create reusable blocks of CSS code that can accept a
+- [[CSS__Guides__Custom_functions_and_mixins__Using_custom_functions]] — CSS custom functions enable you to create reusable blocks of CSS code that can accept arguments, contain complex logic (
+- [[CSS__Guides__Custom_highlight_API]] — The **CSS custom highlight API** module provides a programmatic way to target specific ranges of text defined by range o
+- [[CSS__Guides__Display]] — The **CSS display** module defines how the CSS formatting box tree is generated from the document element tree and defin
+- [[CSS__Guides__Display__Block_and_inline_layout]] — In this guide, we will explore the basics of how Block and Inline elements behave when they are part of the normal flow.
+- [[CSS__Guides__Display__Block_formatting_context]] — A **block formatting context** (BFC) is a part of a visual CSS rendering of a web page. It's the region in which the lay
+- [[CSS__Guides__Display__Containing_block]] — The size and position of an element are often impacted by its **containing block**. Most often, the containing block is 
+- [[CSS__Guides__Display__Flow_layout]] — _Normal Flow_, or Flow Layout, is the way that block and inline elements are displayed on a page before any changes are 
+- [[CSS__Guides__Display__Flow_layout_and_overflow]] — When there is more content than can fit into a container, an overflow situation occurs. Understanding how overflow behav
+- [[CSS__Guides__Display__Flow_layout_and_writing_modes]] — The CSS 2.1 specification, which details how normal flow behaves, assumes a horizontal writing mode. [Layout](/en-US/doc
+- [[CSS__Guides__Display__Formatting_contexts]] — This article introduces the concept of formatting contexts, of which there are several types, including block formatting
+- [[CSS__Guides__Display__In_flow_and_out_of_flow]] — The [previous guide](/en-US/docs/Web/CSS/Guides/Display/Block_and_inline_layout) explained block and inline layout in no
+- [[CSS__Guides__Display__Multi-keyword_syntax]] — The [CSS display module](/en-US/docs/Web/CSS/Guides/Display) defines a multi-keyword syntax for the CSS  property. This 
+- [[CSS__Guides__Display__Visual_formatting_model]] — In CSS, the **visual formatting model** describes how user agents take the document tree, and process and display it for
+- [[CSS__Guides__Easing_functions]] — The **CSS easing functions** module defines easing functions, which provide a means to control the transformation of val
+- [[CSS__Guides__Environment_variables]] — The **CSS environment variables** module defines the concept of environment variables and the  function. Environment var
+- [[CSS__Guides__Environment_variables__Using]] — The [CSS environment variables module](/en-US/docs/Web/CSS/Guides/Environment_variables) introduces the concept of envir
+- [[CSS__Guides__Filter_effects]] — The properties in the **CSS filter effects** module let you define a way of processing an element's rendering before the
+- [[CSS__Guides__Filter_effects__Using]] — Have you ever hovered over a black-and-white or sepia image and the full-color image came into view instantly? Have you 
+- [[CSS__Guides__Flexible_box_layout]] — The **CSS flexible box layout** module defines a CSS box model optimized for user interface design, and the layout of it
+- [[CSS__Guides__Flexible_box_layout__Aligning_items]] — One of the reasons flexbox is so useful is that it enables proper alignment, including providing a quick method of verti
+- [[CSS__Guides__Flexible_box_layout__Basic_concepts]] — The [flexible box layout](/en-US/docs/Web/CSS/Guides/Flexible_box_layout) module (usually referred to as flexbox) is a o
+- [[CSS__Guides__Flexible_box_layout__Controlling_flex_item_ratios]] — In this guide, we explore the three properties that control the size and flexibility of flex items along the main axis: 
+- [[CSS__Guides__Flexible_box_layout__Ordering_items]] — Layout methods such as flexbox and grid enable controlling the order of content. In this article, we will take a look at
+- [[CSS__Guides__Flexible_box_layout__Relationship_with_other_layout_methods]] — In this article, we will take a look at how flexbox fits in with all the other CSS modules. We'll find out which specifi
+- [[CSS__Guides__Flexible_box_layout__Use_cases]] — In this guide, we will take a look at some of the common use cases for flexbox — those places where flexbox makes more s
+- [[CSS__Guides__Flexible_box_layout__Wrapping_items]] — Flexbox was designed as a single-dimensional layout tool — it deals with laying out items as a row or column — but not b
+- [[CSS__Guides__Font_loading]] — The **CSS font loading** module describes events and interfaces used for dynamically loading font resources.
+- [[CSS__Guides__Fonts]] — The **CSS fonts** module defines font-related properties and how font resources are loaded. It lets you define the style
+- [[CSS__Guides__Fonts__OpenType_fonts]] — Font features or variants refer to different glyphs or character styles contained within an OpenType font. These include
+- [[CSS__Guides__Fonts__Variable_fonts]] — **Variable fonts** are an evolution of the OpenType font specification that enables many different variations of a typef
+- [[CSS__Guides__Fonts__WOFF]] — **WOFF** (the **Web Open Font Format**) is a web font format developed by Mozilla in concert with Type Supply, LettError
+- [[CSS__Guides__Fragmentation]] — The **CSS fragmentation** module defines how content is displayed when it is broken (fragmented) and flows across multip
+- [[CSS__Guides__Generated_content]] — The **CSS generated content** module defines how an element's content can be replaced and content can be added to a docu
+- [[CSS__Guides__Grid_layout]] — The **CSS grid layout** module excels at dividing a page into major regions or defining the relationship in terms of siz
+- [[CSS__Guides__Grid_layout__Accessibility]] — HTML is the content layer of a website where we create semantic, well-structured documents. CSS is the presentation laye
+- [[CSS__Guides__Grid_layout__Auto-placement]] — [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) contains rules that control what happens when you create a gri
+- [[CSS__Guides__Grid_layout__Basic_concepts]] — [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) introduces a two-dimensional grid system to CSS. Grids can be 
+- [[CSS__Guides__Grid_layout__Box_alignment]] — [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) implements [CSS box alignment](/en-US/docs/Web/CSS/Guides/Box_
+- [[CSS__Guides__Grid_layout__Common_grid_layouts]] — To round off this [set of CSS grid layout guides](/en-US/docs/Web/CSS/Guides/Grid_layout#guides), we're going to walk th
+- [[CSS__Guides__Grid_layout__Grid_template_areas]] — In the [grid layout using line-based placement guide](/en-US/docs/Web/CSS/Guides/Grid_layout/Line-based_placement), we l
+- [[CSS__Guides__Grid_layout__Line-based_placement]] — In the [basic concepts of grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts) guide, we took a brief loo
+- [[CSS__Guides__Grid_layout__Logical_values_and_writing_modes]] — One of the most important features of CSS grid layout is the support for different writing modes built into the specific
+- [[CSS__Guides__Grid_layout__Masonry_layout]] — Level 3 of the [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) specification defines **masonry layout** (also 
+- [[CSS__Guides__Grid_layout__Named_grid_lines]] — In previous guides, we've looked at placing items on the lines created by [defining grid tracks](/en-US/docs/Web/CSS/Gui
+- [[CSS__Guides__Grid_layout__Relationship_with_other_layout_methods]] — [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) is designed to work alongside other parts of CSS, as part of a
+- [[CSS__Guides__Grid_layout__Subgrid]] — The [CSS grid layout](/en-US/docs/Web/CSS/Guides/Grid_layout) module includes a `subgrid` value for  and . This guide de
+- [[CSS__Guides__Images]] — The **CSS images** module defines the types of images that can be used (the  type, containing URLs, gradients and other 
+- [[CSS__Guides__Images__Implementing_image_sprites]] — **Image sprites** are used in numerous web apps where multiple images are used. Rather than include each image as a sepa
+- [[CSS__Guides__Images__Replaced_element_properties]] — Some [CSS](/en-US/docs/Web/CSS) properties apply to all elements, some only to grid and flex containers, others only to 
+- [[CSS__Guides__Images__Using_gradients]] — **CSS gradients** are represented by the  data type, a special type of  made of a progressive transition between two or 
+- [[CSS__Guides__Images__Using_object-view-box]] — The  property can be used to define a viewbox within , enabling the display of just a section of the replaced content. T
+- [[CSS__Guides__Inline_layout]] — The **CSS inline layout** module defines the block-axis alignment and sizing of inline-level content and adds a special 
+- [[CSS__Guides__Inline_layout__Inline_formatting_context]] — This guide explains the inline formatting context.
+- [[CSS__Guides__Lists]] — The **CSS lists and counters** module enables styling and positioning of list item bullets and manipulating their values
+- [[CSS__Guides__Lists__Indenting]] — One of the most common style changes made to lists is a change in the indentation distance—that is, how far the list ite
+- [[CSS__Guides__Logical_properties_and_values]] — The **CSS logical properties and values** module defines logical properties and values that can control layout through l
+- [[CSS__Guides__Logical_properties_and_values__Basic_concepts]] — The [CSS logical properties and values module](/en-US/docs/Web/CSS/Guides/Logical_properties_and_values#properties) defi
+- [[CSS__Guides__Logical_properties_and_values__Floating_and_positioning]] — The [CSS logical properties and values](/en-US/docs/Web/CSS/Guides/Logical_properties_and_values) module contains logica
+- [[CSS__Guides__Logical_properties_and_values__Margins_borders_padding]] — The [CSS logical properties and values](/en-US/docs/Web/CSS/Guides/Logical_properties_and_values) module defines flow-re
+- [[CSS__Guides__Logical_properties_and_values__Sizing]] — In this guide, we will explain the flow-relative mappings between physical dimension properties and logical properties u
+- [[CSS__Guides__Masking]] — The **CSS masking** module defines masking and clipping, two different graphical operations that are used to partially o
+- [[CSS__Guides__Masking__Clipping]] — CSS clipping enables you to define visible portions of an element while hiding other parts, effectively \
+- [[CSS__Guides__Masking__Introduction]] — CSS masking enables you to reveal or hide parts of an element selectively by applying one or more mask images to it. The
+- [[CSS__Guides__Masking__Mask_properties]] — CSS masking is a technique that enables you to define visible portions of an element by applying a mask, which selective
+- [[CSS__Guides__Masking__Multiple_masks]] — CSS masking is a technique that enables you to use images as masks to define which sections of an element are fully visi
+- [[CSS__Guides__Media_queries]] — The **CSS media queries** module enables testing and querying of viewport values and browser or device features, to cond
+- [[CSS__Guides__Media_queries__Printing]] — There may be times in which your website or application would like to improve the user's experience when printing conten
+- [[CSS__Guides__Media_queries__Testing]] — The  provides features that can test the results of a  programmatically, via the  interface and its methods and properti
+- [[CSS__Guides__Media_queries__Using]] — **Media queries** allow you to apply CSS styles depending on a device's media type (such as print vs. screen) or other f
+- [[CSS__Guides__Media_queries__Using_for_accessibility]] — [**CSS media queries**](/en-US/docs/Web/CSS/Guides/Media_queries) can be used to help users with disabilities better exp
+- [[CSS__Guides__Motion_path]] — The **CSS motion path** module allows authors to animate any graphical object along a custom path.
+- [[CSS__Guides__Multicol_layout]] — The **CSS multi-column layout** module lets you divide content across multiple columns. By using the properties in this 
+- [[CSS__Guides__Multicol_layout__Basic_concepts]] — Multi-column layout, usually referred to as multicol layout, is a specification for laying out content into a set of col
+- [[CSS__Guides__Multicol_layout__Handling_content_breaks]] — Content between column boxes in a multicol layout breaks in the same way that it breaks between pages in paged media. In
+- [[CSS__Guides__Multicol_layout__Handling_overflow]] — In this guide, we look at how to deal with overflow in a multi-column (_multicol_) layout, both inside the column boxes 
+- [[CSS__Guides__Multicol_layout__Spanning_balancing_columns]] — In this guide, we look at how to make elements span across columns inside the multi-column (_multicol_) container and ho
+- [[CSS__Guides__Multicol_layout__Styling_columns]] — As column boxes created inside multi-column (_multicol_) containers are anonymous boxes, styling individual columns is n
+- [[CSS__Guides__Multicol_layout__Using]] — The properties defined in the **CSS multi-column layout module** extend the _block layout mode_, enabling the definition
+- [[CSS__Guides__Namespaces]] — The **CSS namespaces** module defines the syntax for using  in CSS.
+- [[CSS__Guides__Nesting]] — The **CSS nesting** module defines a syntax for nesting selectors, providing the ability to nest one style rule inside a
+- [[CSS__Guides__Nesting__At-rules]] — Any [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) whose body contains style rules can be nested inside another s
+- [[CSS__Guides__Nesting__Nesting_and_specificity]] — The [specificity](/en-US/docs/Web/CSS/Guides/Cascade/Specificity) of the `&` nesting selector is calculated using the la
+- [[CSS__Guides__Nesting__Using]] — The [CSS nesting](/en-US/docs/Web/CSS/Guides/Nesting) module allows you to write your stylesheets so that they are easie
+- [[CSS__Guides__Overflow]] — The **CSS overflow** module properties enable you to handle scrollable overflow in visual media.
+- [[CSS__Guides__Overflow__Carousels]] — The [CSS overflow](/en-US/docs/Web/CSS/Guides/Overflow) module defines features enabling the creation of flexible pure-C
+- [[CSS__Guides__Overscroll_behavior]] — The **CSS overscroll behavior** module provides properties to control the behavior of a  when its scroll position reache
+- [[CSS__Guides__Paged_media]] — The **CSS paged media** module defines the properties that control the presentation of content for print or any other me
+- [[CSS__Guides__Positioned_layout]] — The **CSS positioned layout** module defines the coordinate-based positioning and offsetting schemes available in CSS an
+- [[CSS__Guides__Positioned_layout__Stacking_context]] — **Stacking context** is a three-dimensional conceptualization of HTML elements along an imaginary z-axis relative to the
+- [[CSS__Guides__Positioned_layout__Stacking_context__Example_1]] — Let's start with a basic example. In the root stacking context, there are two relatively positioned `` elements (DIV #1 
+- [[CSS__Guides__Positioned_layout__Stacking_context__Example_2]] — This is a basic example, but it is the key for understanding the concept of _stacking context_. There are the same four 
+- [[CSS__Guides__Positioned_layout__Stacking_context__Example_3]] — This example shows problems that arise when mixing several positioned elements in a multi-level HTML hierarchy and when 
+- [[CSS__Guides__Positioned_layout__Stacking_floating_elements]] — For floating elements, the stacking order is a bit different. Floating elements are placed between non-positioned elemen
+- [[CSS__Guides__Positioned_layout__Stacking_without_z-index]] — When the  property is not specified on any element, elements are stacked in the following order (from bottom to top):
+- [[CSS__Guides__Positioned_layout__Understanding_z-index]] — In the most basic cases, when text, images, and other elements are arranged on the page without overlapping, [HTML](/en-
+- [[CSS__Guides__Positioned_layout__Using_z-index]] — The first article of this guide, [Stacking without the `z-index` property](/en-US/docs/Web/CSS/Guides/Positioned_layout/
+- [[CSS__Guides__Properties_and_values_API]] — The **CSS properties and values API** module defines a method for registering new CSS properties, defining the property'
+- [[CSS__Guides__Properties_and_values_API__Houdini]] — **CSS Houdini** is a set of APIs that expose parts of the CSS engine, enabling developers to create CSS extensions. Thes
+- [[CSS__Guides__Properties_and_values_API__Registering_properties]] — The `@property` at-rule, part of the [CSS Houdini](/en-US/docs/Web/API/Houdini_APIs) set of APIs, allows developers to e
+- [[CSS__Guides__Pseudo-elements]] — The **CSS pseudo-element** module defines abstract elements that are not directly present in the document tree. These ab
+- [[CSS__Guides__Round_display]] — The **CSS round display** module defines CSS extensions to support a round display, such as wrist-watches, to help devel
+- [[CSS__Guides__Ruby_layout]] — The **CSS ruby layout** module provides the rendering model and formatting controls related to the display of ruby annot
+- [[CSS__Guides__Scoping]] — The **CSS scoping** module defines the CSS scoping and encapsulation mechanisms, focusing on the [Shadow DOM](/en-US/doc
+- [[CSS__Guides__Scroll-driven_animations]] — The **CSS scroll-driven animations** module provides functionality that builds on the [CSS animations module](/en-US/doc
+- [[CSS__Guides__Scroll-driven_animations__Timeline_range_names]] — By default, [view progress timelines](/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timeli
+- [[CSS__Guides__Scroll-driven_animations__Timelines]] — A common UI pattern involves elements that animate as the user scrolls vertically or horizontally across a page. These _
+- [[CSS__Guides__Scroll_anchoring]] — The **CSS scroll anchoring** module defines a mechanism to prevent page movement due to DOM changes above the visible re
+- [[CSS__Guides__Scroll_anchoring__Overview]] — As a user of the web, you are probably familiar with the problem that scroll anchoring solves. You browse to a long page
+- [[CSS__Guides__Scroll_snap]] — The **CSS scroll snap** module provides properties that let you control the panning and scrolling behavior by defining s
+- [[CSS__Guides__Scroll_snap__Basic_concepts]] — The properties in the [CSS scroll snap](/en-US/docs/Web/CSS/Guides/Scroll_snap) module enable you to define how scrollin
+- [[CSS__Guides__Scroll_snap__Using_scroll_snap_events]] — The [CSS scroll snap](/en-US/docs/Web/CSS/Guides/Scroll_snap) module defines two **scroll snap events**:  and . These en
+- [[CSS__Guides__Scrollbars_styling]] — The **CSS scrollbars styling** module defines properties that you can use for visual styling of scrollbars. You can cust
+- [[CSS__Guides__Selectors]] — The **CSS selectors** module defines the patterns to select elements to which a set of CSS rules are then applied along 
+- [[CSS__Guides__Selectors__Privacy_and_:visited]] — Originally, the [CSS](/en-US/docs/Web/CSS)  selector was a privacy and security risk. With a little bit of JavaScript, w
+- [[CSS__Guides__Selectors__Selector_structure]] — The CSS selector represents a particular pattern of element or elements in a tree structure. The term \
+- [[CSS__Guides__Selectors__Selectors_and_combinators]] — CSS selectors are used to define a pattern of the elements that you want to select for applying a set of CSS rules on th
+- [[CSS__Guides__Selectors__Using_:target]] — When a URL points at a specific piece of a document using a [URL fragment identifier](/en-US/docs/Web/URI/Reference/Frag
+- [[CSS__Guides__Shadow_parts]] — The **CSS shadow parts** module defines the  pseudo-element that can be set on a [shadow host](/en-US/docs/Glossary/Shad
+- [[CSS__Guides__Shapes]] — The **CSS shapes** module describes geometric shapes. It also defines CSS properties that can use the shapes to control 
+- [[CSS__Guides__Shapes__From_box_values]] — A straightforward way to create a shape is to use a value from the [CSS box model](/en-US/docs/Web/CSS/Guides/Box_model)
+- [[CSS__Guides__Shapes__From_images]] — In this guide, we will take a look at how we can create a shape from an image file with an alpha channel or even from a 
+- [[CSS__Guides__Shapes__Overview]] — The [CSS Shapes module](/en-US/docs/Web/CSS/Guides/Shapes) describes geometric shapes in CSS. This article provides an o
+- [[CSS__Guides__Shapes__Shape_generator]] — This shape generator tool can be used to define the coordinates and syntax for features that use
+- [[CSS__Guides__Shapes__Using_shape-outside]] — CSS shapes can be defined using the  type. In this guide, we discuss creating rectangles, circles, ellipses, and polygon
+- [[CSS__Guides__Syntax]] — The **CSS syntax** module describes, in general terms, the structure and syntax of cascading stylesheets, or CSS. It def
+- [[CSS__Guides__Syntax__At-rules]] — **At-rules** are [CSS statements](/en-US/docs/Web/CSS/Guides/Syntax/Introduction#css_statements) that instruct CSS how t
+- [[CSS__Guides__Syntax__Comments]] — A CSS **comment** is used to add explanatory notes to the code or to prevent the browser from interpreting specific part
+- [[CSS__Guides__Syntax__Error_handling]] — When an error exists in CSS, such as an invalid value or a missing semicolon, instead of [throwing an error like in Java
+- [[CSS__Guides__Syntax__Introduction]] — The basic goal of the Cascading Stylesheet ([CSS](/en-US/docs/Web/CSS)) language is to allow a browser engine to paint e
+- [[CSS__Guides__Table]] — The **CSS table** module helps you define how to lay out table data.
+- [[CSS__Guides__Text]] — The **CSS text** module defines how to perform text manipulation, like line breaking, justification and alignment, white
+- [[CSS__Guides__Text__Whitespace]] — The presence of whitespace in the [DOM](/en-US/docs/Web/API/Document_Object_Model) can cause layout problems and make ma
+- [[CSS__Guides__Text__Wrapping_breaking_text]] — This guide explains the various ways in which overflowing text can be managed in CSS.
+- [[CSS__Guides__Text_decoration]] — The **CSS text decoration** module defines features relating to text decoration, such as underlines, text shadows, and e
+- [[CSS__Guides__Text_decoration__Text_shadows]] — You can apply shadows to your text by using the  property. This property accepts a comma-separated list of shadow values
+- [[CSS__Guides__Transforms]] — The **CSS transforms** module defines how elements styled with CSS can be transformed in two-dimensional or three-dimens
+- [[CSS__Guides__Transforms__Using]] — By modifying the coordinate space, **CSS transforms** change the shape and position of the affected content without disr
+- [[CSS__Guides__Transitions]] — The **CSS transitions** module specifies functionality for creating gradual transitions between different CSS property v
+- [[CSS__Guides__Transitions__Using]] — **CSS transitions** provide a way to control animation speed when changing CSS properties. Instead of having property ch
+- [[CSS__Guides__Values_and_units]] — Every CSS declaration consists of a property/value pair. The value can take various forms depending on the property, suc
+- [[CSS__Guides__Values_and_units__Numeric_data_types]] — Every CSS declaration consists of a property/value pair. The value can include various data types depending on the prope
+- [[CSS__Guides__Values_and_units__Textual_data_types]] — Every CSS declaration consists of a property/value pair. The value can include various data types depending on the prope
+- [[CSS__Guides__Values_and_units__Using_math_functions]] — **CSS math functions** allow a property value - such as the `height`, `animation-duration`, or `font-size` of an element
+- [[CSS__Guides__Values_and_units__Using_typed_arithmetic]] — **CSS typed arithmetic** refers to permitted calculations performed with typed CSS values via functions such as , and sp
+- [[CSS__Guides__Values_and_units__Value_definition_syntax]] — **CSS value definition syntax**, a formal grammar, is used to define the set of valid values for a CSS property or funct
+- [[CSS__Guides__View_transitions]] — The **CSS view transitions** module defines the behavior of the [View Transition API](/en-US/docs/Web/API/View_Transitio
+- [[CSS__Guides__Viewport]] — The **CSS viewport** module enables specifying the size, zoom factor, and orientation of the user-agent's initial contai
+- [[CSS__Guides__Writing_modes]] — The **CSS writing modes** module defines support for various international writing modes and their combinations, includi
+- [[CSS__Guides__Writing_modes__Vertical_controls]] — The guide explains how to use the CSS  and  properties to create and configure vertical form controls. This includes:
+- [[CSS__Guides__Writing_modes__Writing_mode_systems]] — CSS supports different content directionalities, or **writing modes**, including right-to-left, left-to-right, and top-t
+- [[CSS__How_to]] — This page lists how-to guides for CSS.
+- [[CSS__How_to__Layout_cookbook]] — The CSS layout cookbook aims to bring together recipes for common layout patterns, things you might need to implement in
+- [[CSS__How_to__Layout_cookbook__Breadcrumb_navigation]] — Breadcrumb navigation helps the user to understand their location in the website by providing a  trail back to the start
+- [[CSS__How_to__Layout_cookbook__Card]] — This pattern is a list of \
+- [[CSS__How_to__Layout_cookbook__Center_an_element]] — In this recipe, you will see how to center one box inside another by using [flexbox](#using_flexbox) and [grid](#using_g
+- [[CSS__How_to__Layout_cookbook__Column_layouts]] — You will often need to create a layout which has a number of columns, and CSS provides several ways to do this. Whether 
+- [[CSS__How_to__Layout_cookbook__Contribute_a_recipe]] — If you would like to contribute an example for the Layout Cookbook, then this page explains the steps to take to have yo
+- [[CSS__How_to__Layout_cookbook__Contribute_a_recipe__Cookbook_template]] — _Description of the problem this recipe solves or the pattern you are demonstrating._
+- [[CSS__How_to__Layout_cookbook__Grid_wrapper]] — The grid wrapper pattern is useful for aligning grid content within a central wrapper while also allowing items to break
+- [[CSS__How_to__Layout_cookbook__List_group_with_badges]] — In this recipe we will create a list group pattern with badges that indicate a count.
+- [[CSS__How_to__Layout_cookbook__Media_objects]] — The _Media Object_ is a pattern we see all over the web. It refers to a two-column box with an image on one side and des
+- [[CSS__How_to__Layout_cookbook__Pagination]] — This cookbook pattern demonstrates the navigation pattern used to display pagination, where the user can move between pa
+- [[CSS__How_to__Layout_cookbook__Split_navigation]] — The **split navigation** is a navigation pattern where one or more elements are separated from the rest of the navigatio
+- [[CSS__How_to__Layout_cookbook__Sticky_footers]] — A sticky footer pattern is one where the footer of your page \
+- [[CSS__Reference]] — Use this **CSS reference** to browse an [alphabetical index](#index) of all of the standard [CSS](/en-US/docs/Web/CSS) [
+- [[CSS__Reference__At-rules]] — **At-rules** are [CSS statements](/en-US/docs/Web/CSS/Guides/Syntax/Introduction#css_statements) that instruct CSS how t
+- [[CSS__Reference__At-rules__@charset]] — The **`@charset`** [CSS](/en-US/docs/Web/CSS) rule specifies the character encoding used in the style sheet. This syntax
+- [[CSS__Reference__At-rules__@color-profile]] — The **`@color-profile`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) defines and na
+- [[CSS__Reference__At-rules__@container]] — The **`@container`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is a conditional g
+- [[CSS__Reference__At-rules__@counter-style]] — The **`@counter-style`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) lets you exten
+- [[CSS__Reference__At-rules__@counter-style__additive-symbols]] — The **`additive-symbols`** descriptor of the  at-rule is used to specify counter symbols when the `@counter-style`  desc
+- [[CSS__Reference__At-rules__@counter-style__fallback]] — The **`fallback`** descriptor of the  at-rule can be used to specify a counter style to fall back to if the counter styl
+- [[CSS__Reference__At-rules__@counter-style__negative]] — The **`negative`** descriptor of the  at-rule lets you define how negative counter values are represented when defining 
+- [[CSS__Reference__At-rules__@counter-style__pad]] — The **`pad`** descriptor of the  at-rule is used to set a minimum length for marker representations.
+- [[CSS__Reference__At-rules__@counter-style__prefix]] — The  rule's **`prefix`** descriptor specifies content that will be added to the beginning of the counter's marker repres
+- [[CSS__Reference__At-rules__@counter-style__range]] — The **`range`** descriptor lets the author specify one or more ranges of counter values for which the style is applied w
+- [[CSS__Reference__At-rules__@counter-style__speak-as]] — The **`speak-as`** descriptor specifies how a counter symbol constructed with a given  will be represented in the spoken
+- [[CSS__Reference__At-rules__@counter-style__suffix]] — The **`suffix`** descriptor of the  rule specifies content that will be added to the end of the marker representation.
+- [[CSS__Reference__At-rules__@counter-style__symbols]] — The **`symbols`** [CSS](/en-US/docs/Web/CSS) descriptor of the  at-rule is used to specify the symbols for creating coun
+- [[CSS__Reference__At-rules__@counter-style__system]] — The **`system`** descriptor specifies the algorithm to be used for converting the integer value of a counter to a string
+- [[CSS__Reference__At-rules__@custom-media]] — The **`@custom-media`** CSS [at-rule](/en-US/docs/Web/CSS/Reference/At-rules) defines aliases for long or complex [media
+- [[CSS__Reference__At-rules__@document]] — The **`@document`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) restricts the style
+- [[CSS__Reference__At-rules__@font-face]] — The **`@font-face`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) specifies a custom
+- [[CSS__Reference__At-rules__@font-face__ascent-override]] — The **`ascent-override`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule defines the ascent metric for the font.
+- [[CSS__Reference__At-rules__@font-face__descent-override]] — The **`descent-override`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule defines the descent metric for the fon
+- [[CSS__Reference__At-rules__@font-face__font-display]] — The **`font-display`** descriptor for the  at-rule determines how a font face is displayed based on whether and when it 
+- [[CSS__Reference__At-rules__@font-face__font-family]] — The **`font-family`** [CSS](/en-US/docs/Web/CSS) descriptor sets the font family for a font specified in an  at-rule.
+- [[CSS__Reference__At-rules__@font-face__font-feature-settings]] — The **`font-feature-settings`** [CSS](/en-US/docs/Web/CSS) descriptor allows you to define the initial settings to use f
+- [[CSS__Reference__At-rules__@font-face__font-stretch]] — The **`font-stretch`** [CSS](/en-US/docs/Web/CSS) descriptor allows authors to specify a normal, condensed, or expanded 
+- [[CSS__Reference__At-rules__@font-face__font-style]] — The **`font-style`** [CSS](/en-US/docs/Web/CSS) descriptor allows authors to specify font styles for the fonts specified
+- [[CSS__Reference__At-rules__@font-face__font-variation-settings]] — The **`font-variation-settings`** [CSS](/en-US/docs/Web/CSS) descriptor allows authors to specify low-level OpenType or 
+- [[CSS__Reference__At-rules__@font-face__font-weight]] — The **`font-weight`** [CSS](/en-US/docs/Web/CSS)  descriptor enables authors to specify a single font weight, or a range
+- [[CSS__Reference__At-rules__@font-face__font-width]] — The **`font-width`** [CSS](/en-US/docs/Web/CSS) descriptor allows authors to specify a normal, condensed, or expanded fa
+- [[CSS__Reference__At-rules__@font-face__line-gap-override]] — The **`line-gap-override`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule defines the line-gap metric for the f
+- [[CSS__Reference__At-rules__@font-face__size-adjust]] — The **`size-adjust`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule defines a multiplier for glyph outlines and
+- [[CSS__Reference__At-rules__@font-face__src]] — The **`src`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule specifies the resource containing font data. It is 
+- [[CSS__Reference__At-rules__@font-face__unicode-range]] — The **`unicode-range`** [CSS](/en-US/docs/Web/CSS) descriptor sets the specific range of characters to be used from a fo
+- [[CSS__Reference__At-rules__@font-feature-values]] — The **`@font-feature-values`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) lets you
+- [[CSS__Reference__At-rules__@font-feature-values__font-display]] — The **`font-display`** descriptor for the  at-rule sets the default value of how a font face is displayed based on wheth
+- [[CSS__Reference__At-rules__@font-palette-values]] — The **`@font-palette-values`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) allows y
+- [[CSS__Reference__At-rules__@font-palette-values__base-palette]] — The **`base-palette`** [CSS](/en-US/docs/Web/CSS) [descriptor](/en-US/docs/Glossary/CSS_Descriptor) is used to specify t
+- [[CSS__Reference__At-rules__@font-palette-values__font-family]] — The [@font-palette-values](/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values) [descriptor](/en-US/docs/Glossar
+- [[CSS__Reference__At-rules__@font-palette-values__override-colors]] — The **`override-colors`** [CSS](/en-US/docs/Web/CSS) [descriptor](/en-US/docs/Glossary/CSS_Descriptor) is used to overri
+- [[CSS__Reference__At-rules__@function]] — The **`@function`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) enables defining [C
+- [[CSS__Reference__At-rules__@import]] — The **`@import`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to import sty
+- [[CSS__Reference__At-rules__@import__layer_function]] — The **`layer()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is used along wi
+- [[CSS__Reference__At-rules__@keyframes]] — The **`@keyframes`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) controls the inter
+- [[CSS__Reference__At-rules__@layer]] — The **`@layer`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to declare a c
+- [[CSS__Reference__At-rules__@media]] — The **`@media`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) can be used to apply p
+- [[CSS__Reference__At-rules__@media__-moz-device-pixel-ratio]] — The **`-moz-device-pixel-ratio`** Gecko-only [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At
+- [[CSS__Reference__At-rules__@media__-webkit-animation]] — The **`-webkit-animation`** Boolean [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@m
+- [[CSS__Reference__At-rules__@media__-webkit-device-pixel-ratio]] — The **`-webkit-device-pixel-ratio`** is a non-standard Boolean [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/We
+- [[CSS__Reference__At-rules__@media__-webkit-transform-2d]] — The **`-webkit-transform-2d`** Boolean [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules
+- [[CSS__Reference__At-rules__@media__-webkit-transform-3d]] — The **`-webkit-transform-3d`** Boolean [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules
+- [[CSS__Reference__At-rules__@media__-webkit-transition]] — The **`-webkit-transition`** Boolean non-standard [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Referen
+- [[CSS__Reference__At-rules__@media__any-hover]] — The **`any-hover`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_featu
+- [[CSS__Reference__At-rules__@media__any-pointer]] — The **`any-pointer`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fea
+- [[CSS__Reference__At-rules__@media__aspect-ratio]] — The **`aspect-ratio`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fe
+- [[CSS__Reference__At-rules__@media__color-gamut]] — The **`color-gamut`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fea
+- [[CSS__Reference__At-rules__@media__color-index]] — The **`color-index`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fea
+- [[CSS__Reference__At-rules__@media__color]] — The **`color`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features)
+- [[CSS__Reference__At-rules__@media__device-aspect-ratio]] — The **`device-aspect-ratio`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#m
+- [[CSS__Reference__At-rules__@media__device-height]] — The **`device-height`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_f
+- [[CSS__Reference__At-rules__@media__device-posture]] — The **`device-posture`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_
+- [[CSS__Reference__At-rules__@media__device-width]] — The **`device-width`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fe
+- [[CSS__Reference__At-rules__@media__display-mode]] — The **`display-mode`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fe
+- [[CSS__Reference__At-rules__@media__dynamic-range]] — The **`dynamic-range`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_f
+- [[CSS__Reference__At-rules__@media__forced-colors]] — The **`forced-colors`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_f
+- [[CSS__Reference__At-rules__@media__grid]] — The **`grid`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features) 
+- [[CSS__Reference__At-rules__@media__height]] — The **`height`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features
+- [[CSS__Reference__At-rules__@media__horizontal-viewport-segments]] — The **`horizontal-viewport-segments`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules
+- [[CSS__Reference__At-rules__@media__hover]] — The **`hover`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features)
+- [[CSS__Reference__At-rules__@media__inverted-colors]] — The **`inverted-colors`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media
+- [[CSS__Reference__At-rules__@media__monochrome]] — The **`monochrome`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_feat
+- [[CSS__Reference__At-rules__@media__orientation]] — The **`orientation`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_fea
+- [[CSS__Reference__At-rules__@media__overflow-block]] — The **`overflow-block`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_
+- [[CSS__Reference__At-rules__@media__overflow-inline]] — The **`overflow-inline`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media
+- [[CSS__Reference__At-rules__@media__pointer]] — The **`pointer`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_feature
+- [[CSS__Reference__At-rules__@media__prefers-color-scheme]] — The **`prefers-color-scheme`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Guides/Media_queries/Using
+- [[CSS__Reference__At-rules__@media__prefers-contrast]] — The **`prefers-contrast`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#medi
+- [[CSS__Reference__At-rules__@media__prefers-reduced-data]] — The **`prefers-reduced-data`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#
+- [[CSS__Reference__At-rules__@media__prefers-reduced-motion]] — The **`prefers-reduced-motion`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@medi
+- [[CSS__Reference__At-rules__@media__prefers-reduced-transparency]] — The **`prefers-reduced-transparency`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules
+- [[CSS__Reference__At-rules__@media__resolution]] — The **`resolution`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_feat
+- [[CSS__Reference__At-rules__@media__scan]] — The **`scan`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features) 
+- [[CSS__Reference__At-rules__@media__scripting]] — The **`scripting`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_featu
+- [[CSS__Reference__At-rules__@media__shape]] — The `shape` [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features) can
+- [[CSS__Reference__At-rules__@media__update]] — The **`update`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features
+- [[CSS__Reference__At-rules__@media__vertical-viewport-segments]] — The **`vertical-viewport-segments`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@
+- [[CSS__Reference__At-rules__@media__video-dynamic-range]] — The **`video-dynamic-range`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#m
+- [[CSS__Reference__At-rules__@media__width]] — The **`width`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Reference/At-rules/@media#media_features)
+- [[CSS__Reference__At-rules__@namespace]] — **`@namespace`** is an [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) that defines XML [namespaces](/en-US/docs/G
+- [[CSS__Reference__At-rules__@page]] — The **`@page`** at-rule is a CSS at-rule used to modify different aspects of printed pages. It targets and modifies the 
+- [[CSS__Reference__At-rules__@page__page-orientation]] — The **`page-orientation`** [CSS](/en-US/docs/Web/CSS) descriptor for the  at-rule controls the rotation of a printed pag
+- [[CSS__Reference__At-rules__@page__size]] — The **`size`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) descriptor, used with th
+- [[CSS__Reference__At-rules__@position-try]] — The **`@position-try`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to defi
+- [[CSS__Reference__At-rules__@property]] — The **`@property`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to explicit
+- [[CSS__Reference__At-rules__@property__inherits]] — The **`inherits`** [CSS](/en-US/docs/Web/CSS) descriptor of the  [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) c
+- [[CSS__Reference__At-rules__@property__initial-value]] — The **`initial-value`** descriptor of the  [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) specifies the initial v
+- [[CSS__Reference__At-rules__@property__syntax]] — The **`syntax`** descriptor of the  [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) defines the allowed value type
+- [[CSS__Reference__At-rules__@scope]] — The **`@scope`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) enables you to select 
+- [[CSS__Reference__At-rules__@starting-style]] — The **`@starting-style`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to de
+- [[CSS__Reference__At-rules__@supports]] — The **`@supports`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) lets you specify CS
+- [[CSS__Reference__At-rules__@view-transition]] — The **`@view-transition`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) is used to o
+- [[CSS__Reference__At-rules__At-rule_functions]] — **[CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Guides/Syntax/At-rules) functions** are at-rule statements th
+- [[CSS__Reference__Mozilla_extensions]] — A  is used to indicate that a feature is specific to a certain browser.
+- [[CSS__Reference__Properties]] — A [CSS](/en-US/docs/Web/CSS) **_property_** is a parameter used in a [CSS declaration](/en-US/docs/Web/CSS/Guides/Syntax
+- [[CSS__Reference__Properties__--*]] — Property names that are prefixed with `--`, like `--example-name`, represent _custom properties_ that contain a value th
+- [[CSS__Reference__Properties__-moz-float-edge]] — The non-standard **`-moz-float-edge`** [CSS](/en-US/docs/Web/CSS) property specifies whether the height and width proper
+- [[CSS__Reference__Properties__-moz-force-broken-image-icon]] — The **`-moz-force-broken-image-icon`** extended CSS property can be used to force the broken image icon to be shown even
+- [[CSS__Reference__Properties__-moz-orient]] — The **`-moz-orient`** [CSS](/en-US/docs/Web/CSS) property specifies the orientation of the element to which it's applied
+- [[CSS__Reference__Properties__-moz-user-focus]] — The **`-moz-user-focus`** [CSS](/en-US/docs/Web/CSS) property is used to indicate whether an element can have the focus.
+- [[CSS__Reference__Properties__-moz-user-input]] — In Mozilla applications, **`-moz-user-input`** determines if an element will accept user input.
+- [[CSS__Reference__Properties__-webkit-border-before]] — The **`-webkit-border-before`** [CSS](/en-US/docs/Web/CSS) property is a shorthand property for setting the individual l
+- [[CSS__Reference__Properties__-webkit-box-reflect]] — The **`-webkit-box-reflect`** [CSS](/en-US/docs/Web/CSS) property lets you reflect the content of an element in one spec
+- [[CSS__Reference__Properties__-webkit-mask-box-image]] — The non-standard prefixed **`-webkit-mask-box-image`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properti
+- [[CSS__Reference__Properties__-webkit-mask-composite]] — The **`-webkit-mask-composite`** property specifies the manner in which multiple mask images applied to the same element
+- [[CSS__Reference__Properties__-webkit-mask-position-x]] — The `-webkit-mask-position-x` CSS property sets the initial horizontal position of a mask image.
+- [[CSS__Reference__Properties__-webkit-mask-position-y]] — The `-webkit-mask-position-y` CSS property sets the initial vertical position of a mask image.
+- [[CSS__Reference__Properties__-webkit-mask-repeat-x]] — The `-webkit-mask-repeat-x` property specifies whether and how a mask image is repeated (tiled) horizontally.
+- [[CSS__Reference__Properties__-webkit-mask-repeat-y]] — The `-webkit-mask-repeat-y` property sets whether and how a mask image is repeated (tiled) vertically.
+- [[CSS__Reference__Properties__-webkit-tap-highlight-color]] — **`-webkit-tap-highlight-color`** is a non-standard CSS property that sets the color of the highlight that appears over 
+- [[CSS__Reference__Properties__-webkit-text-fill-color]] — The **`-webkit-text-fill-color`** [CSS](/en-US/docs/Web/CSS) property specifies the fill [color](/en-US/docs/Web/CSS/Ref
+- [[CSS__Reference__Properties__-webkit-text-security]] — **`-webkit-text-security`** is a non-standard CSS property that obfuscates characters in a  field (such as  or ) by repl
+- [[CSS__Reference__Properties__-webkit-text-stroke-color]] — The **`-webkit-text-stroke-color`** [CSS](/en-US/docs/Web/CSS) property specifies the stroke [color](/en-US/docs/Web/CSS
+- [[CSS__Reference__Properties__-webkit-text-stroke-width]] — The **`-webkit-text-stroke-width`** [CSS](/en-US/docs/Web/CSS) property specifies the width of the stroke for text.
+- [[CSS__Reference__Properties__-webkit-text-stroke]] — The **`-webkit-text-stroke`** [CSS](/en-US/docs/Web/CSS) property specifies the [width](/en-US/docs/Web/CSS/Reference/Va
+- [[CSS__Reference__Properties__-webkit-touch-callout]] — The `-webkit-touch-callout` [CSS](/en-US/docs/Web/CSS) property controls the display of the default callout shown when y
+- [[CSS__Reference__Properties__accent-color]] — The **`accent-color`** [CSS](/en-US/docs/Web/CSS) property sets the  color for user-interface controls generated by some
+- [[CSS__Reference__Properties__align-content]] — The [CSS](/en-US/docs/Web/CSS) **`align-content`** property sets the distribution of space between and around content it
+- [[CSS__Reference__Properties__align-items]] — The [CSS](/en-US/docs/Web/CSS) **`align-items`** property sets the  value on all direct children as a group. In flexbox,
+- [[CSS__Reference__Properties__align-self]] — The **`align-self`** [CSS](/en-US/docs/Web/CSS) property overrides a grid or flex item's  value. In grid, it aligns the 
+- [[CSS__Reference__Properties__alignment-baseline]] — The **`alignment-baseline`** [CSS](/en-US/docs/Web/CSS) property specifies the specific [baseline](/en-US/docs/Glossary/
+- [[CSS__Reference__Properties__all]] — The **`all`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) property r
+- [[CSS__Reference__Properties__anchor-name]] — The **`anchor-name`** [CSS](/en-US/docs/Web/CSS) property enables defining an element as an **anchor element** by giving
+- [[CSS__Reference__Properties__anchor-scope]] — The **`anchor-scope`** [CSS](/en-US/docs/Web/CSS) property can be used to limit the scope in which a positioned element 
+- [[CSS__Reference__Properties__animation-composition]] — The **`animation-composition`** [CSS](/en-US/docs/Web/CSS) property specifies the  to use when multiple animations affec
+- [[CSS__Reference__Properties__animation-delay]] — The **`animation-delay`** [CSS](/en-US/docs/Web/CSS) property specifies the amount of time to wait from applying the ani
+- [[CSS__Reference__Properties__animation-direction]] — The **`animation-direction`** [CSS](/en-US/docs/Web/CSS) property sets whether an animation should play forward, backwar
+- [[CSS__Reference__Properties__animation-duration]] — The **`animation-duration`** [CSS](/en-US/docs/Web/CSS) property sets the length of time that an animation takes to comp
+- [[CSS__Reference__Properties__animation-fill-mode]] — The **`animation-fill-mode`** [CSS](/en-US/docs/Web/CSS) property sets how a CSS animation applies styles to its target 
+- [[CSS__Reference__Properties__animation-iteration-count]] — The **`animation-iteration-count`** [CSS](/en-US/docs/Web/CSS) property sets the number of times an animation sequence s
+- [[CSS__Reference__Properties__animation-name]] — The **`animation-name`** [CSS](/en-US/docs/Web/CSS) property specifies the names of one or more  at-rules that describe 
+- [[CSS__Reference__Properties__animation-play-state]] — The **`animation-play-state`** [CSS](/en-US/docs/Web/CSS) property sets whether an animation is running or paused.
+- [[CSS__Reference__Properties__animation-range-end]] — The **`animation-range-end`** [CSS](/en-US/docs/Web/CSS) property sets the point on the timeline where an animation shou
+- [[CSS__Reference__Properties__animation-range-start]] — The **`animation-range-start`** [CSS](/en-US/docs/Web/CSS) property sets the point on the timeline where an animation sh
+- [[CSS__Reference__Properties__animation-range]] — The **`animation-range`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_p
+- [[CSS__Reference__Properties__animation-timeline]] — The **`animation-timeline`** [CSS](/en-US/docs/Web/CSS) property specifies the timeline used to control the progress of 
+- [[CSS__Reference__Properties__animation-timeline__scroll]] — The **`scroll()`** [CSS function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be used with the  property to crea
+- [[CSS__Reference__Properties__animation-timeline__view]] — The **`view()`** [CSS function](/en-US/docs/Web/CSS/Reference/Values/Functions) is used with the  property to create an 
+- [[CSS__Reference__Properties__animation-timing-function]] — The **`animation-timing-function`** [CSS](/en-US/docs/Web/CSS) property sets how an animation progresses through the dur
+- [[CSS__Reference__Properties__animation]] — The **`animation`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) prop
+- [[CSS__Reference__Properties__appearance]] — The **`appearance`** [CSS](/en-US/docs/Web/CSS) property specifies the rendered appearance of replaced UI widget element
+- [[CSS__Reference__Properties__aspect-ratio]] — The **`aspect-ratio`** [CSS](/en-US/docs/Web/CSS) property allows you to define the desired width-to-height ratio of an 
+- [[CSS__Reference__Properties__backdrop-filter]] — The **`backdrop-filter`** [CSS](/en-US/docs/Web/CSS) property lets you apply graphical effects such as blurring or color
+- [[CSS__Reference__Properties__backface-visibility]] — The **`backface-visibility`** [CSS](/en-US/docs/Web/CSS) property sets whether the back face of an element is visible wh
+- [[CSS__Reference__Properties__background-attachment]] — The **`background-attachment`** [CSS](/en-US/docs/Web/CSS) property sets whether a background image's position is fixed 
+- [[CSS__Reference__Properties__background-blend-mode]] — The **`background-blend-mode`** [CSS](/en-US/docs/Web/CSS) property sets how an element's background images should blend
+- [[CSS__Reference__Properties__background-clip]] — The **`background-clip`** [CSS](/en-US/docs/Web/CSS) property sets whether an element's background extends underneath it
+- [[CSS__Reference__Properties__background-color]] — The **`background-color`** [CSS](/en-US/docs/Web/CSS) property sets the background color of an element.
+- [[CSS__Reference__Properties__background-image]] — The **`background-image`** [CSS](/en-US/docs/Web/CSS) property sets one or more background images on an element.
+- [[CSS__Reference__Properties__background-origin]] — The **`background-origin`** [CSS](/en-US/docs/Web/CSS) property sets the background's origin: from the border start, ins
+- [[CSS__Reference__Properties__background-position-x]] — The **`background-position-x`** [CSS](/en-US/docs/Web/CSS) property sets the initial horizontal position for each backgr
+- [[CSS__Reference__Properties__background-position-y]] — The **`background-position-y`** [CSS](/en-US/docs/Web/CSS) property sets the initial vertical position for each backgrou
+- [[CSS__Reference__Properties__background-position]] — The **`background-position`** [CSS](/en-US/docs/Web/CSS) property sets the initial position for each background image. T
+- [[CSS__Reference__Properties__background-repeat-x]] — The **`background-repeat-x`** [CSS](/en-US/docs/Web/CSS) property sets how background images are repeated, or not, along
+- [[CSS__Reference__Properties__background-repeat-y]] — The **`background-repeat-y`** [CSS](/en-US/docs/Web/CSS) property sets how background images are repeated, or not, along
+- [[CSS__Reference__Properties__background-repeat]] — The **`background-repeat`** [CSS](/en-US/docs/Web/CSS) property sets how background images are repeated. A background im
+- [[CSS__Reference__Properties__background-size]] — The **`background-size`** [CSS](/en-US/docs/Web/CSS) property sets the size of the element's background image.
+- [[CSS__Reference__Properties__background]] — The **`background`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) pro
+- [[CSS__Reference__Properties__baseline-shift]] — The **`baseline-shift`** [CSS](/en-US/docs/Web/CSS) property repositions the dominant-baseline of a text element relativ
+- [[CSS__Reference__Properties__baseline-source]] — The **`baseline-source`** [CSS](/en-US/docs/Web/CSS) property defines which [baseline](/en-US/docs/Web/CSS/Reference/Val
+- [[CSS__Reference__Properties__block-size]] — The **`block-size`** [CSS](/en-US/docs/Web/CSS) property defines the size of an element's block along the [block axis](/
+- [[CSS__Reference__Properties__border-block-color]] — The **`border-block-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical block borders of an el
+- [[CSS__Reference__Properties__border-block-end-color]] — The **`border-block-end-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical block-end border o
+- [[CSS__Reference__Properties__border-block-end-style]] — The **`border-block-end-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical block-end border o
+- [[CSS__Reference__Properties__border-block-end-width]] — The **`border-block-end-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical block-end border o
+- [[CSS__Reference__Properties__border-block-end]] — The **`border-block-end`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Casc
+- [[CSS__Reference__Properties__border-block-start-color]] — The **`border-block-start-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical block-start bord
+- [[CSS__Reference__Properties__border-block-start-style]] — The **`border-block-start-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical block start bord
+- [[CSS__Reference__Properties__border-block-start-width]] — The **`border-block-start-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical block-start bord
+- [[CSS__Reference__Properties__border-block-start]] — The **`border-block-start`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Ca
+- [[CSS__Reference__Properties__border-block-style]] — The **`border-block-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical block borders of an el
+- [[CSS__Reference__Properties__border-block-width]] — The **`border-block-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical block borders of an el
+- [[CSS__Reference__Properties__border-block]] — The **`border-block`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/
+- [[CSS__Reference__Properties__border-bottom-color]] — The **`border-bottom-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of an element's bottom [border](/en-US/
+- [[CSS__Reference__Properties__border-bottom-left-radius]] — The **`border-bottom-left-radius`** [CSS](/en-US/docs/Web/CSS) property rounds the bottom-left corner of an element by s
+- [[CSS__Reference__Properties__border-bottom-right-radius]] — The **`border-bottom-right-radius`** [CSS](/en-US/docs/Web/CSS) property rounds the bottom-right corner of an element by
+- [[CSS__Reference__Properties__border-bottom-style]] — The **`border-bottom-style`** [CSS](/en-US/docs/Web/CSS) property sets the line style of an element's bottom .
+- [[CSS__Reference__Properties__border-bottom-width]] — The **`border-bottom-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of the bottom border of an element.
+- [[CSS__Reference__Properties__border-bottom]] — The **`border-bottom`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) 
+- [[CSS__Reference__Properties__border-collapse]] — The **`border-collapse`** [CSS](/en-US/docs/Web/CSS) property sets whether cells inside a  have shared or separate borde
+- [[CSS__Reference__Properties__border-color]] — The **`border-color`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) p
+- [[CSS__Reference__Properties__border-end-end-radius]] — The **`border-end-end-radius`** [CSS](/en-US/docs/Web/CSS) property defines a logical border radius on an element, which
+- [[CSS__Reference__Properties__border-end-start-radius]] — The **`border-end-start-radius`** [CSS](/en-US/docs/Web/CSS) property defines a logical border radius on an element, whi
+- [[CSS__Reference__Properties__border-image-outset]] — The **`border-image-outset`** [CSS](/en-US/docs/Web/CSS) property sets the distance by which an element's [border image]
+- [[CSS__Reference__Properties__border-image-repeat]] — The **`border-image-repeat`** [CSS](/en-US/docs/Web/CSS) property defines how the images for the sides and the middle pa
+- [[CSS__Reference__Properties__border-image-slice]] — The **`border-image-slice`** [CSS](/en-US/docs/Web/CSS) property divides the image specified by  into regions. These reg
+- [[CSS__Reference__Properties__border-image-source]] — The **`border-image-source`** [CSS](/en-US/docs/Web/CSS) property sets the source image used to create an element's [bor
+- [[CSS__Reference__Properties__border-image-width]] — The **`border-image-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of an element's [border image](/en-US/do
+- [[CSS__Reference__Properties__border-image]] — The **`border-image`** [CSS](/en-US/docs/Web/CSS) property draws an image around a given element. It replaces the elemen
+- [[CSS__Reference__Properties__border-inline-color]] — The **`border-inline-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical inline borders of an 
+- [[CSS__Reference__Properties__border-inline-end-color]] — The **`border-inline-end-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical inline-end border
+- [[CSS__Reference__Properties__border-inline-end-style]] — The **`border-inline-end-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical inline end border
+- [[CSS__Reference__Properties__border-inline-end-width]] — The **`border-inline-end-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical inline-end border
+- [[CSS__Reference__Properties__border-inline-end]] — The **`border-inline-end`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cas
+- [[CSS__Reference__Properties__border-inline-start-color]] — The **`border-inline-start-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the logical inline start bo
+- [[CSS__Reference__Properties__border-inline-start-style]] — The **`border-inline-start-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical inline start bo
+- [[CSS__Reference__Properties__border-inline-start-width]] — The **`border-inline-start-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical inline-start bo
+- [[CSS__Reference__Properties__border-inline-start]] — The **`border-inline-start`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/C
+- [[CSS__Reference__Properties__border-inline-style]] — The **`border-inline-style`** [CSS](/en-US/docs/Web/CSS) property defines the style of the logical inline borders of an 
+- [[CSS__Reference__Properties__border-inline-width]] — The **`border-inline-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of the logical inline borders of an 
+- [[CSS__Reference__Properties__border-inline]] — The **`border-inline`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade
+- [[CSS__Reference__Properties__border-left-color]] — The **`border-left-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of an element's left [border](/en-US/docs
+- [[CSS__Reference__Properties__border-left-style]] — The **`border-left-style`** [CSS](/en-US/docs/Web/CSS) property sets the line style of an element's left .
+- [[CSS__Reference__Properties__border-left-width]] — The **`border-left-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of the left border of an element.
+- [[CSS__Reference__Properties__border-left]] — The **`border-left`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) pr
+- [[CSS__Reference__Properties__border-radius]] — The **`border-radius`** [CSS](/en-US/docs/Web/CSS) property rounds the corners of an element's outer border edge. You ca
+- [[CSS__Reference__Properties__border-right-color]] — The **`border-right-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of an element's right [border](/en-US/do
+- [[CSS__Reference__Properties__border-right-style]] — The **`border-right-style`** [CSS](/en-US/docs/Web/CSS) property sets the line style of an element's right .
+- [[CSS__Reference__Properties__border-right-width]] — The **`border-right-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of the right border of an element.
+- [[CSS__Reference__Properties__border-right]] — The **`border-right`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) p
+- [[CSS__Reference__Properties__border-spacing]] — The **`border-spacing`** [CSS](/en-US/docs/Web/CSS) property sets the distance between the borders of adjacent cells in 
+- [[CSS__Reference__Properties__border-start-end-radius]] — The **`border-start-end-radius`** [CSS](/en-US/docs/Web/CSS) property defines a logical border radius on an element, whi
+- [[CSS__Reference__Properties__border-start-start-radius]] — The **`border-start-start-radius`** [CSS](/en-US/docs/Web/CSS) property defines a logical border radius on an element, w
+- [[CSS__Reference__Properties__border-style]] — The **`border-style`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) p
+- [[CSS__Reference__Properties__border-top-color]] — The **`border-top-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of an element's top [border](/en-US/docs/W
+- [[CSS__Reference__Properties__border-top-left-radius]] — The **`border-top-left-radius`** [CSS](/en-US/docs/Web/CSS) property rounds the top-left corner of an element by specify
+- [[CSS__Reference__Properties__border-top-right-radius]] — The **`border-top-right-radius`** [CSS](/en-US/docs/Web/CSS) property rounds the top-right corner of an element by speci
+- [[CSS__Reference__Properties__border-top-style]] — The **`border-top-style`** [CSS](/en-US/docs/Web/CSS) property sets the line style of an element's top .
+- [[CSS__Reference__Properties__border-top-width]] — The **`border-top-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of the top border of an element.
+- [[CSS__Reference__Properties__border-top]] — The **`border-top`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) pro
+- [[CSS__Reference__Properties__border-width]] — The **`border-width`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) p
+- [[CSS__Reference__Properties__border]] — The **`border`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) propert
+- [[CSS__Reference__Properties__bottom]] — The **`bottom`** [CSS](/en-US/docs/Web/CSS) property participates in setting the vertical position of a [positioned elem
+- [[CSS__Reference__Properties__box-align]] — The **`box-align`** [CSS](/en-US/docs/Web/CSS) property specifies how an element aligns its contents across its layout i
+- [[CSS__Reference__Properties__box-decoration-break]] — The **`box-decoration-break`** [CSS](/en-US/docs/Web/CSS) property specifies how an element's [fragments](/en-US/docs/We
+- [[CSS__Reference__Properties__box-direction]] — The **`box-direction`** [CSS](/en-US/docs/Web/CSS) property specifies whether a box lays out its contents normally (from
+- [[CSS__Reference__Properties__box-flex-group]] — The **`box-flex-group`** [CSS](/en-US/docs/Web/CSS) property assigns the flexbox's child elements to a flex group.
+- [[CSS__Reference__Properties__box-flex]] — The **`-moz-box-flex`** and **`-webkit-box-flex`** [CSS](/en-US/docs/Web/CSS) properties specify how a `-moz-box` or `-w
+- [[CSS__Reference__Properties__box-lines]] — The **`box-lines`** [CSS](/en-US/docs/Web/CSS) property determines whether the box may have a single or multiple lines (
+- [[CSS__Reference__Properties__box-ordinal-group]] — The **`box-ordinal-group`** [CSS](/en-US/docs/Web/CSS) property assigns the flexbox's child elements to an ordinal group
+- [[CSS__Reference__Properties__box-orient]] — The **`box-orient`** [CSS](/en-US/docs/Web/CSS) property sets whether an element lays out its contents horizontally or v
+- [[CSS__Reference__Properties__box-pack]] — The **`-moz-box-pack`** and **`-webkit-box-pack`** [CSS](/en-US/docs/Web/CSS) properties specify how a `-moz-box` or `-w
+- [[CSS__Reference__Properties__box-shadow]] — The **`box-shadow`** [CSS](/en-US/docs/Web/CSS) property adds shadow effects around an element's frame. You can set mult
+- [[CSS__Reference__Properties__box-sizing]] — The **`box-sizing`** [CSS](/en-US/docs/Web/CSS) property sets how the total width and height of an element is calculated
+- [[CSS__Reference__Properties__break-after]] — The **`break-after`** [CSS](/en-US/docs/Web/CSS) property sets how page, column, or region breaks should behave after a 
+- [[CSS__Reference__Properties__break-before]] — The **`break-before`** [CSS](/en-US/docs/Web/CSS) property sets how page, column, or region breaks should behave before 
+- [[CSS__Reference__Properties__break-inside]] — The **`break-inside`** [CSS](/en-US/docs/Web/CSS) property sets how page, column, or region breaks should behave inside 
+- [[CSS__Reference__Properties__caption-side]] — The **`caption-side`** [CSS](/en-US/docs/Web/CSS) property puts the content of a table's  on the specified side. The val
+- [[CSS__Reference__Properties__caret-animation]] — The **`caret-animation`** [CSS](/en-US/docs/Web/CSS) property is used to enable or disable the blinking behavior of the 
+- [[CSS__Reference__Properties__caret-color]] — The **`caret-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of the **insertion caret**, sometimes referred 
+- [[CSS__Reference__Properties__caret-shape]] — The **`caret-shape`** [CSS](/en-US/docs/Web/CSS) property sets the shape of the **insertion caret**, the visible marker 
+- [[CSS__Reference__Properties__caret]] — The **`caret`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) property
+- [[CSS__Reference__Properties__clear]] — The **`clear`** [CSS](/en-US/docs/Web/CSS) property sets whether an element must be moved below (cleared) [floating](/en
+- [[CSS__Reference__Properties__clip-path]] — The **`clip-path`** [CSS](/en-US/docs/Web/CSS) property creates a clipping region that sets what part of an element shou
+- [[CSS__Reference__Properties__clip-rule]] — The **`clip-rule`** [CSS](/en-US/docs/Web/CSS) property determines, when parts of the path overlap other parts, which pi
+- [[CSS__Reference__Properties__clip]] — The **`clip`** [CSS](/en-US/docs/Web/CSS) property defines a visible portion of an element. The `clip` property applies 
+- [[CSS__Reference__Properties__color-interpolation-filters]] — The **`color-interpolation-filters`** [CSS](/en-US/docs/Web/CSS) property specifies the color space for imaging operatio
+- [[CSS__Reference__Properties__color-interpolation]] — The `color-interpolation` CSS property is used in SVG to specify which color space to use for  and  SVG elements.
+- [[CSS__Reference__Properties__color-scheme]] — The **`color-scheme`** [CSS](/en-US/docs/Web/CSS) property allows an element to indicate which color schemes it can comf
+- [[CSS__Reference__Properties__color]] — The **`color`** [CSS](/en-US/docs/Web/CSS) property sets the foreground [color value](/en-US/docs/Web/CSS/Reference/Valu
+- [[CSS__Reference__Properties__column-count]] — The **`column-count`** [CSS](/en-US/docs/Web/CSS) property breaks an element's content into the specified number of colu
+- [[CSS__Reference__Properties__column-fill]] — The **`column-fill`** [CSS](/en-US/docs/Web/CSS) property controls how an element's contents are balanced when broken in
+- [[CSS__Reference__Properties__column-gap]] — The **`column-gap`** [CSS](/en-US/docs/Web/CSS) property sets the size of the gap () between an element's columns.
+- [[CSS__Reference__Properties__column-height]] — The **`column-height`** [CSS](/en-US/docs/Web/CSS) property specifies the height of the columns in a [CSS multi-column l
+- [[CSS__Reference__Properties__column-rule-color]] — The **`column-rule-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of the line drawn between columns in a mu
+- [[CSS__Reference__Properties__column-rule-style]] — The **`column-rule-style`** [CSS](/en-US/docs/Web/CSS) property sets the style of the line drawn between columns in a mu
+- [[CSS__Reference__Properties__column-rule-width]] — The **`column-rule-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of the line drawn between columns in a mu
+- [[CSS__Reference__Properties__column-rule]] — The **`column-rule`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) pr
+- [[CSS__Reference__Properties__column-span]] — The **`column-span`** [CSS](/en-US/docs/Web/CSS) property makes it possible for an element to span across all columns wh
+- [[CSS__Reference__Properties__column-width]] — The **`column-width`** [CSS](/en-US/docs/Web/CSS) property sets the ideal column width in a multi-column layout. The con
+- [[CSS__Reference__Properties__column-wrap]] — The **`column-wrap`** [CSS](/en-US/docs/Web/CSS) property specifies the wrapping behavior of overflow columns in a [CSS 
+- [[CSS__Reference__Properties__columns]] — The **`columns`** [CSS](/en-US/docs/Web/CSS) shorthand property sets the maximum number of columns to use when drawing a
+- [[CSS__Reference__Properties__contain-intrinsic-block-size]] — The **`contain-intrinsic-block-size`** [CSS](/en-US/docs/Web/CSS) [logical property](/en-US/docs/Web/CSS/Guides/Logical_
+- [[CSS__Reference__Properties__contain-intrinsic-height]] — The **`contain-intrinsic-height`** [CSS](/en-US/docs/Web/CSS) property sets the height of an element that a browser can 
+- [[CSS__Reference__Properties__contain-intrinsic-inline-size]] — The **`contain-intrinsic-inline-size`** [CSS](/en-US/docs/Web/CSS) [logical property](/en-US/docs/Web/CSS/Guides/Logical
+- [[CSS__Reference__Properties__contain-intrinsic-size]] — The **`contain-intrinsic-size`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shor
+- [[CSS__Reference__Properties__contain-intrinsic-width]] — The **`contain-intrinsic-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of an element that a browser will u
+- [[CSS__Reference__Properties__contain]] — The **`contain`** [CSS](/en-US/docs/Web/CSS) property indicates that an element and its contents are, as much as possibl
+- [[CSS__Reference__Properties__container-name]] — The **container-name** [CSS](/en-US/docs/Web/CSS) property specifies a list of query container names used by the [@conta
+- [[CSS__Reference__Properties__container-type]] — An element can be established as a query container using the **`container-type`** [CSS](/en-US/docs/Web/CSS) property. `
+- [[CSS__Reference__Properties__container]] — The **container** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) proper
+- [[CSS__Reference__Properties__content-visibility]] — The **`content-visibility`** [CSS](/en-US/docs/Web/CSS) property controls whether or not an element renders its contents
+- [[CSS__Reference__Properties__content]] — The **`content`** [CSS](/en-US/docs/Web/CSS) property replaces content with a generated value. It can be used to define 
+- [[CSS__Reference__Properties__corner-block-end-shape]] — The **`corner-block-end-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's 
+- [[CSS__Reference__Properties__corner-block-start-shape]] — The **`corner-block-start-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box'
+- [[CSS__Reference__Properties__corner-bottom-left-shape]] — The **`corner-bottom-left-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's bottom-left corner
+- [[CSS__Reference__Properties__corner-bottom-right-shape]] — The **`corner-bottom-right-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's bottom-right corn
+- [[CSS__Reference__Properties__corner-bottom-shape]] — The **`corner-bottom-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's bot
+- [[CSS__Reference__Properties__corner-end-end-shape]] — The **`corner-end-end-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's block-end and inline-e
+- [[CSS__Reference__Properties__corner-end-start-shape]] — The **`corner-end-start-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's block-end and inline
+- [[CSS__Reference__Properties__corner-inline-end-shape]] — The **`corner-inline-end-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's
+- [[CSS__Reference__Properties__corner-inline-start-shape]] — The **`corner-inline-start-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box
+- [[CSS__Reference__Properties__corner-left-shape]] — The **`corner-left-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's left-
+- [[CSS__Reference__Properties__corner-right-shape]] — The **`corner-right-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's righ
+- [[CSS__Reference__Properties__corner-shape]] — The **`corner-shape`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) p
+- [[CSS__Reference__Properties__corner-start-end-shape]] — The **`corner-start-end-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's block-start and inli
+- [[CSS__Reference__Properties__corner-start-start-shape]] — The **`corner-start-start-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's block-start and in
+- [[CSS__Reference__Properties__corner-top-left-shape]] — The **`corner-top-left-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's top-left corner, with
+- [[CSS__Reference__Properties__corner-top-right-shape]] — The **`corner-top-right-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of a box's top-right corner, wi
+- [[CSS__Reference__Properties__corner-top-shape]] — The **`corner-top-shape`** [CSS](/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's top ed
+- [[CSS__Reference__Properties__counter-increment]] — The **`counter-increment`** [CSS](/en-US/docs/Web/CSS) property can be used to increase or decrease the value of the nam
+- [[CSS__Reference__Properties__counter-reset]] — The **`counter-reset`** [CSS](/en-US/docs/Web/CSS) property creates named [CSS counters](/en-US/docs/Web/CSS/Guides/Coun
+- [[CSS__Reference__Properties__counter-set]] — The **`counter-set`** [CSS](/en-US/docs/Web/CSS) property sets [CSS counters](/en-US/docs/Web/CSS/Guides/Counter_styles/
+- [[CSS__Reference__Properties__cursor]] — The **`cursor`** [CSS](/en-US/docs/Web/CSS) property sets the mouse cursor, if any, to show when the mouse pointer is ov
+- [[CSS__Reference__Properties__cx]] — The **`cx`** [CSS](/en-US/docs/Web/CSS) property defines the x-axis center point of an SVG  or  element. If present, it 
+- [[CSS__Reference__Properties__cy]] — The **`cy`** [CSS](/en-US/docs/Web/CSS) property defines the y-axis center point of an SVG  or  elements. If present, it
+- [[CSS__Reference__Properties__d]] — The **`d`** [CSS](/en-US/docs/Web/CSS) property defines a path to be drawn by the SVG  element. If present, it overrides
+- [[CSS__Reference__Properties__direction]] — The **`direction`** [CSS](/en-US/docs/Web/CSS) property sets the direction of text, table and grid columns, and horizont
+- [[CSS__Reference__Properties__display]] — The **`display`** [CSS](/en-US/docs/Web/CSS) property sets whether an element is treated as a [block or inline box](/en-
+- [[CSS__Reference__Properties__dominant-baseline]] — The **`dominant-baseline`** [CSS](/en-US/docs/Web/CSS) property specifies the specific [baseline](/en-US/docs/Glossary/B
+- [[CSS__Reference__Properties__dynamic-range-limit]] — The **`dynamic-range-limit`** [CSS](/en-US/docs/Web/CSS) property specifies the maximum luminance allowed for High Dynam
+- [[CSS__Reference__Properties__empty-cells]] — The **`empty-cells`** [CSS](/en-US/docs/Web/CSS) property sets whether borders and backgrounds appear around  cells that
+- [[CSS__Reference__Properties__field-sizing]] — The **`field-sizing`** [CSS](/en-US/docs/Web/CSS) property enables you to control the sizing behavior of elements that a
+- [[CSS__Reference__Properties__fill-opacity]] — The **`fill-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of the painting operation (color, gradien
+- [[CSS__Reference__Properties__fill-rule]] — The **`fill-rule`** [CSS](/en-US/docs/Web/CSS) property defines the rule used to determine which parts of the SVG shape'
+- [[CSS__Reference__Properties__fill]] — The **`fill`** [CSS](/en-US/docs/Web/CSS) property defines how SVG text content and the interior canvas of SVG shapes ar
+- [[CSS__Reference__Properties__filter]] — The **`filter`** [CSS](/en-US/docs/Web/CSS) property applies graphical effects like blur or color shift to an element. F
+- [[CSS__Reference__Properties__flex-basis]] — The **`flex-basis`** [CSS](/en-US/docs/Web/CSS) property sets the initial main size of a . It sets the size of the conte
+- [[CSS__Reference__Properties__flex-direction]] — The **`flex-direction`** [CSS](/en-US/docs/Web/CSS) property sets how flex items are placed in the flex container defini
+- [[CSS__Reference__Properties__flex-flow]] — The **`flex-flow`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_propert
+- [[CSS__Reference__Properties__flex-grow]] — The **`flex-grow`** [CSS](/en-US/docs/Web/CSS) property sets the flex grow factor, which specifies how much of the flex 
+- [[CSS__Reference__Properties__flex-shrink]] — The **`flex-shrink`** [CSS](/en-US/docs/Web/CSS) property sets the flex shrink factor of a flex item. If the size of all
+- [[CSS__Reference__Properties__flex-wrap]] — The **`flex-wrap`** [CSS](/en-US/docs/Web/CSS) property sets whether flex items are forced onto one line or can wrap ont
+- [[CSS__Reference__Properties__flex]] — The **`flex`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) 
+- [[CSS__Reference__Properties__float]] — The **`float`** [CSS](/en-US/docs/Web/CSS) property places an element on the left or right side of its container, allowi
+- [[CSS__Reference__Properties__flood-color]] — The **`flood-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the current filter primitive subregion in
+- [[CSS__Reference__Properties__flood-opacity]] — The **`flood-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of the current filter primitive subregio
+- [[CSS__Reference__Properties__font-family]] — The **`font-family`** [CSS](/en-US/docs/Web/CSS) property specifies a prioritized list of one or more font family names 
+- [[CSS__Reference__Properties__font-feature-settings]] — The **`font-feature-settings`** [CSS](/en-US/docs/Web/CSS) property controls advanced typographic features in OpenType f
+- [[CSS__Reference__Properties__font-kerning]] — The **`font-kerning`** [CSS](/en-US/docs/Web/CSS) property sets the use of the kerning information stored in a font.
+- [[CSS__Reference__Properties__font-language-override]] — The **`font-language-override`** [CSS](/en-US/docs/Web/CSS) property controls the use of language-specific glyphs in a t
+- [[CSS__Reference__Properties__font-optical-sizing]] — The **`font-optical-sizing`** [CSS](/en-US/docs/Web/CSS) property sets whether text rendering is optimized for viewing a
+- [[CSS__Reference__Properties__font-palette]] — The **`font-palette`** [CSS](/en-US/docs/Web/CSS) property allows specifying one of the many palettes contained in a [co
+- [[CSS__Reference__Properties__font-palette__palette-mix]] — The **`palette-mix()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be use
+- [[CSS__Reference__Properties__font-size-adjust]] — The **`font-size-adjust`** [CSS](/en-US/docs/Web/CSS) property provides a way to modify the size of lowercase letters re
+- [[CSS__Reference__Properties__font-size]] — The **`font-size`** [CSS](/en-US/docs/Web/CSS) property sets the size of the font. Changing the font size also updates t
+- [[CSS__Reference__Properties__font-smooth]] — The **`font-smooth`** [CSS](/en-US/docs/Web/CSS) property controls the application of anti-aliasing when fonts are rende
+- [[CSS__Reference__Properties__font-stretch]] — The **`font-stretch`** [CSS](/en-US/docs/Web/CSS) property selects a normal, condensed, or expanded face from a font.
+- [[CSS__Reference__Properties__font-style]] — The **`font-style`** [CSS](/en-US/docs/Web/CSS) property sets whether a font should be styled with a normal, italic, or 
+- [[CSS__Reference__Properties__font-synthesis-position]] — The **`font-synthesis-position`** [CSS](/en-US/docs/Web/CSS) property lets you specify whether or not a browser may synt
+- [[CSS__Reference__Properties__font-synthesis-small-caps]] — The **`font-synthesis-small-caps`** [CSS](/en-US/docs/Web/CSS) property lets you specify whether or not the browser may 
+- [[CSS__Reference__Properties__font-synthesis-style]] — The **`font-synthesis-style`** [CSS](/en-US/docs/Web/CSS) property lets you specify whether or not the browser may synth
+- [[CSS__Reference__Properties__font-synthesis-weight]] — The **`font-synthesis-weight`** [CSS](/en-US/docs/Web/CSS) property lets you specify whether or not the browser may synt
+- [[CSS__Reference__Properties__font-synthesis]] — The **`font-synthesis`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS)
+- [[CSS__Reference__Properties__font-variant-alternates]] — The **`font-variant-alternates`** [CSS](/en-US/docs/Web/CSS) property controls the usage of alternate glyphs. These alte
+- [[CSS__Reference__Properties__font-variant-caps]] — The **`font-variant-caps`** [CSS](/en-US/docs/Web/CSS) property controls the use of alternate glyphs used for small or p
+- [[CSS__Reference__Properties__font-variant-east-asian]] — The **`font-variant-east-asian`** [CSS](/en-US/docs/Web/CSS) property controls the use of alternate glyphs for East Asia
+- [[CSS__Reference__Properties__font-variant-emoji]] — The **`font-variant-emoji`** [CSS](/en-US/docs/Web/CSS) property specifies the default presentation style for displaying
+- [[CSS__Reference__Properties__font-variant-ligatures]] — The **`font-variant-ligatures`** [CSS](/en-US/docs/Web/CSS) property controls which  and  are used in the textual conten
+- [[CSS__Reference__Properties__font-variant-numeric]] — The **`font-variant-numeric`** [CSS](/en-US/docs/Web/CSS) property controls the usage of alternate glyphs for numbers, f
+- [[CSS__Reference__Properties__font-variant-position]] — The **`font-variant-position`** [CSS](/en-US/docs/Web/CSS) property controls the use of alternate, smaller glyphs that a
+- [[CSS__Reference__Properties__font-variant]] — The **`font-variant`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_prop
+- [[CSS__Reference__Properties__font-variation-settings]] — The **`font-variation-settings`** [CSS](/en-US/docs/Web/CSS) property provides low-level control over [variable font](/e
+- [[CSS__Reference__Properties__font-weight]] — The **`font-weight`** [CSS](/en-US/docs/Web/CSS) property sets the weight (or boldness) of the font. The weights availab
+- [[CSS__Reference__Properties__font-width]] — The **`font-width`** [CSS](/en-US/docs/Web/CSS) property selects a normal, condensed, or expanded face from a font.
+- [[CSS__Reference__Properties__font]] — The **`font`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) 
+- [[CSS__Reference__Properties__forced-color-adjust]] — The **`forced-color-adjust`** [CSS](/en-US/docs/Web/CSS) property allows authors to opt certain elements out of forced c
+- [[CSS__Reference__Properties__gap]] — The **`gap`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) s
+- [[CSS__Reference__Properties__grid-area]] — The **`grid-area`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_propert
+- [[CSS__Reference__Properties__grid-auto-columns]] — The **`grid-auto-columns`** [CSS](/en-US/docs/Web/CSS) property specifies the size of an implicitly-created grid column 
+- [[CSS__Reference__Properties__grid-auto-flow]] — The **`grid-auto-flow`** [CSS](/en-US/docs/Web/CSS) property controls how the auto-placement algorithm works, specifying
+- [[CSS__Reference__Properties__grid-auto-rows]] — The **`grid-auto-rows`** [CSS](/en-US/docs/Web/CSS) property specifies the size of an implicitly-created grid row  or pa
+- [[CSS__Reference__Properties__grid-column-end]] — The **`grid-column-end`** [CSS](/en-US/docs/Web/CSS) property specifies a grid item's end position within the grid colum
+- [[CSS__Reference__Properties__grid-column-start]] — The **`grid-column-start`** [CSS](/en-US/docs/Web/CSS) property specifies a grid item's start position within the grid c
+- [[CSS__Reference__Properties__grid-column]] — The **`grid-column`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_prope
+- [[CSS__Reference__Properties__grid-row-end]] — The **`grid-row-end`** [CSS](/en-US/docs/Web/CSS) property specifies a grid item's end position within the grid row by c
+- [[CSS__Reference__Properties__grid-row-start]] — The **`grid-row-start`** [CSS](/en-US/docs/Web/CSS) property specifies a grid item's start position within the grid row 
+- [[CSS__Reference__Properties__grid-row]] — The **`grid-row`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properti
+- [[CSS__Reference__Properties__grid-template-areas]] — The **`grid-template-areas`** [CSS](/en-US/docs/Web/CSS) property specifies named , establishing the cells in the grid a
+- [[CSS__Reference__Properties__grid-template-columns]] — The **`grid-template-columns`** [CSS](/en-US/docs/Web/CSS) property defines the line names and track sizing functions of
+- [[CSS__Reference__Properties__grid-template-rows]] — The **`grid-template-rows`** [CSS](/en-US/docs/Web/CSS) property defines the line names and track sizing functions of th
+- [[CSS__Reference__Properties__grid-template]] — The **`grid-template`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade
+- [[CSS__Reference__Properties__grid]] — The **`grid`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthan
+- [[CSS__Reference__Properties__hanging-punctuation]] — The **`hanging-punctuation`** [CSS](/en-US/docs/Web/CSS) property specifies whether a punctuation mark should hang at th
+- [[CSS__Reference__Properties__height]] — The **`height`** [CSS](/en-US/docs/Web/CSS) property specifies the height of an element. By default, the property define
+- [[CSS__Reference__Properties__hyphenate-character]] — The **`hyphenate-character`** [CSS](/en-US/docs/Web/CSS) property sets the character (or string) used at the end of a li
+- [[CSS__Reference__Properties__hyphenate-limit-chars]] — The **`hyphenate-limit-chars`** [CSS](/en-US/docs/Web/CSS) property specifies the minimum word length to allow hyphenati
+- [[CSS__Reference__Properties__hyphens]] — The **`hyphens`** [CSS](/en-US/docs/Web/CSS) property specifies how words should be hyphenated when text wraps across mu
+- [[CSS__Reference__Properties__image-orientation]] — The **`image-orientation`** [CSS](/en-US/docs/Web/CSS) property specifies a layout-independent correction to the orienta
+- [[CSS__Reference__Properties__image-rendering]] — The **`image-rendering`** [CSS](/en-US/docs/Web/CSS) property sets an image scaling algorithm. The property applies to a
+- [[CSS__Reference__Properties__image-resolution]] — The **`image-resolution`** [CSS](/en-US/docs/Web/CSS) property specifies the intrinsic resolution of all raster images u
+- [[CSS__Reference__Properties__initial-letter]] — The **`initial-letter`** [CSS](/en-US/docs/Web/CSS) property sets the size and sink for dropped, raised, and sunken init
+- [[CSS__Reference__Properties__inline-size]] — The **`inline-size`** [CSS](/en-US/docs/Web/CSS) property defines the size of an element's block along the [inline axis]
+- [[CSS__Reference__Properties__inset-block-end]] — The **`inset-block-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical block end offset of an element, which 
+- [[CSS__Reference__Properties__inset-block-start]] — The **`inset-block-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical block start offset of an element, wh
+- [[CSS__Reference__Properties__inset-block]] — The **`inset-block`** [CSS](/en-US/docs/Web/CSS) property defines the logical block start and end offsets of an element,
+- [[CSS__Reference__Properties__inset-inline-end]] — The **`inset-inline-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline end inset of an element, which
+- [[CSS__Reference__Properties__inset-inline-start]] — The **`inset-inline-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline start inset of an element, w
+- [[CSS__Reference__Properties__inset-inline]] — The **`inset-inline`** [CSS](/en-US/docs/Web/CSS) property defines the logical start and end offsets of an element in th
+- [[CSS__Reference__Properties__inset]] — The **`inset`** [CSS](/en-US/docs/Web/CSS) property is a shorthand that corresponds to the , , , and/or  properties. It 
+- [[CSS__Reference__Properties__interactivity]] — The **`interactivity`** [CSS](/en-US/docs/Web/CSS) property specifies whether an element and its descendant nodes are se
+- [[CSS__Reference__Properties__interest-delay-end]] — The **`interest-delay-end`** [CSS](/en-US/docs/Web/CSS) property specifies the delay between the user losing interest in
+- [[CSS__Reference__Properties__interest-delay-start]] — The **`interest-delay-start`** [CSS](/en-US/docs/Web/CSS) property specifies the delay between the user showing interest
+- [[CSS__Reference__Properties__interest-delay]] — The **`interest-delay`** [CSS](/en-US/docs/Web/CSS) property specifies the delay between the user showing interest in an
+- [[CSS__Reference__Properties__interpolate-size]] — The **`interpolate-size`** [CSS](/en-US/docs/Web/CSS) property allows you to enable [animations](/en-US/docs/Web/CSS/Gui
+- [[CSS__Reference__Properties__isolation]] — The **`isolation`** [CSS](/en-US/docs/Web/CSS) property determines whether an element must create a new .
+- [[CSS__Reference__Properties__justify-content]] — The [CSS](/en-US/docs/Web/CSS) **`justify-content`** property defines how the browser distributes space between and arou
+- [[CSS__Reference__Properties__justify-items]] — The [CSS](/en-US/docs/Web/CSS) **`justify-items`** property defines the default  for all items of the box, giving them a
+- [[CSS__Reference__Properties__justify-self]] — The [CSS](/en-US/docs/Web/CSS) **`justify-self`** property sets the way a box is justified inside its alignment containe
+- [[CSS__Reference__Properties__left]] — The **`left`** [CSS](/en-US/docs/Web/CSS) property participates in specifying the horizontal position of a [positioned e
+- [[CSS__Reference__Properties__letter-spacing]] — The **`letter-spacing`** [CSS](/en-US/docs/Web/CSS) property sets the spacing between text characters. This value is add
+- [[CSS__Reference__Properties__lighting-color]] — The **`lighting-color`** [CSS](/en-US/docs/Web/CSS) property defines the color of the light source for the  and  SVG lig
+- [[CSS__Reference__Properties__line-break]] — The **`line-break`** [CSS](/en-US/docs/Web/CSS) property sets how to break lines of Chinese, Japanese, or Korean (CJK) t
+- [[CSS__Reference__Properties__line-clamp]] — The **`line-clamp`** [CSS](/en-US/docs/Web/CSS) property allows limiting of the contents of a  to the specified number o
+- [[CSS__Reference__Properties__line-height-step]] — The **`line-height-step`** [CSS](/en-US/docs/Web/CSS) property sets the step unit for line box heights. When the propert
+- [[CSS__Reference__Properties__line-height]] — The **`line-height`** [CSS](/en-US/docs/Web/CSS) property sets the height of a line box in horizontal [writing modes](/e
+- [[CSS__Reference__Properties__list-style-image]] — The **`list-style-image`** [CSS](/en-US/docs/Web/CSS) property sets an image to be used as the list item marker.
+- [[CSS__Reference__Properties__list-style-position]] — The **`list-style-position`** [CSS](/en-US/docs/Web/CSS) property sets the position of the  relative to a list item.
+- [[CSS__Reference__Properties__list-style-type]] — The **`list-style-type`** [CSS](/en-US/docs/Web/CSS) property sets the marker (such as a disc, character, or custom coun
+- [[CSS__Reference__Properties__list-style]] — The **`list-style`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_proper
+- [[CSS__Reference__Properties__margin-block-end]] — The **`margin-block-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical block end margin of an element, which
+- [[CSS__Reference__Properties__margin-block-start]] — The **`margin-block-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical block start margin of an element, w
+- [[CSS__Reference__Properties__margin-block]] — The **`margin-block`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_prop
+- [[CSS__Reference__Properties__margin-bottom]] — The **`margin-bottom`** [CSS](/en-US/docs/Web/CSS) property sets the [margin area](/en-US/docs/Web/CSS/Guides/Box_model/
+- [[CSS__Reference__Properties__margin-inline-end]] — The **`margin-inline-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline end margin of an element, whi
+- [[CSS__Reference__Properties__margin-inline-start]] — The **`margin-inline-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline start margin of an element,
+- [[CSS__Reference__Properties__margin-inline]] — The **`margin-inline`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_pro
+- [[CSS__Reference__Properties__margin-left]] — The **`margin-left`** [CSS](/en-US/docs/Web/CSS) property sets the [margin area](/en-US/docs/Web/CSS/Guides/Box_model/In
+- [[CSS__Reference__Properties__margin-right]] — The **`margin-right`** [CSS](/en-US/docs/Web/CSS) property sets the [margin area](/en-US/docs/Web/CSS/Guides/Box_model/I
+- [[CSS__Reference__Properties__margin-top]] — The **`margin-top`** [CSS](/en-US/docs/Web/CSS) property sets the [margin area](/en-US/docs/Web/CSS/Guides/Box_model/Int
+- [[CSS__Reference__Properties__margin-trim]] — The `margin-trim` property allows the container to trim the margins of its children where they adjoin the container's ed
+- [[CSS__Reference__Properties__margin]] — The **`margin`** [CSS](/en-US/docs/Web/CSS) shorthand property sets the [margin area](/en-US/docs/Web/CSS/Guides/Box_mod
+- [[CSS__Reference__Properties__marker-end]] — The **`marker-end`** [CSS](/en-US/docs/Web/CSS) property points to a marker that will be drawn on the last vertex of the
+- [[CSS__Reference__Properties__marker-mid]] — The **`marker-mid`** [CSS](/en-US/docs/Web/CSS) property points to a marker that will be drawn on the middle vertices of
+- [[CSS__Reference__Properties__marker-start]] — The **`marker-start`** [CSS](/en-US/docs/Web/CSS) property points to a marker that will be drawn on the first vertex of 
+- [[CSS__Reference__Properties__marker]] — The **`marker`** [CSS](/en-US/docs/Web/CSS) property points to a marker that will be drawn on the first, middle, and las
+- [[CSS__Reference__Properties__mask-border-mode]] — The **`mask-border-mode`** [CSS](/en-US/docs/Web/CSS) property specifies the blending mode used in a [mask border](/en-U
+- [[CSS__Reference__Properties__mask-border-outset]] — The **`mask-border-outset`** [CSS](/en-US/docs/Web/CSS) property specifies the distance by which an element's [mask bord
+- [[CSS__Reference__Properties__mask-border-repeat]] — The **`mask-border-repeat`** [CSS](/en-US/docs/Web/CSS) property specifies how the images for the sides and the middle p
+- [[CSS__Reference__Properties__mask-border-slice]] — The **`mask-border-slice`** [CSS](/en-US/docs/Web/CSS) property divides the image set by  into regions. These regions ar
+- [[CSS__Reference__Properties__mask-border-source]] — The **`mask-border-source`** [CSS](/en-US/docs/Web/CSS) property sets the source image used to create an element's [mask
+- [[CSS__Reference__Properties__mask-border-width]] — The **`mask-border-width`** [CSS](/en-US/docs/Web/CSS) property sets the width of an element's [mask border](/en-US/docs
+- [[CSS__Reference__Properties__mask-border]] — The **`mask-border`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_prope
+- [[CSS__Reference__Properties__mask-clip]] — The **`mask-clip`** [CSS](/en-US/docs/Web/CSS) property determines the area which is affected by a mask. The painted con
+- [[CSS__Reference__Properties__mask-composite]] — The **`mask-composite`** [CSS](/en-US/docs/Web/CSS) property represents a compositing operation used on the current mask
+- [[CSS__Reference__Properties__mask-image]] — The **`mask-image`** [CSS](/en-US/docs/Web/CSS) property sets the image that is used as the mask layer for an element, h
+- [[CSS__Reference__Properties__mask-mode]] — The **`mask-mode`** [CSS](/en-US/docs/Web/CSS) property is set on the element being masked. It sets whether the mask ref
+- [[CSS__Reference__Properties__mask-origin]] — The **`mask-origin`** [CSS](/en-US/docs/Web/CSS) property sets the origin of a mask. This property determines the mask p
+- [[CSS__Reference__Properties__mask-position]] — The **`mask-position`** [CSS](/en-US/docs/Web/CSS) property sets the initial position, relative to the mask position lay
+- [[CSS__Reference__Properties__mask-repeat]] — The **`mask-repeat`** [CSS](/en-US/docs/Web/CSS) property sets how mask images are repeated. A mask image can be repeate
+- [[CSS__Reference__Properties__mask-size]] — The **`mask-size`** [CSS](/en-US/docs/Web/CSS) property specifies the sizes of specified mask images. Mask image sizes c
+- [[CSS__Reference__Properties__mask-type]] — The **`mask-type`** [CSS](/en-US/docs/Web/CSS) property applies to the SVG  element. It defines whether to use the _lumi
+- [[CSS__Reference__Properties__mask]] — The **`mask`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) 
+- [[CSS__Reference__Properties__math-depth]] — The **`math-depth`** property describes a notion of _depth_ for each element of a mathematical formula, with respect to 
+- [[CSS__Reference__Properties__math-shift]] — The `math-shift` property indicates whether superscripts inside MathML formulas should be raised by a normal or compact 
+- [[CSS__Reference__Properties__math-style]] — The `math-style` property indicates whether MathML equations should render with normal or compact height.
+- [[CSS__Reference__Properties__max-block-size]] — The **`max-block-size`** [CSS](/en-US/docs/Web/CSS) property specifies the maximum size of an element in the direction o
+- [[CSS__Reference__Properties__max-height]] — The **`max-height`** [CSS](/en-US/docs/Web/CSS) property sets the maximum height of an element. It prevents the [used va
+- [[CSS__Reference__Properties__max-inline-size]] — The **`max-inline-size`** [CSS](/en-US/docs/Web/CSS) property defines the horizontal or vertical maximum size of an elem
+- [[CSS__Reference__Properties__max-width]] — The **`max-width`** [CSS](/en-US/docs/Web/CSS) property sets the maximum width of an element. It prevents the [used valu
+- [[CSS__Reference__Properties__min-block-size]] — The **`min-block-size`** [CSS](/en-US/docs/Web/CSS) property defines the minimum horizontal or vertical size of an eleme
+- [[CSS__Reference__Properties__min-height]] — The **`min-height`** [CSS](/en-US/docs/Web/CSS) property sets the minimum height of an element. It prevents the [used va
+- [[CSS__Reference__Properties__min-inline-size]] — The **`min-inline-size`** [CSS](/en-US/docs/Web/CSS) property defines the horizontal or vertical minimal size of an elem
+- [[CSS__Reference__Properties__min-width]] — The **`min-width`** [CSS](/en-US/docs/Web/CSS) property sets the minimum width of an element. It prevents the [used valu
+- [[CSS__Reference__Properties__mix-blend-mode]] — The **`mix-blend-mode`** [CSS](/en-US/docs/Web/CSS) property sets how an element's content should blend with the content
+- [[CSS__Reference__Properties__object-fit]] — The **`object-fit`** [CSS](/en-US/docs/Web/CSS) property sets how the content of a , such as an  or , should be resized 
+- [[CSS__Reference__Properties__object-position]] — The **`object-position`** [CSS](/en-US/docs/Web/CSS) property specifies the alignment of the selected 's contents within
+- [[CSS__Reference__Properties__object-view-box]] — The **`object-view-box`** [CSS](/en-US/docs/Web/CSS) property defines a rectangle as a viewable area (viewbox) within a 
+- [[CSS__Reference__Properties__offset-anchor]] — The **`offset-anchor`** [CSS](/en-US/docs/Web/CSS) property specifies the point inside the box of an element traveling a
+- [[CSS__Reference__Properties__offset-distance]] — The **`offset-distance`** [CSS](/en-US/docs/Web/CSS) property specifies a position along an  for an element to be placed
+- [[CSS__Reference__Properties__offset-path]] — The **`offset-path`** [CSS](/en-US/docs/Web/CSS) property specifies a path for an element to follow and determines the e
+- [[CSS__Reference__Properties__offset-position]] — The **`offset-position`** [CSS](/en-US/docs/Web/CSS) property defines the initial position of an element along a path. T
+- [[CSS__Reference__Properties__offset-rotate]] — The **`offset-rotate`** [CSS](/en-US/docs/Web/CSS) property defines the orientation/direction of the element as it is po
+- [[CSS__Reference__Properties__offset]] — The **`offset`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties
+- [[CSS__Reference__Properties__opacity]] — The **`opacity`** [CSS](/en-US/docs/Web/CSS) property sets the opacity of an element. Opacity is the degree to which con
+- [[CSS__Reference__Properties__order]] — The **`order`** [CSS](/en-US/docs/Web/CSS) property sets the order to lay out an item in a flex or grid container. Items
+- [[CSS__Reference__Properties__orphans]] — The **`orphans`** [CSS](/en-US/docs/Web/CSS) property sets the minimum number of lines in a block container that must be
+- [[CSS__Reference__Properties__outline-color]] — The **`outline-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of an element's outline.
+- [[CSS__Reference__Properties__outline-offset]] — The **`outline-offset`** [CSS](/en-US/docs/Web/CSS) property sets the amount of space between an [outline](/en-US/docs/W
+- [[CSS__Reference__Properties__outline-style]] — The **`outline-style`** [CSS](/en-US/docs/Web/CSS) property sets the style of an element's outline. An outline is a line
+- [[CSS__Reference__Properties__outline-width]] — The [CSS](/en-US/docs/Web/CSS) **`outline-width`** property sets the thickness of an element's outline. An outline is a 
+- [[CSS__Reference__Properties__outline]] — The **`outline`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_propertie
+- [[CSS__Reference__Properties__overflow-anchor]] — The **`overflow-anchor`** [CSS](/en-US/docs/Web/CSS) property provides a way to opt out of the browser's scroll anchorin
+- [[CSS__Reference__Properties__overflow-block]] — The **`overflow-block`** [CSS](/en-US/docs/Web/CSS) property sets what shows when content overflows the block start and 
+- [[CSS__Reference__Properties__overflow-clip-margin]] — The **`overflow-clip-margin`** [CSS](/en-US/docs/Web/CSS) property determines how far outside its bounds an element with
+- [[CSS__Reference__Properties__overflow-inline]] — The **`overflow-inline`** [CSS](/en-US/docs/Web/CSS) property sets what shows when content overflows the inline start an
+- [[CSS__Reference__Properties__overflow-wrap]] — The **`overflow-wrap`** [CSS](/en-US/docs/Web/CSS) property applies to text, setting whether the browser should insert l
+- [[CSS__Reference__Properties__overflow-x]] — The **`overflow-x`** [CSS](/en-US/docs/Web/CSS) property sets what shows when content overflows a block-level element's 
+- [[CSS__Reference__Properties__overflow-y]] — The **`overflow-y`** [CSS](/en-US/docs/Web/CSS) property sets what shows when content overflows a block-level element's 
+- [[CSS__Reference__Properties__overflow]] — The **`overflow`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properti
+- [[CSS__Reference__Properties__overlay]] — The **`overlay`** [CSS](/en-US/docs/Web/CSS) property specifies whether an element appearing in the [top layer](/en-US/d
+- [[CSS__Reference__Properties__overscroll-behavior-block]] — The **`overscroll-behavior-block`** [CSS](/en-US/docs/Web/CSS) property sets the browser's behavior when the block direc
+- [[CSS__Reference__Properties__overscroll-behavior-inline]] — The **`overscroll-behavior-inline`** [CSS](/en-US/docs/Web/CSS) property sets the browser's behavior when the inline dir
+- [[CSS__Reference__Properties__overscroll-behavior-x]] — The **`overscroll-behavior-x`** [CSS](/en-US/docs/Web/CSS) property sets the browser's behavior when the horizontal boun
+- [[CSS__Reference__Properties__overscroll-behavior-y]] — The **`overscroll-behavior-y`** [CSS](/en-US/docs/Web/CSS) property sets the browser's behavior when the vertical bounda
+- [[CSS__Reference__Properties__overscroll-behavior]] — The **`overscroll-behavior`** [CSS](/en-US/docs/Web/CSS) property sets what a browser does when reaching the boundary of
+- [[CSS__Reference__Properties__padding-block-end]] — The **`padding-block-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical block end padding of an element, whi
+- [[CSS__Reference__Properties__padding-block-start]] — The **`padding-block-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical block start padding of an element,
+- [[CSS__Reference__Properties__padding-block]] — The **`padding-block`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_pro
+- [[CSS__Reference__Properties__padding-bottom]] — The **`padding-bottom`** [CSS](/en-US/docs/Web/CSS) property sets the height of the [padding area](/en-US/docs/Web/CSS/G
+- [[CSS__Reference__Properties__padding-inline-end]] — The **`padding-inline-end`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline end padding of an element, w
+- [[CSS__Reference__Properties__padding-inline-start]] — The **`padding-inline-start`** [CSS](/en-US/docs/Web/CSS) property defines the logical inline start padding of an elemen
+- [[CSS__Reference__Properties__padding-inline]] — The **`padding-inline`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_pr
+- [[CSS__Reference__Properties__padding-left]] — The **`padding-left`** [CSS](/en-US/docs/Web/CSS) property sets the width of the [padding area](/en-US/docs/Web/CSS/Guid
+- [[CSS__Reference__Properties__padding-right]] — The **`padding-right`** [CSS](/en-US/docs/Web/CSS) property sets the width of the [padding area](/en-US/docs/Web/CSS/Gui
+- [[CSS__Reference__Properties__padding-top]] — The **`padding-top`** [CSS](/en-US/docs/Web/CSS) property sets the height of the [padding area](/en-US/docs/Web/CSS/Guid
+- [[CSS__Reference__Properties__padding]] — The **`padding`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_propertie
+- [[CSS__Reference__Properties__page-break-after]] — The **`page-break-after`** [CSS](/en-US/docs/Web/CSS) property adjusts page breaks _after_ the current element.
+- [[CSS__Reference__Properties__page-break-before]] — The **`page-break-before`** [CSS](/en-US/docs/Web/CSS) property adjusts page breaks _before_ the current element.
+- [[CSS__Reference__Properties__page-break-inside]] — The **`page-break-inside`** [CSS](/en-US/docs/Web/CSS) property adjusts page breaks _inside_ the current element.
+- [[CSS__Reference__Properties__page]] — The **`page`** [CSS](/en-US/docs/Web/CSS) property is used to specify the named page, a specific type of page defined by
+- [[CSS__Reference__Properties__paint-order]] — The **`paint-order`** [CSS](/en-US/docs/Web/CSS) property lets you control the order in which the fill and stroke (and p
+- [[CSS__Reference__Properties__perspective-origin]] — The **`perspective-origin`** [CSS](/en-US/docs/Web/CSS) property determines the position at which the viewer is looking.
+- [[CSS__Reference__Properties__perspective]] — The **`perspective`** [CSS](/en-US/docs/Web/CSS) property determines the distance between the z=0 plane and the user in 
+- [[CSS__Reference__Properties__place-content]] — The **`place-content`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_pro
+- [[CSS__Reference__Properties__place-items]] — The [CSS](/en-US/docs/Web/CSS) **`place-items`** [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_prope
+- [[CSS__Reference__Properties__place-self]] — The **`place-self`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_proper
+- [[CSS__Reference__Properties__pointer-events]] — The **`pointer-events`** [CSS](/en-US/docs/Web/CSS) property sets under what circumstances (if any) a particular graphic
+- [[CSS__Reference__Properties__position-anchor]] — The **`position-anchor`** [CSS](/en-US/docs/Web/CSS) property specifies the anchor name of the **anchor element** (i.e.,
+- [[CSS__Reference__Properties__position-area]] — The **`position-area`** [CSS](/en-US/docs/Web/CSS) property enables an anchor-positioned element to be positioned relati
+- [[CSS__Reference__Properties__position-try-fallbacks]] — The **`position-try-fallbacks`** [CSS](/en-US/docs/Web/CSS) property enables you to specify a list of one or more altern
+- [[CSS__Reference__Properties__position-try-order]] — The **`position-try-order`** [CSS](/en-US/docs/Web/CSS) property allows you to specify various fallback options that res
+- [[CSS__Reference__Properties__position-try]] — The **`position-try`** [CSS](/en-US/docs/Web/CSS) property is a shorthand that corresponds to the  and  properties.
+- [[CSS__Reference__Properties__position-visibility]] — The **`position-visibility`** [CSS](/en-US/docs/Web/CSS) property enables conditionally hiding an anchor-positioned elem
+- [[CSS__Reference__Properties__position]] — The **`position`** [CSS](/en-US/docs/Web/CSS) property sets how an element is positioned in a document. The , , , and  p
+- [[CSS__Reference__Properties__print-color-adjust]] — The **`print-color-adjust`** [CSS](/en-US/docs/Web/CSS) property sets what, if anything, the  may do to optimize the app
+- [[CSS__Reference__Properties__quotes]] — The [CSS](/en-US/docs/Web/CSS) **`quotes`** property sets how the browser should render quotation marks that are automat
+- [[CSS__Reference__Properties__r]] — The **`r`** [CSS](/en-US/docs/Web/CSS) property defines the radius of a circle. It can only be used with the SVG  elemen
+- [[CSS__Reference__Properties__reading-flow]] — The **`reading-flow`** [CSS](/en-US/docs/Web/CSS) property enables modifying the  of child elements of a [block](/en-US/
+- [[CSS__Reference__Properties__reading-order]] — The **`reading-order`** [CSS](/en-US/docs/Web/CSS) property enables changing the order in which a child of a [reading fl
+- [[CSS__Reference__Properties__resize]] — The **`resize`** [CSS](/en-US/docs/Web/CSS) property sets whether an element is resizable, and if so, in which direction
+- [[CSS__Reference__Properties__right]] — The **`right`** [CSS](/en-US/docs/Web/CSS) property participates in specifying the horizontal position of a [positioned 
+- [[CSS__Reference__Properties__rotate]] — The **`rotate`** [CSS](/en-US/docs/Web/CSS) property allows you to specify rotation transforms individually and independ
+- [[CSS__Reference__Properties__row-gap]] — The **`row-gap`** [CSS](/en-US/docs/Web/CSS) property sets the size of the gap () between an element's rows.
+- [[CSS__Reference__Properties__ruby-align]] — The **`ruby-align`** [CSS](/en-US/docs/Web/CSS) property defines the distribution of the different ruby elements over th
+- [[CSS__Reference__Properties__ruby-overhang]] — The **`ruby-overhang`** [CSS](/en-US/docs/Web/CSS) property specifies whether or not a  annotation overhangs any surroun
+- [[CSS__Reference__Properties__ruby-position]] — The **`ruby-position`** [CSS](/en-US/docs/Web/CSS) property defines the position of a ruby element relative to its base 
+- [[CSS__Reference__Properties__rx]] — The **`rx`** [CSS](/en-US/docs/Web/CSS) property defines the x-axis, or horizontal, radius of an SVG  and the horizontal
+- [[CSS__Reference__Properties__ry]] — The **`ry`** [CSS](/en-US/docs/Web/CSS) property defines the y-axis, or vertical, radius of an SVG  and the vertical cur
+- [[CSS__Reference__Properties__scale]] — The **`scale`** [CSS](/en-US/docs/Web/CSS) property allows you to specify scale transforms individually and independentl
+- [[CSS__Reference__Properties__scroll-behavior]] — The **`scroll-behavior`** [CSS](/en-US/docs/Web/CSS) property sets the behavior for a scrolling box when scrolling is tr
+- [[CSS__Reference__Properties__scroll-initial-target]] — The **`scroll-initial-target`** [CSS](/en-US/docs/Web/CSS) property enables the definition of elements that are potentia
+- [[CSS__Reference__Properties__scroll-margin-block-end]] — The `scroll-margin-block-end` property defines the margin of the scroll snap area at the end of the block dimension that
+- [[CSS__Reference__Properties__scroll-margin-block-start]] — The `scroll-margin-block-start` property defines the margin of the scroll snap area at the start of the block dimension 
+- [[CSS__Reference__Properties__scroll-margin-block]] — The `scroll-margin-block` [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets the scroll 
+- [[CSS__Reference__Properties__scroll-margin-bottom]] — The `scroll-margin-bottom` property defines the bottom margin of the scroll snap area that is used for snapping this box
+- [[CSS__Reference__Properties__scroll-margin-inline-end]] — The `scroll-margin-inline-end` property defines the margin of the scroll snap area at the end of the inline dimension th
+- [[CSS__Reference__Properties__scroll-margin-inline-start]] — The `scroll-margin-inline-start` property defines the margin of the scroll snap area at the start of the inline dimensio
+- [[CSS__Reference__Properties__scroll-margin-inline]] — The `scroll-margin-inline` [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets the scroll
+- [[CSS__Reference__Properties__scroll-margin-left]] — The `scroll-margin-left` property defines the left margin of the scroll snap area that is used for snapping this box to 
+- [[CSS__Reference__Properties__scroll-margin-right]] — The `scroll-margin-right` property defines the right margin of the scroll snap area that is used for snapping this box t
+- [[CSS__Reference__Properties__scroll-margin-top]] — The `scroll-margin-top` property defines the top margin of the scroll snap area that is used for snapping this box to th
+- [[CSS__Reference__Properties__scroll-margin]] — The **`scroll-margin`** [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets all of the sc
+- [[CSS__Reference__Properties__scroll-marker-group]] — The **`scroll-marker-group`** [CSS](/en-US/docs/Web/CSS) property controls whether a  element has a  pseudo-element gene
+- [[CSS__Reference__Properties__scroll-padding-block-end]] — The `scroll-padding-block-end` property defines offsets for the end edge in the block dimension of the _optimal viewing 
+- [[CSS__Reference__Properties__scroll-padding-block-start]] — The `scroll-padding-block-start` property defines offsets for the start edge in the block dimension of the _optimal view
+- [[CSS__Reference__Properties__scroll-padding-block]] — The `scroll-padding-block` [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets the scroll
+- [[CSS__Reference__Properties__scroll-padding-bottom]] — The `scroll-padding-bottom` property defines offsets for the bottom of the _optimal viewing region_ of the scrollport: t
+- [[CSS__Reference__Properties__scroll-padding-inline-end]] — The `scroll-padding-inline-end` property defines offsets for the end edge in the inline dimension of the _optimal viewin
+- [[CSS__Reference__Properties__scroll-padding-inline-start]] — The `scroll-padding-inline-start` property defines offsets for the start edge in the inline dimension of the _optimal vi
+- [[CSS__Reference__Properties__scroll-padding-inline]] — The `scroll-padding-inline` [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets the scrol
+- [[CSS__Reference__Properties__scroll-padding-left]] — The `scroll-padding-left` property defines offsets for the left of the _optimal viewing region_ of the scrollport: the r
+- [[CSS__Reference__Properties__scroll-padding-right]] — The `scroll-padding-right` property defines offsets for the right of the _optimal viewing region_ of the scrollport: the
+- [[CSS__Reference__Properties__scroll-padding-top]] — The **`scroll-padding-top`** property defines offsets for the top of the _optimal viewing region_ of the scrollport: the
+- [[CSS__Reference__Properties__scroll-padding]] — The **`scroll-padding`** [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) sets scroll paddi
+- [[CSS__Reference__Properties__scroll-snap-align]] — The `scroll-snap-align` property specifies the box's snap position as an alignment of its [snap area](/en-US/docs/Glossa
+- [[CSS__Reference__Properties__scroll-snap-stop]] — The **`scroll-snap-stop`** [CSS](/en-US/docs/Web/CSS) property defines whether or not the scroll container is allowed to
+- [[CSS__Reference__Properties__scroll-snap-type]] — The **`scroll-snap-type`** [CSS](/en-US/docs/Web/CSS) property is set on a , opting it into scroll snapping by setting t
+- [[CSS__Reference__Properties__scroll-target-group]] — The **`scroll-target-group`** [CSS](/en-US/docs/Web/CSS) property specifies whether an element is a scroll marker group 
+- [[CSS__Reference__Properties__scroll-timeline-axis]] — The **`scroll-timeline-axis`** [CSS](/en-US/docs/Web/CSS) property is used to specify the scrollbar direction that will 
+- [[CSS__Reference__Properties__scroll-timeline-name]] — The **`scroll-timeline-name`** [CSS](/en-US/docs/Web/CSS) property is used to define the name of a _named scroll progres
+- [[CSS__Reference__Properties__scroll-timeline]] — The **`scroll-timeline`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_p
+- [[CSS__Reference__Properties__scrollbar-color]] — The **`scrollbar-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of the scrollbar track and thumb.
+- [[CSS__Reference__Properties__scrollbar-gutter]] — The **`scrollbar-gutter`** [CSS](/en-US/docs/Web/CSS) property allows authors to reserve space for the scrollbar, preven
+- [[CSS__Reference__Properties__scrollbar-width]] — The **`scrollbar-width`** property allows the author to set the desired thickness of an element's scrollbars when they a
+- [[CSS__Reference__Properties__shape-image-threshold]] — The **`shape-image-threshold`** [CSS](/en-US/docs/Web/CSS) property sets the alpha channel threshold used to extract the
+- [[CSS__Reference__Properties__shape-margin]] — The **`shape-margin`** [CSS](/en-US/docs/Web/CSS) property sets a margin for a CSS shape created using .
+- [[CSS__Reference__Properties__shape-outside]] — The **`shape-outside`** [CSS](/en-US/docs/Web/CSS) property defines a shape—which may be non-rectangular—around which ad
+- [[CSS__Reference__Properties__shape-rendering]] — The **`shape-rendering`** [CSS](/en-US/docs/Web/CSS) property provides hints to the renderer about what tradeoffs to mak
+- [[CSS__Reference__Properties__speak-as]] — The **`speak-as`** [CSS](/en-US/docs/Web/CSS) property is used to define how [HTML](/en-US/docs/Web/HTML) content is spo
+- [[CSS__Reference__Properties__stop-color]] — The **`stop-color`** [CSS](/en-US/docs/Web/CSS) property defines the color to use for an SVG  element within a gradient.
+- [[CSS__Reference__Properties__stop-opacity]] — The **`stop-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of a given color gradient stop in the SVG
+- [[CSS__Reference__Properties__stroke-dasharray]] — The **`stroke-dasharray`** [CSS](/en-US/docs/Web/CSS) property defines a pattern of dashes and gaps used in the painting
+- [[CSS__Reference__Properties__stroke-dashoffset]] — The **`stroke-dashoffset`** [CSS](/en-US/docs/Web/CSS) property defines an offset for the starting point of the renderin
+- [[CSS__Reference__Properties__stroke-linecap]] — The **`stroke-linecap`** [CSS](/en-US/docs/Web/CSS) property defines the shape to be used at the end of open subpaths of
+- [[CSS__Reference__Properties__stroke-linejoin]] — The **`stroke-linejoin`** [CSS](/en-US/docs/Web/CSS) property defines the shape to be used at the corners of an [SVG](/e
+- [[CSS__Reference__Properties__stroke-miterlimit]] — The **`stroke-miterlimit`** [CSS](/en-US/docs/Web/CSS) property defines a limit on the ratio of the miter length to the 
+- [[CSS__Reference__Properties__stroke-opacity]] — The **`stroke-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of an [SVG](/en-US/docs/Web/SVG) shape'
+- [[CSS__Reference__Properties__stroke-width]] — The **`stroke-width`** [CSS](/en-US/docs/Web/CSS) property defines the width of a stroke applied to the [SVG](/en-US/doc
+- [[CSS__Reference__Properties__stroke]] — The **`stroke`** [CSS](/en-US/docs/Web/CSS) property defines the color or SVG paint server used to draw an element's str
+- [[CSS__Reference__Properties__tab-size]] — The **`tab-size`** [CSS](/en-US/docs/Web/CSS) property is used to customize the width of tab characters (U+0009).
+- [[CSS__Reference__Properties__table-layout]] — The **`table-layout`** [CSS](/en-US/docs/Web/CSS) property sets the algorithm used to lay out  cells, rows, and columns.
+- [[CSS__Reference__Properties__text-align-last]] — The **`text-align-last`** [CSS](/en-US/docs/Web/CSS) property sets how the last line of a block or a line, right before 
+- [[CSS__Reference__Properties__text-align]] — The **`text-align`** [CSS](/en-US/docs/Web/CSS) property sets the horizontal alignment of the inline-level content insid
+- [[CSS__Reference__Properties__text-anchor]] — The **`text-anchor`** [CSS](/en-US/docs/Web/CSS) property aligns a box containing a string of text where the wrapping ar
+- [[CSS__Reference__Properties__text-autospace]] — The **`text-autospace`** [CSS](/en-US/docs/Web/CSS) property allows you to specify the space applied between Chinese/Jap
+- [[CSS__Reference__Properties__text-box-edge]] — The **`text-box-edge`** [CSS](/en-US/docs/Web/CSS) property specifies an amount of space to trim from a text element's b
+- [[CSS__Reference__Properties__text-box-trim]] — The **`text-box-trim`** [CSS](/en-US/docs/Web/CSS) property specifies which of the over and under edges of text content 
+- [[CSS__Reference__Properties__text-box]] — The **`text-box`** [CSS](/en-US/docs/Web/CSS) property is a shorthand that corresponds to the  and  properties, which to
+- [[CSS__Reference__Properties__text-combine-upright]] — The **`text-combine-upright`** [CSS](/en-US/docs/Web/CSS) property sets the combination of characters into the space of 
+- [[CSS__Reference__Properties__text-decoration-color]] — The **`text-decoration-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of decorations added to text by .
+- [[CSS__Reference__Properties__text-decoration-inset]] — The **`text-decoration-inset`** [CSS](/en-US/docs/Web/CSS) property enables adjusting the start and end points of an ele
+- [[CSS__Reference__Properties__text-decoration-line]] — The **`text-decoration-line`** [CSS](/en-US/docs/Web/CSS) property sets the kind of decoration that is used on text in a
+- [[CSS__Reference__Properties__text-decoration-skip-ink]] — The **`text-decoration-skip-ink`** [CSS](/en-US/docs/Web/CSS) property specifies how overlines and underlines are drawn 
+- [[CSS__Reference__Properties__text-decoration-skip]] — The **`text-decoration-skip`** [CSS](/en-US/docs/Web/CSS) property sets what parts of an element's content any text deco
+- [[CSS__Reference__Properties__text-decoration-style]] — The **`text-decoration-style`** [CSS](/en-US/docs/Web/CSS) property sets the style of the lines specified by . The style
+- [[CSS__Reference__Properties__text-decoration-thickness]] — The **`text-decoration-thickness`** [CSS](/en-US/docs/Web/CSS) property sets the stroke thickness of the decoration line
+- [[CSS__Reference__Properties__text-decoration]] — The **`text-decoration`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS
+- [[CSS__Reference__Properties__text-emphasis-color]] — The **`text-emphasis-color`** [CSS](/en-US/docs/Web/CSS) property sets the color of emphasis marks. This value can also 
+- [[CSS__Reference__Properties__text-emphasis-position]] — The **`text-emphasis-position`** [CSS](/en-US/docs/Web/CSS) property sets where emphasis marks are drawn. Similar to the
+- [[CSS__Reference__Properties__text-emphasis-style]] — The **`text-emphasis-style`** [CSS](/en-US/docs/Web/CSS) property sets the appearance of emphasis marks. It can also be 
+- [[CSS__Reference__Properties__text-emphasis]] — The **`text-emphasis`** [CSS](/en-US/docs/Web/CSS) property applies emphasis marks to text (except spaces and control ch
+- [[CSS__Reference__Properties__text-indent]] — The **`text-indent`** [CSS](/en-US/docs/Web/CSS) property sets the length of empty space (indentation) that is put befor
+- [[CSS__Reference__Properties__text-justify]] — The **`text-justify`** [CSS](/en-US/docs/Web/CSS) property sets what type of justification should be applied to text whe
+- [[CSS__Reference__Properties__text-orientation]] — The **`text-orientation`** [CSS](/en-US/docs/Web/CSS) property sets the orientation of the text characters in a line. It
+- [[CSS__Reference__Properties__text-overflow]] — The **`text-overflow`** [CSS](/en-US/docs/Web/CSS) property sets how hidden overflow content is signaled to users. It ca
+- [[CSS__Reference__Properties__text-rendering]] — The **`text-rendering`** [CSS](/en-US/docs/Web/CSS) property provides information to the rendering engine about what to 
+- [[CSS__Reference__Properties__text-shadow]] — The **`text-shadow`** [CSS](/en-US/docs/Web/CSS) property adds shadows to text. It accepts a comma-separated list of sha
+- [[CSS__Reference__Properties__text-size-adjust]] — The **`text-size-adjust`** [CSS](/en-US/docs/Web/API/CSS) property controls the text inflation algorithm used on some sm
+- [[CSS__Reference__Properties__text-spacing-trim]] — The **`text-spacing-trim`** [CSS](/en-US/docs/Web/CSS) property controls the internal spacing set on Chinese/Japanese/Ko
+- [[CSS__Reference__Properties__text-transform]] — The **`text-transform`** [CSS](/en-US/docs/Web/CSS) property specifies how to capitalize an element's text. It can be us
+- [[CSS__Reference__Properties__text-underline-offset]] — The **`text-underline-offset`** [CSS](/en-US/docs/Web/CSS) property sets the offset distance of an underline text decora
+- [[CSS__Reference__Properties__text-underline-position]] — The **`text-underline-position`** [CSS](/en-US/docs/Web/CSS) property specifies the position of the underline which is s
+- [[CSS__Reference__Properties__text-wrap-mode]] — The **`text-wrap-mode`** [CSS](/en-US/docs/Web/CSS) property controls whether the text inside an element is wrapped. The
+- [[CSS__Reference__Properties__text-wrap-style]] — The **`text-wrap-style`** [CSS](/en-US/docs/Web/CSS) property controls how text inside an element is wrapped. The differ
+- [[CSS__Reference__Properties__text-wrap]] — The **`text-wrap`** [CSS](/en-US/docs/Web/CSS) shorthand property controls how text inside an element is wrapped. The di
+- [[CSS__Reference__Properties__timeline-scope]] — The **`timeline-scope`** [CSS](/en-US/docs/Web/CSS) property modifies the scope of a named animation timeline.
+- [[CSS__Reference__Properties__top]] — The **`top`** [CSS](/en-US/docs/Web/CSS) property sets the vertical position of a [positioned element](/en-US/docs/Web/C
+- [[CSS__Reference__Properties__touch-action]] — The **`touch-action`** [CSS](/en-US/docs/Web/CSS) property sets how an element's region can be manipulated by a touchscr
+- [[CSS__Reference__Properties__transform-box]] — The **`transform-box`** [CSS](/en-US/docs/Web/CSS) property defines the layout box to which the , individual transform p
+- [[CSS__Reference__Properties__transform-origin]] — The **`transform-origin`** [CSS](/en-US/docs/Web/CSS) property sets the origin for an element's transformations.
+- [[CSS__Reference__Properties__transform-style]] — The **`transform-style`** [CSS](/en-US/docs/Web/CSS) property sets whether children of an element are positioned in the 
+- [[CSS__Reference__Properties__transform]] — The **`transform`** [CSS](/en-US/docs/Web/CSS) property lets you rotate, scale, skew, or translate an element.
+- [[CSS__Reference__Properties__transition-behavior]] — The **`transition-behavior`** [CSS](/en-US/docs/Web/CSS) property specifies whether transitions will be started for prop
+- [[CSS__Reference__Properties__transition-delay]] — The **`transition-delay`** [CSS](/en-US/docs/Web/CSS) property specifies the duration to wait before starting a property
+- [[CSS__Reference__Properties__transition-duration]] — The **`transition-duration`** [CSS](/en-US/docs/Web/CSS) property sets the length of time a transition animation should 
+- [[CSS__Reference__Properties__transition-property]] — The **`transition-property`** [CSS](/en-US/docs/Web/CSS) property sets the CSS properties to which a [transition effect]
+- [[CSS__Reference__Properties__transition-timing-function]] — The **`transition-timing-function`** [CSS](/en-US/docs/Web/CSS) property sets how intermediate values are calculated for
+- [[CSS__Reference__Properties__transition]] — The **`transition`** [CSS](/en-US/docs/Web/CSS) property is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Sh
+- [[CSS__Reference__Properties__translate]] — The **`translate`** [CSS](/en-US/docs/Web/CSS) property allows you to specify translation transforms individually and in
+- [[CSS__Reference__Properties__unicode-bidi]] — The **`unicode-bidi`** [CSS](/en-US/docs/Web/CSS) property, together with the  property, determines how bidirectional te
+- [[CSS__Reference__Properties__user-modify]] — The **`user-modify`** property has no effect in Firefox. It was originally planned to determine whether or not the conte
+- [[CSS__Reference__Properties__user-select]] — The **`user-select`** [CSS](/en-US/docs/Web/CSS) property controls whether the user can select text. This doesn't have a
+- [[CSS__Reference__Properties__vector-effect]] — The **`vector-effect`** [CSS](/en-US/docs/Web/CSS) property suppresses specific [transformation effects](/en-US/docs/Web
+- [[CSS__Reference__Properties__vertical-align]] — The **`vertical-align`** [CSS](/en-US/docs/Web/CSS) shorthand property sets the vertical alignment of an inline, inline-
+- [[CSS__Reference__Properties__view-timeline-axis]] — The **`view-timeline-axis`** [CSS](/en-US/docs/Web/CSS) property specifies the scroll direction to be used for a [named 
+- [[CSS__Reference__Properties__view-timeline-inset]] — The **`view-timeline-inset`** [CSS](/en-US/docs/Web/CSS) property is used to specify one or two values representing an a
+- [[CSS__Reference__Properties__view-timeline-name]] — The **`view-timeline-name`** [CSS](/en-US/docs/Web/CSS) property specifies the names of one or more [named view progress
+- [[CSS__Reference__Properties__view-timeline]] — The **`view-timeline`** [CSS](/en-US/docs/Web/CSS) [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_pro
+- [[CSS__Reference__Properties__view-transition-class]] — The **`view-transition-class`** [CSS](/en-US/docs/Web/CSS) property provides the selected elements with an identifying c
+- [[CSS__Reference__Properties__view-transition-name]] — The **`view-transition-name`** [CSS](/en-US/docs/Web/CSS) property specifies the [view transition](/en-US/docs/Web/API/V
+- [[CSS__Reference__Properties__visibility]] — The **`visibility`** [CSS](/en-US/docs/Web/CSS) property shows or hides an element without changing the layout of a docu
+- [[CSS__Reference__Properties__white-space-collapse]] — The **`white-space-collapse`** [CSS](/en-US/docs/Web/CSS) property controls how  inside an element is collapsed.
+- [[CSS__Reference__Properties__white-space]] — The **`white-space`** [CSS](/en-US/docs/Web/CSS) property sets how  inside an element is handled.
+- [[CSS__Reference__Properties__widows]] — The **`widows`** [CSS](/en-US/docs/Web/CSS) property sets the minimum number of lines in a block container that must be 
+- [[CSS__Reference__Properties__width]] — The **`width`** [CSS](/en-US/docs/Web/CSS) property sets an element's width. By default, it sets the width of the [conte
+- [[CSS__Reference__Properties__will-change]] — The **`will-change`** [CSS](/en-US/docs/Web/CSS) property hints to browsers how an element is expected to change. Browse
+- [[CSS__Reference__Properties__word-break]] — The **`word-break`** [CSS](/en-US/docs/Web/CSS) property sets whether line breaks appear wherever the text would otherwi
+- [[CSS__Reference__Properties__word-spacing]] — The **`word-spacing`** [CSS](/en-US/docs/Web/CSS) property sets the spacing between words and between tags.
+- [[CSS__Reference__Properties__writing-mode]] — The **`writing-mode`** [CSS](/en-US/docs/Web/CSS) property sets whether lines of text are laid out horizontally or verti
+- [[CSS__Reference__Properties__x]] — The **`x`** [CSS](/en-US/docs/Web/CSS) property defines the x-axis coordinate of the top left corner of the SVG  shape, 
+- [[CSS__Reference__Properties__y]] — The **`y`** [CSS](/en-US/docs/Web/CSS) property defines the y-axis coordinate of the top left corner of the SVG  shape, 
+- [[CSS__Reference__Properties__z-index]] — The **`z-index`** [CSS](/en-US/docs/Web/CSS) property sets the z-order of a [positioned](/en-US/docs/Web/CSS/Reference/P
+- [[CSS__Reference__Properties__zoom]] — The **`zoom`** [CSS](/en-US/docs/Web/CSS) property can be used to control the magnification level of an element.
+- [[CSS__Reference__Selectors]] — **CSS selectors** are patterns used in [CSS rules](/en-US/docs/Web/CSS/Guides/Syntax/Introduction#css_rulesets) to targe
+- [[CSS__Reference__Selectors__:-moz-broken]] — The **`:-moz-broken`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes)
+- [[CSS__Reference__Selectors__:-moz-drag-over]] — The **`:-moz-drag-over`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-class
+- [[CSS__Reference__Selectors__:-moz-first-node]] — The **`:-moz-first-node`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-clas
+- [[CSS__Reference__Selectors__:-moz-handler-blocked]] — The **`:-moz-handler-blocked`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__:-moz-handler-crashed]] — The **`:-moz-handler-crashed`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__:-moz-handler-disabled]] — The **`:-moz-handler-disabled`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseud
+- [[CSS__Reference__Selectors__:-moz-last-node]] — The **`:-moz-last-node`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-class
+- [[CSS__Reference__Selectors__:-moz-loading]] — The **`:-moz-loading`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:-moz-locale-dir_ltr]] — The **`:-moz-locale-dir(ltr)`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__:-moz-only-whitespace]] — The **`:-moz-only-whitespace`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__:-moz-submit-invalid]] — The **`:-moz-submit-invalid`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__:-moz-suppressed]] — The **`:-moz-suppressed`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-clas
+- [[CSS__Reference__Selectors__:-moz-user-disabled]] — The **`:-moz-user-disabled`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-c
+- [[CSS__Reference__Selectors__:-moz-window-inactive]] — The **`:-moz-window-inactive`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__::-moz-color-swatch]] — The **`::-moz-color-swatch`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__::-moz-focus-inner]] — The **`::-moz-focus-inner`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__::-moz-list-bullet]] — The **`::-moz-list-bullet`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__::-moz-list-number]] — The **`::-moz-list-number`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__::-moz-meter-bar]] — The **`::-moz-meter-bar`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Glossary/Pseudo-element) represents t
+- [[CSS__Reference__Selectors__::-moz-progress-bar]] — The **`::-moz-progress-bar`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo
+- [[CSS__Reference__Selectors__::-moz-range-progress]] — The **`::-moz-range-progress`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseu
+- [[CSS__Reference__Selectors__::-moz-range-thumb]] — The **`::-moz-range-thumb`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__::-moz-range-track]] — The **`::-moz-range-track`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-
+- [[CSS__Reference__Selectors__::-webkit-inner-spin-button]] — The **`::-webkit-inner-spin-button`** [CSS](/en-US/docs/Web/CSS) pseudo-element is used to style the inner part of the s
+- [[CSS__Reference__Selectors__::-webkit-meter-bar]] — The **`::-webkit-meter-bar`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Glossary/Pseudo-element) is a [Web
+- [[CSS__Reference__Selectors__::-webkit-meter-even-less-good-value]] — The **`::-webkit-meter-even-less-good-value`** styles the  element when the value and the optimum attributes fall outsid
+- [[CSS__Reference__Selectors__::-webkit-meter-inner-element]] — **`::-webkit-meter-inner-element`** is a proprietary WebKit CSS pseudo-element for selecting and applying styles to the 
+- [[CSS__Reference__Selectors__::-webkit-meter-optimum-value]] — The **`::-webkit-meter-optimum-value`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Glossary/Pseudo-element)
+- [[CSS__Reference__Selectors__::-webkit-meter-suboptimum-value]] — The **`::-webkit-meter-suboptimum-value`** [pseudo-element](/en-US/docs/Glossary/Pseudo-element) styles the  element whe
+- [[CSS__Reference__Selectors__::-webkit-progress-bar]] — The **`::-webkit-progress-bar`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pse
+- [[CSS__Reference__Selectors__::-webkit-progress-inner-element]] — The **`::-webkit-progress-inner-element`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Sel
+- [[CSS__Reference__Selectors__::-webkit-progress-value]] — The **`::-webkit-progress-value`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/P
+- [[CSS__Reference__Selectors__::-webkit-scrollbar]] — The `::-webkit-scrollbar` CSS pseudo-element affects the style of an element's scrollbar when it has scrollable overflow
+- [[CSS__Reference__Selectors__::-webkit-search-cancel-button]] — The **`::-webkit-search-cancel-button`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selec
+- [[CSS__Reference__Selectors__::-webkit-search-results-button]] — The **`::-webkit-search-results-button`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Sele
+- [[CSS__Reference__Selectors__::-webkit-slider-runnable-track]] — The **`::-webkit-slider-runnable-track`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Sele
+- [[CSS__Reference__Selectors__::-webkit-slider-thumb]] — The **`::-webkit-slider-thumb`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pse
+- [[CSS__Reference__Selectors__::after]] — In CSS, **`::after`** creates a [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) that is the la
+- [[CSS__Reference__Selectors__::backdrop]] — The **`::backdrop`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements
+- [[CSS__Reference__Selectors__::before]] — In CSS, **`::before`** creates a [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) that is the f
+- [[CSS__Reference__Selectors__::checkmark]] — The **`::checkmark`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-element
+- [[CSS__Reference__Selectors__::column]] — The **`::column`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) 
+- [[CSS__Reference__Selectors__::cue]] — The **`::cue`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) mat
+- [[CSS__Reference__Selectors__::details-content]] — The **`::details-content`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-e
+- [[CSS__Reference__Selectors__::file-selector-button]] — The **`::file-selector-button`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pse
+- [[CSS__Reference__Selectors__::first-letter]] — The **`::first-letter`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elem
+- [[CSS__Reference__Selectors__::first-line]] — The **`::first-line`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elemen
+- [[CSS__Reference__Selectors__::grammar-error]] — The **`::grammar-error`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-ele
+- [[CSS__Reference__Selectors__::highlight]] — The **`::highlight()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-eleme
+- [[CSS__Reference__Selectors__::marker]] — The **`::marker`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) 
+- [[CSS__Reference__Selectors__::part]] — The **`::part`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) re
+- [[CSS__Reference__Selectors__::picker-icon]] — The **`::picker-icon`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-eleme
+- [[CSS__Reference__Selectors__::picker]] — The **`::picker()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements
+- [[CSS__Reference__Selectors__::placeholder]] — The **`::placeholder`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-eleme
+- [[CSS__Reference__Selectors__::scroll-button]] — The **`::scroll-button()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-e
+- [[CSS__Reference__Selectors__::scroll-marker-group]] — The **`::scroll-marker-group`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseu
+- [[CSS__Reference__Selectors__::scroll-marker]] — The **`::scroll-marker`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-ele
+- [[CSS__Reference__Selectors__::search-text]] — The **`::search-text`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-eleme
+- [[CSS__Reference__Selectors__::selection]] — The **`::selection`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-element
+- [[CSS__Reference__Selectors__::slotted]] — The **`::slotted()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-element
+- [[CSS__Reference__Selectors__::spelling-error]] — The **`::spelling-error`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-el
+- [[CSS__Reference__Selectors__::target-text]] — The **`::target-text`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-eleme
+- [[CSS__Reference__Selectors__::view-transition-group]] — The **`::view-transition-group()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/
+- [[CSS__Reference__Selectors__::view-transition-image-pair]] — The **`::view-transition-image-pair()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selec
+- [[CSS__Reference__Selectors__::view-transition-new]] — The **`::view-transition-new()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Ps
+- [[CSS__Reference__Selectors__::view-transition-old]] — The **`::view-transition-old()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Ps
+- [[CSS__Reference__Selectors__::view-transition]] — The **`::view-transition`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-e
+- [[CSS__Reference__Selectors__:active-view-transition-type]] — The functional **`:active-view-transition-type()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Refere
+- [[CSS__Reference__Selectors__:active-view-transition]] — The **`:active-view-transition`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseu
+- [[CSS__Reference__Selectors__:active]] — The **`:active`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repr
+- [[CSS__Reference__Selectors__:any-link]] — The **`:any-link`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) se
+- [[CSS__Reference__Selectors__:autofill]] — The **`:autofill`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) ma
+- [[CSS__Reference__Selectors__:blank]] — The **`:blank`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) selec
+- [[CSS__Reference__Selectors__:buffering]] — The **`:buffering`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) s
+- [[CSS__Reference__Selectors__:checked]] — The **`:checked`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:current]] — The **`:current`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:default]] — The **`:default`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:defined]] — The **`:defined`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) rep
+- [[CSS__Reference__Selectors__:dir]] — The **`:dir()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) match
+- [[CSS__Reference__Selectors__:disabled]] — The **`:disabled`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) re
+- [[CSS__Reference__Selectors__:empty]] — The **`:empty`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repre
+- [[CSS__Reference__Selectors__:enabled]] — The **`:enabled`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) rep
+- [[CSS__Reference__Selectors__:first-child]] — The **`:first-child`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes)
+- [[CSS__Reference__Selectors__:first-of-type]] — The **`:first-of-type`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classe
+- [[CSS__Reference__Selectors__:first]] — The **`:first`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes), used
+- [[CSS__Reference__Selectors__:focus-visible]] — The **`:focus-visible`** pseudo-class applies while an element matches the  pseudo-class and the UA () determines via he
+- [[CSS__Reference__Selectors__:focus-within]] — The **`:focus-within`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:focus]] — The **`:focus`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repre
+- [[CSS__Reference__Selectors__:fullscreen]] — The **`:fullscreen`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:future]] — The **`:future`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sele
+- [[CSS__Reference__Selectors__:has-slotted]] — The **`:has-slotted`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes)
+- [[CSS__Reference__Selectors__:has]] — The functional **`:has()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-cla
+- [[CSS__Reference__Selectors__:heading]] — The **`:heading`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) mat
+- [[CSS__Reference__Selectors__:heading_function]] — The **`:heading()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) f
+- [[CSS__Reference__Selectors__:host-context]] — The **`:host-context()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-class
+- [[CSS__Reference__Selectors__:host]] — The **`:host`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) select
+- [[CSS__Reference__Selectors__:host_function]] — The **`:host()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) func
+- [[CSS__Reference__Selectors__:hover]] — The **`:hover`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) match
+- [[CSS__Reference__Selectors__:in-range]] — The **`:in-range`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) re
+- [[CSS__Reference__Selectors__:indeterminate]] — The **`:indeterminate`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classe
+- [[CSS__Reference__Selectors__:interest-source]] — The **`:interest-source`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-clas
+- [[CSS__Reference__Selectors__:interest-target]] — The **`:interest-target`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-clas
+- [[CSS__Reference__Selectors__:invalid]] — The **`:invalid`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) rep
+- [[CSS__Reference__Selectors__:is]] — The **`:is()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) functi
+- [[CSS__Reference__Selectors__:lang]] — The **`:lang()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) matc
+- [[CSS__Reference__Selectors__:last-child]] — The **`:last-child`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:last-of-type]] — The **`:last-of-type`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:left]] — The **`:left`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes), used 
+- [[CSS__Reference__Selectors__:link]] — The **`:link`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repres
+- [[CSS__Reference__Selectors__:local-link]] — The **`:local-link`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:modal]] — The **`:modal`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) match
+- [[CSS__Reference__Selectors__:muted]] — The **`:muted`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) selec
+- [[CSS__Reference__Selectors__:not]] — The **`:not()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repre
+- [[CSS__Reference__Selectors__:nth-child]] — The **`:nth-child()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes)
+- [[CSS__Reference__Selectors__:nth-last-child]] — The **`:nth-last-child()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-cla
+- [[CSS__Reference__Selectors__:nth-last-of-type]] — The **`:nth-last-of-type()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-c
+- [[CSS__Reference__Selectors__:nth-of-type]] — The **`:nth-of-type()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classe
+- [[CSS__Reference__Selectors__:only-child]] — The **`:only-child`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:only-of-type]] — The **`:only-of-type`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:open]] — The **`:open`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repres
+- [[CSS__Reference__Selectors__:optional]] — The **`:optional`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) re
+- [[CSS__Reference__Selectors__:out-of-range]] — The **`:out-of-range`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:past]] — The **`:past`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) select
+- [[CSS__Reference__Selectors__:paused]] — The **`:paused`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sele
+- [[CSS__Reference__Selectors__:picture-in-picture]] — The **`:picture-in-picture`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-c
+- [[CSS__Reference__Selectors__:placeholder-shown]] — The **`:placeholder-shown`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-cl
+- [[CSS__Reference__Selectors__:playing]] — The **`:playing`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:popover-open]] — The **`:popover-open`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:read-only]] — The **`:read-only`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) s
+- [[CSS__Reference__Selectors__:read-write]] — The **`:read-write`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:required]] — The **`:required`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) re
+- [[CSS__Reference__Selectors__:right]] — The **`:right`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes), used
+- [[CSS__Reference__Selectors__:root]] — The **`:root`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) matche
+- [[CSS__Reference__Selectors__:scope]] — The **`:scope`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repre
+- [[CSS__Reference__Selectors__:seeking]] — The **`:seeking`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:stalled]] — The **`:stalled`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sel
+- [[CSS__Reference__Selectors__:state]] — The **`:state()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) mat
+- [[CSS__Reference__Selectors__:target-after]] — The **`:target-after`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:target-before]] — The **`:target-before`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classe
+- [[CSS__Reference__Selectors__:target-current]] — The **`:target-current`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-class
+- [[CSS__Reference__Selectors__:target]] — The **`:target`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) sele
+- [[CSS__Reference__Selectors__:user-invalid]] — The **`:user-invalid`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+- [[CSS__Reference__Selectors__:user-valid]] — The **`:user-valid`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) 
+- [[CSS__Reference__Selectors__:valid]] — The **`:valid`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) repre
+- [[CSS__Reference__Selectors__:visited]] — The **`:visited`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) app
+- [[CSS__Reference__Selectors__:volume-locked]] — The **`:volume-locked`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classe
+- [[CSS__Reference__Selectors__:where]] — The **`:where()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) fun
+- [[CSS__Reference__Selectors__Attribute_selectors]] — The CSS **attribute selector** matches elements based on the element having a given attribute explicitly set, with optio
+- [[CSS__Reference__Selectors__Child_combinator]] — The **child combinator** (`>`) is placed between two CSS selectors. It matches only those elements matched by the second
+- [[CSS__Reference__Selectors__Class_selectors]] — The [CSS](/en-US/docs/Web/CSS) **class selector** matches elements based on the contents of their [`class`](/en-US/docs/
+- [[CSS__Reference__Selectors__Column_combinator]] — The **column combinator** (`||`) is placed between two CSS selectors. It matches only those elements matched by the seco
+- [[CSS__Reference__Selectors__Combinators]] — CSS **combinators** define relationships between [selectors](/en-US/docs/Web/CSS/Reference/Selectors). They allow you to
+- [[CSS__Reference__Selectors__Descendant_combinator]] — The **descendant combinator** — typically represented by a single space (\
+- [[CSS__Reference__Selectors__ID_selectors]] — The CSS **ID selector** matches an element based on the value of the element's [`id`](/en-US/docs/Web/HTML/Reference/Glo
+- [[CSS__Reference__Selectors__Keyframe_selectors]] — CSS **keyframe selectors** identify specific points in an animation timeline where keyframe styles should be applied. Th
+- [[CSS__Reference__Selectors__Namespace_separator]] — The **namespace separator** (`|`) separates the selector from the namespace, identifying the , or lack thereof, for a ty
+- [[CSS__Reference__Selectors__Nesting_selector]] — The CSS **`&` nesting selector** explicitly states the relationship between parent and child rules when using [CSS nesti
+- [[CSS__Reference__Selectors__Next-sibling_combinator]] — The **next-sibling combinator** (`+`) separates two selectors and matches the second element only if it _immediately_ fo
+- [[CSS__Reference__Selectors__Pseudo-classes]] — A [CSS](/en-US/docs/Web/CSS) **_pseudo-class_** is a keyword added to a selector that lets you select elements based on 
+- [[CSS__Reference__Selectors__Pseudo-elements]] — A CSS **pseudo-element** is a keyword added to a selector that lets you style a specific part of the selected element(s)
+- [[CSS__Reference__Selectors__Selector_list]] — The CSS **selector list** (`,`) selects all the matching nodes. A selector list is a comma-separated list of selectors.
+- [[CSS__Reference__Selectors__Subsequent-sibling_combinator]] — The **subsequent-sibling combinator** (`~`, a tilde) separates two selectors and matches _all instances_ of the second e
+- [[CSS__Reference__Selectors__Type_selectors]] — The CSS **type selector** matches elements by node name. In other words, it selects all elements of the given type withi
+- [[CSS__Reference__Selectors__Universal_selectors]] — The CSS **universal selector** (`*`) matches elements of any type.
+- [[CSS__Reference__Values]] — **CSS values** are the values that can be assigned to CSS properties. These include keywords, [data types](/en-US/docs/W
+- [[CSS__Reference__Values__-moz-image-rect]] — The **`-moz-image-rect`** value for [CSS](/en-US/docs/Web/CSS)  lets you use a portion of a larger image as a background
+- [[CSS__Reference__Values__Data_types]] — **CSS data types** define typical values (including keywords and units) accepted by CSS properties and functions. They a
+- [[CSS__Reference__Values__Functions]] — **CSS value functions** are statements that invoke special data processing or calculations to return a [CSS](/en-US/docs
+- [[CSS__Reference__Values__abs]] — The **`abs()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns the absolu
+- [[CSS__Reference__Values__absolute-size]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) describes the absolut
+- [[CSS__Reference__Values__acos]] — The **`acos()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometri
+- [[CSS__Reference__Values__alpha-value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value th
+- [[CSS__Reference__Values__anchor-size]] — The **`anchor-size()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) enables se
+- [[CSS__Reference__Values__anchor]] — The **`anchor()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be used wit
+- [[CSS__Reference__Values__angle-percentage]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value th
+- [[CSS__Reference__Values__angle]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents an angle v
+- [[CSS__Reference__Values__asin]] — The **`asin()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometri
+- [[CSS__Reference__Values__atan]] — The **`atan()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometri
+- [[CSS__Reference__Values__atan2]] — The **`atan2()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometr
+- [[CSS__Reference__Values__attr]] — The **`attr()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is used to retrie
+- [[CSS__Reference__Values__axis]] — The **``**  data type specifies the scrolling direction of the  controlling a [scroll timeline](/en-US/docs/Web/CSS/Guid
+- [[CSS__Reference__Values__baseline-position]] — The **``**  value type represents the `baseline` keyword values and `first` and `last` modifiers, used for the , , ,  an
+- [[CSS__Reference__Values__basic-shape]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a shape us
+- [[CSS__Reference__Values__basic-shape__circle]] — The **`circle()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a circl
+- [[CSS__Reference__Values__basic-shape__ellipse]] — The **`ellipse()`** [CSS](/en-US/docs/Web/CSS) function is one of the  [data types](/en-US/docs/Web/CSS/Reference/Values
+- [[CSS__Reference__Values__basic-shape__inset]] — The **`inset()`** [CSS](/en-US/docs/Web/CSS) function defines a rectangle at the specified inset distances from each sid
+- [[CSS__Reference__Values__basic-shape__path]] — The **`path()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) accepts an [SVG p
+- [[CSS__Reference__Values__basic-shape__polygon]] — The **`polygon()`** [CSS](/en-US/docs/Web/CSS) function is one of the  [data types](/en-US/docs/Web/CSS/Reference/Values
+- [[CSS__Reference__Values__basic-shape__rect]] — The **`rect()`** [CSS](/en-US/docs/Web/CSS) function creates a rectangle at the specified distance from the top and left
+- [[CSS__Reference__Values__basic-shape__shape]] — The **`shape()`** [CSS function](/en-US/docs/Web/CSS/Reference/Values/Functions) is used to define a shape for the  and 
+- [[CSS__Reference__Values__basic-shape__xywh]] — The **`xywh()`** [CSS](/en-US/docs/Web/CSS) function creates a rectangle using the specified distances from the left (`x
+- [[CSS__Reference__Values__blend-mode]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) describes how colors 
+- [[CSS__Reference__Values__box-edge]] — The **``** value types represent a [box edge](/en-US/docs/Web/CSS/Guides/Box_model/Introduction) keyword, such as [`cont
+- [[CSS__Reference__Values__calc-keyword]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents well-defin
+- [[CSS__Reference__Values__calc-size]] — The **`calc-size()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) allows you t
+- [[CSS__Reference__Values__calc-sum]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents an express
+- [[CSS__Reference__Values__calc]] — The **`calc()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) lets you perform 
+- [[CSS__Reference__Values__clamp]] — The **`clamp()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) clamps a value w
+- [[CSS__Reference__Values__color-interpolation-method]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the [color
+- [[CSS__Reference__Values__color_value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a color.
+- [[CSS__Reference__Values__color_value__color-mix]] — The **`color-mix()`** functional notation takes one or more  values and returns the result of mixing them in a given col
+- [[CSS__Reference__Values__color_value__color]] — The **`color()`** functional notation allows a color to be specified in a particular, specified  rather than the implici
+- [[CSS__Reference__Values__color_value__contrast-color]] — The **`contrast-color()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) takes a
+- [[CSS__Reference__Values__color_value__device-cmyk]] — The **`device-cmyk()`** functional notation is used to express CMYK colors in a device dependent way, specifying the cya
+- [[CSS__Reference__Values__color_value__hsl]] — The **`hsl()`** functional notation expresses a color in the   according to its _hue_, _saturation_, and _lightness_ com
+- [[CSS__Reference__Values__color_value__hwb]] — The **`hwb()`** functional notation expresses a color in the   according to its hue, whiteness, and blackness. An option
+- [[CSS__Reference__Values__color_value__lab]] — The **`lab()`** functional notation expresses a given color in the CIE L\*a\*b\* .
+- [[CSS__Reference__Values__color_value__lch]] — The **`lch()`** functional notation expresses a given color using the LCH , which represents lightness, chroma, and hue.
+- [[CSS__Reference__Values__color_value__light-dark]] — The **`light-dark()`** [CSS](/en-US/docs/Web/CSS) [`` function](/en-US/docs/Web/CSS/Reference/Values/Functions#color_fun
+- [[CSS__Reference__Values__color_value__oklab]] — The **`oklab()`** functional notation expresses a given color in the Oklab , which attempts to mimic how color is percei
+- [[CSS__Reference__Values__color_value__oklch]] — The **`oklch()`** functional notation expresses a given color in the Oklab . `oklch()` is the cylindrical form of , usin
+- [[CSS__Reference__Values__color_value__rgb]] — The **`rgb()`** functional notation expresses a color in the   according to its red, green, and blue components. An opti
+- [[CSS__Reference__Values__content-distribution]] — The **``**  value type is used by  and  properties, and the  shorthand, to distribute a container's extra space among it
+- [[CSS__Reference__Values__content-position]] — The **``**  value type is used by  and  properties, and the  shorthand, to align the box's contents within itself.
+- [[CSS__Reference__Values__corner-shape-value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) describes the shape o
+- [[CSS__Reference__Values__cos]] — The **`cos()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometric
+- [[CSS__Reference__Values__counter]] — The **`counter()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a stri
+- [[CSS__Reference__Values__counters]] — The **`counters()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) enables combi
+- [[CSS__Reference__Values__cross-fade]] — The **`cross-fade()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be used
+- [[CSS__Reference__Values__custom-ident]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) denotes an arbitrary 
+- [[CSS__Reference__Values__dashed-function]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the syntax
+- [[CSS__Reference__Values__dashed-ident]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is a case-sensitive  
+- [[CSS__Reference__Values__dimension]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a  with a 
+- [[CSS__Reference__Values__display-box]] — These keywords define whether an element generates display boxes at all.
+- [[CSS__Reference__Values__display-inside]] — These keywords specify the element's inner  type, which defines the type of formatting context that lays out its content
+- [[CSS__Reference__Values__display-internal]] — Some layout models such as `table` and `ruby` have a complex internal structure, with several different roles that their
+- [[CSS__Reference__Values__display-legacy]] — CSS 2 used a single-keyword syntax for the `display` property, requiring separate keywords for block-level and inline-le
+- [[CSS__Reference__Values__display-listitem]] — The `list-item` keyword causes the element to generate a `::marker` pseudo-element with the content specified by its  pr
+- [[CSS__Reference__Values__display-outside]] — The `` keywords specify the element's outer  type, which is essentially its role in flow layout. These keywords are used
+- [[CSS__Reference__Values__dynamic-range-limit-mix]] — The **`dynamic-range-limit-mix()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions
+- [[CSS__Reference__Values__easing-function]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a mathemat
+- [[CSS__Reference__Values__easing-function__cubic-bezier]] — The **`cubic-bezier()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) creates a
+- [[CSS__Reference__Values__easing-function__linear]] — The **`linear()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) creates a trans
+- [[CSS__Reference__Values__easing-function__steps]] — The **`steps()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a transi
+- [[CSS__Reference__Values__element]] — The **`element()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines an  va
+- [[CSS__Reference__Values__env]] — The **`env()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be used to ins
+- [[CSS__Reference__Values__exp]] — The **`exp()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is an exponential 
+- [[CSS__Reference__Values__filter-function]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a graphica
+- [[CSS__Reference__Values__filter-function__blur]] — The **`blur()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) applies a [Gaussi
+- [[CSS__Reference__Values__filter-function__brightness]] — The **`brightness()`** [CSS](/en-US/docs/Web/CSS)  applies a linear multiplier value on an element or an input image, ma
+- [[CSS__Reference__Values__filter-function__contrast]] — The **`contrast()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) adjusts the c
+- [[CSS__Reference__Values__filter-function__drop-shadow]] — The **`drop-shadow()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) applies a 
+- [[CSS__Reference__Values__filter-function__grayscale]] — The **`grayscale()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) converts the
+- [[CSS__Reference__Values__filter-function__hue-rotate]] — The **`hue-rotate()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) rotates the
+- [[CSS__Reference__Values__filter-function__invert]] — The **`invert()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) inverts the col
+- [[CSS__Reference__Values__filter-function__opacity]] — The **`opacity()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) applies transp
+- [[CSS__Reference__Values__filter-function__saturate]] — The **`saturate()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) super-saturat
+- [[CSS__Reference__Values__filter-function__sepia]] — The **`sepia()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) converts the inp
+- [[CSS__Reference__Values__fit-content]] — The `fit-content` sizing keyword represents an element size that adapts to its content while staying within the limits o
+- [[CSS__Reference__Values__fit-content_function]] — The **`fit-content()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) clamps a g
+- [[CSS__Reference__Values__flex_value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) denotes a flexible le
+- [[CSS__Reference__Values__frequency-percentage]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value th
+- [[CSS__Reference__Values__frequency]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a frequenc
+- [[CSS__Reference__Values__generic-family]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the keywor
+- [[CSS__Reference__Values__gradient]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is a special type of 
+- [[CSS__Reference__Values__gradient__conic-gradient]] — The **`conic-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) creates
+- [[CSS__Reference__Values__gradient__linear-gradient]] — The **`linear-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) create
+- [[CSS__Reference__Values__gradient__radial-gradient]] — The **`radial-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) create
+- [[CSS__Reference__Values__gradient__repeating-conic-gradient]] — The **`repeating-conic-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Function
+- [[CSS__Reference__Values__gradient__repeating-linear-gradient]] — The **`repeating-linear-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functio
+- [[CSS__Reference__Values__gradient__repeating-radial-gradient]] — The **`repeating-radial-gradient()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functio
+- [[CSS__Reference__Values__hex-color]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is a notation for des
+- [[CSS__Reference__Values__hue-interpolation-method]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the algori
+- [[CSS__Reference__Values__hue]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the hue an
+- [[CSS__Reference__Values__hypot]] — The **`hypot()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is an exponentia
+- [[CSS__Reference__Values__ident]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) denotes an arbitrary 
+- [[CSS__Reference__Values__if]] — The **`if()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) allows different va
+- [[CSS__Reference__Values__image]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a two-dime
+- [[CSS__Reference__Values__image__image-set]] — The **`image-set()`** [CSS](/en-US/docs/Web/CSS) [functional](/en-US/docs/Web/CSS/Reference/Values/Functions) notation i
+- [[CSS__Reference__Values__image__image]] — The **`image()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines an  in a
+- [[CSS__Reference__Values__image__paint]] — The **`paint()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines an  valu
+- [[CSS__Reference__Values__important]] — A `!` delimiter followed by the `important` keyword marks the declaration as important. The `!important` flag alters the
+- [[CSS__Reference__Values__inherit]] — The **`inherit`** [CSS](/en-US/docs/Web/CSS) keyword causes the element to take the [computed value](/en-US/docs/Web/CSS
+- [[CSS__Reference__Values__initial]] — The **`initial`** [CSS](/en-US/docs/Web/CSS) keyword applies the [initial (or default) value](/en-US/docs/Web/CSS/Guides
+- [[CSS__Reference__Values__integer]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is a special type of 
+- [[CSS__Reference__Values__length-percentage]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value th
+- [[CSS__Reference__Values__length]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a distance
+- [[CSS__Reference__Values__line-style]] — The **``**  value type represents keyword values that define the style of a line, or the lack of a line. The `` keyword 
+- [[CSS__Reference__Values__log]] — The **`log()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is an exponential 
+- [[CSS__Reference__Values__max-content]] — The `max-content` sizing keyword represents the [maximum intrinsic size](/en-US/docs/Glossary/Intrinsic_Size#maximum_int
+- [[CSS__Reference__Values__max]] — The **`max()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) lets you set the l
+- [[CSS__Reference__Values__min-content]] — The `min-content` sizing keyword represents the [minimum intrinsic size](/en-US/docs/Glossary/Intrinsic_Size#minimum_int
+- [[CSS__Reference__Values__min]] — The **`min()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) lets you set the s
+- [[CSS__Reference__Values__minmax]] — The **`minmax()`** [CSS function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a size range greater than or e
+- [[CSS__Reference__Values__mod]] — The **`mod()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a modulus 
+- [[CSS__Reference__Values__named-color]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is the name of a colo
+- [[CSS__Reference__Values__number]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a number, 
+- [[CSS__Reference__Values__overflow-position]] — The **``**  value type defines how an alignment subject that is larger than its alignment container will overflow that c
+- [[CSS__Reference__Values__overflow_value]] — The **``**  value type represents the keyword values for the , , , and  longhand properties and the  shorthand property.
+- [[CSS__Reference__Values__percentage]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a percenta
+- [[CSS__Reference__Values__position-area_value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) defines the cell or s
+- [[CSS__Reference__Values__position_value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) denotes a two-dimensi
+- [[CSS__Reference__Values__pow]] — The **`pow()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is an exponential 
+- [[CSS__Reference__Values__progress]] — The **`progress()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a  va
+- [[CSS__Reference__Values__random]] — The **`random()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) generates a ran
+- [[CSS__Reference__Values__ratio]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) describes the proport
+- [[CSS__Reference__Values__ray]] — The **`ray()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines the  line 
+- [[CSS__Reference__Values__relative-size]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) describes relative si
+- [[CSS__Reference__Values__rem]] — The **`rem()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a remainde
+- [[CSS__Reference__Values__repeat]] — The **`repeat()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) represents a re
+- [[CSS__Reference__Values__resolution]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types), used for describing 
+- [[CSS__Reference__Values__revert-layer]] — The **`revert-layer`** [CSS-wide keyword](/en-US/docs/Web/CSS/Reference/Values/Data_types#css-wide_keywords) rolls back 
+- [[CSS__Reference__Values__revert]] — The **`revert`** [CSS](/en-US/docs/Web/CSS) keyword reverts the cascaded value of the property from its current value to
+- [[CSS__Reference__Values__round]] — The **`round()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a rounde
+- [[CSS__Reference__Values__rule-list]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a sequence
+- [[CSS__Reference__Values__self-position]] — The **``**  value data type is used by the  and  properties, and the  shorthand, to align the box within its alignment c
+- [[CSS__Reference__Values__shape]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) defines the specific 
+- [[CSS__Reference__Values__sibling-count]] — The **`sibling-count()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns 
+- [[CSS__Reference__Values__sibling-index]] — The **`sibling-index()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns 
+- [[CSS__Reference__Values__sign]] — The **`sign()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) contains one calc
+- [[CSS__Reference__Values__sin]] — The **`sin()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometric
+- [[CSS__Reference__Values__sqrt]] — The **`sqrt()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is an exponential
+- [[CSS__Reference__Values__string]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a sequence
+- [[CSS__Reference__Values__superellipse]] — The **`superellipse()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines t
+- [[CSS__Reference__Values__symbols]] — The **`symbols()`** [CSS](/en-US/docs/Web/CSS) function enables defining counter styles inline, directly as a value of p
+- [[CSS__Reference__Values__system-color]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) usually reflects the 
+- [[CSS__Reference__Values__tan]] — The **`tan()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is a trigonometric
+- [[CSS__Reference__Values__text-edge]] — The **``**  [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) defines keywords that specify font metrics repr
+- [[CSS__Reference__Values__time-percentage]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value th
+- [[CSS__Reference__Values__time]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a time val
+- [[CSS__Reference__Values__timeline-range-name]] — The **``**  data type is a CSS identifier representing one of the predefined named timeline ranges inside a [view progre
+- [[CSS__Reference__Values__transform-function]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a transfor
+- [[CSS__Reference__Values__transform-function__matrix]] — The **`matrix()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a homog
+- [[CSS__Reference__Values__transform-function__matrix3d]] — The **`matrix3d()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a 3D 
+- [[CSS__Reference__Values__transform-function__perspective]] — The **`perspective()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a 
+- [[CSS__Reference__Values__transform-function__rotate]] — The **`rotate()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a trans
+- [[CSS__Reference__Values__transform-function__rotate3d]] — The **`rotate3d()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a tra
+- [[CSS__Reference__Values__transform-function__rotateX]] — The **`rotateX()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a tran
+- [[CSS__Reference__Values__transform-function__rotateY]] — The **`rotateY()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a tran
+- [[CSS__Reference__Values__transform-function__rotateZ]] — The **`rotateZ()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a tran
+- [[CSS__Reference__Values__transform-function__scale]] — The **`scale()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a transf
+- [[CSS__Reference__Values__transform-function__scale3d]] — The **`scale3d()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a tran
+- [[CSS__Reference__Values__transform-function__scaleX]] — The **`scaleX()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a trans
+- [[CSS__Reference__Values__transform-function__scaleY]] — The **`scaleY()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a trans
+- [[CSS__Reference__Values__transform-function__scaleZ]] — The **`scaleZ()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a trans
+- [[CSS__Reference__Values__transform-function__skew]] — The **`skew()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a transfo
+- [[CSS__Reference__Values__transform-function__skewX]] — The **`skewX()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a transf
+- [[CSS__Reference__Values__transform-function__skewY]] — The **`skewY()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines a transf
+- [[CSS__Reference__Values__transform-function__translate]] — The **`translate()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) repositions 
+- [[CSS__Reference__Values__transform-function__translate3d]] — The **`translate3d()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) reposition
+- [[CSS__Reference__Values__transform-function__translateX]] — The **`translateX()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) repositions
+- [[CSS__Reference__Values__transform-function__translateY]] — The **`translateY()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) repositions
+- [[CSS__Reference__Values__transform-function__translateZ]] — The **`translateZ()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) repositions
+- [[CSS__Reference__Values__type]] — The **`type()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) allows you to spe
+- [[CSS__Reference__Values__unset]] — The **`unset`** [CSS](/en-US/docs/Web/CSS) keyword resets a property to its inherited value if the property naturally in
+- [[CSS__Reference__Values__url_function]] — The **`url()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) is used to include
+- [[CSS__Reference__Values__url_value]] — The **``** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) is a pointer to a res
+- [[CSS__Reference__Values__var]] — The **`var()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) can be used to ins
+- [[CSS__Reference__Webkit_extensions]] — A  is used to indicate that a feature is specific to a certain browser.
+- [[CSS__Tutorials]] — Learning CSS may be a daunting task.
+
+## MDN HTML (`mdn-html/`)
+
+共 251 个页面
+
+- [[HTML]] — **HTML** (HyperText Markup Language) is the most basic building block of the Web. It defines the meaning and structure o
+- [[HTML__Guides]] — This page lists the guides for using HTML.
+- [[HTML__Guides__Cheatsheet]] — While using  it can be very handy to have an easy way to remember how to use HTML tags properly and how to apply them. M
+- [[HTML__Guides__Comments]] — An HTML **comment** is used to add explanatory notes to the markup or to prevent the browser from interpreting specific 
+- [[HTML__Guides__Constraint_validation]] — The creation of web forms has always been a complex task. While marking up the form itself is easy, checking whether eac
+- [[HTML__Guides__Content_categories]] — Most [HTML](/en-US/docs/Web/HTML) elements are a member of one or more **content categories** — these categories group e
+- [[HTML__Guides__Date_and_time_formats]] — Certain HTML elements use date and/or time values. The formats of the strings that specify these values are described in
+- [[HTML__Guides__Microdata]] — Microdata is part of the  HTML Standard and is used to nest metadata within existing content on web pages. Search engine
+- [[HTML__Guides__Microformats]] — [_Microformats_](https://microformats.org/wiki/Main_Page) are standards used to embed semantics and structured data in H
+- [[HTML__Guides__Quirks_mode_and_standards_mode]] — In the old days of the web, pages were typically written in two versions: One for Netscape Navigator, and one for Micros
+- [[HTML__Guides__Responsive_images]] — In this article, we'll learn about the concept of responsive images — images that work well on devices with widely diffe
+- [[HTML__How_to]] — This page lists how-to guides for HTML, covering tasks such as adding JavaScript to pages, optimizing load performance, 
+- [[HTML__How_to__Add_JavaScript_to_your_web_page]] — Take your webpages to the next level by harnessing JavaScript. Learn in this article how to trigger JavaScript right fro
+- [[HTML__How_to__Add_a_hit_map_on_top_of_an_image]] — You can create a clickable image map in HTML using  and  elements.
+- [[HTML__How_to__Author_fast-loading_HTML_pages]] — An optimized web page not only provides for a more responsive site for your visitors but also reduces the load on your w
+- [[HTML__How_to__CORS_enabled_image]] — HTML provides a [`crossorigin`](/en-US/docs/Web/HTML/Reference/Elements/img#crossorigin) attribute for images that, in c
+- [[HTML__How_to__Define_terms_with_HTML]] — HTML provides several ways to convey description semantics, whether inline or as structured glossaries. In this article,
+- [[HTML__How_to__Use_data_attributes]] — HTML is designed with extensibility in mind for data that should be associated with a particular element but need not ha
+- [[HTML__Reference]] — This [HTML](/en-US/docs/Web/HTML) reference describes all **elements** and **attributes** of HTML, including **global at
+- [[HTML__Reference__Attributes]] — Elements in HTML have **attributes**; these are additional values that configure the elements or adjust their behavior i
+- [[HTML__Reference__Attributes__accept]] — The **`accept`** attribute takes as its value a comma-separated list of one or more file types, or [unique file type spe
+- [[HTML__Reference__Attributes__autocomplete]] — The HTML `autocomplete` attribute lets web developers specify what if any permission the  has to provide automated assis
+- [[HTML__Reference__Attributes__capture]] — The **`capture`** attribute specifies that, optionally, a new file should be captured, and which device should be used t
+- [[HTML__Reference__Attributes__content]] — The **`content`** attribute specifies the value of a metadata name defined by the `` [`name`](/en-US/docs/Web/HTML/Refer
+- [[HTML__Reference__Attributes__crossorigin]] — The **`crossorigin`** attribute, valid on the , , , , and  elements, provides support for [CORS](/en-US/docs/Web/HTTP/Gu
+- [[HTML__Reference__Attributes__dirname]] — The **`dirname`** attribute can be used on the  element and several  types and describes the directionality of the eleme
+- [[HTML__Reference__Attributes__disabled]] — The Boolean **`disabled`** attribute, when present, makes the element not mutable, focusable, or even submitted with the
+- [[HTML__Reference__Attributes__elementtiming]] — The **`elementtiming`** attribute is used to indicate that an element is flagged for tracking by  objects using the `\
+- [[HTML__Reference__Attributes__fetchpriority]] — The **`fetchpriority`** attribute allows a developer to signal that fetching a particular image early in the loading pro
+- [[HTML__Reference__Attributes__for]] — The **`for`** attribute is an allowed attribute for  and . When used on a `` element it indicates the form element that 
+- [[HTML__Reference__Attributes__form]] — The `form` HTML attribute associates a form-associated element with a  element within the same document. This attribute 
+- [[HTML__Reference__Attributes__max]] — The **`max`** attribute defines the maximum value that is acceptable and valid for the input containing the attribute. I
+- [[HTML__Reference__Attributes__maxlength]] — The **`maxlength`** attribute defines the maximum [string length](/en-US/docs/Web/JavaScript/Reference/Global_Objects/St
+- [[HTML__Reference__Attributes__min]] — The **`min`** attribute defines the minimum value that is acceptable and valid for the input containing the attribute. I
+- [[HTML__Reference__Attributes__minlength]] — The **`minlength`** attribute defines the minimum [string length](/en-US/docs/Web/JavaScript/Reference/Global_Objects/St
+- [[HTML__Reference__Attributes__multiple]] — The Boolean **`multiple`** attribute, if set, means the form control accepts one or more values. The attribute is valid 
+- [[HTML__Reference__Attributes__pattern]] — The **`pattern`** attribute specifies a [regular expression](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) the f
+- [[HTML__Reference__Attributes__placeholder]] — The **`placeholder`** attribute defines the text displayed in a form control when the control has no value. The placehol
+- [[HTML__Reference__Attributes__readonly]] — The Boolean **`readonly`** attribute, when present, makes the element not mutable, meaning the user can not edit the con
+- [[HTML__Reference__Attributes__rel]] — The **`rel`** attribute defines the relationship between a linked resource and the current document. Valid on , , , and 
+- [[HTML__Reference__Attributes__rel__alternate_stylesheet]] — The **`alternate stylesheet`** keyword pair, when used as a value for the [`rel`](/en-US/docs/Web/HTML/Reference/Element
+- [[HTML__Reference__Attributes__rel__compression-dictionary]] — The **`compression-dictionary`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of 
+- [[HTML__Reference__Attributes__rel__dns-prefetch]] — The **`dns-prefetch`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  eleme
+- [[HTML__Reference__Attributes__rel__manifest]] — The **`manifest`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  element i
+- [[HTML__Reference__Attributes__rel__me]] — The **`me`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  and  elements i
+- [[HTML__Reference__Attributes__rel__modulepreload]] — The **`modulepreload`** keyword, for the [`rel`](/en-US/docs/Web/HTML/Reference/Attributes/rel) attribute of the  elemen
+- [[HTML__Reference__Attributes__rel__noopener]] — The **`noopener`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Attributes/rel) attribute of the , , and  elem
+- [[HTML__Reference__Attributes__rel__noreferrer]] — The **`noreferrer`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Attributes/rel) attribute of the , , and  el
+- [[HTML__Reference__Attributes__rel__preconnect]] — The **`preconnect`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  element
+- [[HTML__Reference__Attributes__rel__prefetch]] — The **`prefetch`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  element p
+- [[HTML__Reference__Attributes__rel__preload]] — The `preload` value of the  element's [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute lets you decla
+- [[HTML__Reference__Attributes__rel__prerender]] — The **`prerender`** keyword for the [`rel`](/en-US/docs/Web/HTML/Reference/Elements/link#rel) attribute of the  element 
+- [[HTML__Reference__Attributes__required]] — The [Boolean](/en-US/docs/Glossary/Boolean/HTML) **`required`** attribute, if present, indicates that the user must spec
+- [[HTML__Reference__Attributes__size]] — The **`size`** attribute defines the width of the  and the height of the  element. For an `input` element, it defines th
+- [[HTML__Reference__Attributes__step]] — The **`step`** attribute is a number that specifies the granularity that the value must adhere to or the keyword `any`. 
+- [[HTML__Reference__Elements]] — This page lists all the  , which are created using .
+- [[HTML__Reference__Elements__Heading_Elements]] — The **``** to **``** [HTML](/en-US/docs/Web/HTML) elements represent six levels of section headings. `` is the highest s
+- [[HTML__Reference__Elements__a]] — The **``** [HTML](/en-US/docs/Web/HTML) element (or _anchor_ element), with [its `href` attribute](#href), creates a hyp
+- [[HTML__Reference__Elements__abbr]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents an abbreviation or acronym.
+- [[HTML__Reference__Elements__acronym]] — The **``** [HTML](/en-US/docs/Web/HTML) element allows authors to clearly indicate a sequence of characters that compose
+- [[HTML__Reference__Elements__address]] — The **``** [HTML](/en-US/docs/Web/HTML) element indicates that the enclosed HTML provides contact information for a pers
+- [[HTML__Reference__Elements__area]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines an area inside an image map that has predefined clickable areas.
+- [[HTML__Reference__Elements__article]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a self-contained composition in a document, page, application
+- [[HTML__Reference__Elements__aside]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a portion of a document whose content is only indirectly rela
+- [[HTML__Reference__Elements__audio]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to embed sound content in documents. It may contain one or more 
+- [[HTML__Reference__Elements__b]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to draw the reader's attention to the element's contents, which 
+- [[HTML__Reference__Elements__base]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies the base URL to use for all _relative_ URLs in a document. The
+- [[HTML__Reference__Elements__bdi]] — The **``** [HTML](/en-US/docs/Web/HTML) element tells the browser's bidirectional algorithm to treat the text it contain
+- [[HTML__Reference__Elements__bdo]] — The **``** [HTML](/en-US/docs/Web/HTML) element overrides the current directionality of text, so that the text within is
+- [[HTML__Reference__Elements__big]] — The **``** [HTML](/en-US/docs/Web/HTML) deprecated element renders the enclosed text at a font size one level larger tha
+- [[HTML__Reference__Elements__blockquote]] — The **``** [HTML](/en-US/docs/Web/HTML) element indicates that the enclosed text is an extended quotation. Usually, this
+- [[HTML__Reference__Elements__body]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents the content of an HTML document. There can be only one `` ele
+- [[HTML__Reference__Elements__br]] — The **``** [HTML](/en-US/docs/Web/HTML) element produces a line break in text (carriage-return). It is useful for writin
+- [[HTML__Reference__Elements__button]] — The **``** [HTML](/en-US/docs/Web/HTML) element is an interactive element activated by a user with a mouse, keyboard, fi
+- [[HTML__Reference__Elements__canvas]] — Use the **HTML `` element** with either the [canvas scripting API](/en-US/docs/Web/API/Canvas_API) or the [WebGL API](/e
+- [[HTML__Reference__Elements__caption]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies the caption (or title) of a table, providing the table an  or 
+- [[HTML__Reference__Elements__center]] — The **``** [HTML](/en-US/docs/Web/HTML) element is a [block-level element](/en-US/docs/Glossary/Block-level_content) tha
+- [[HTML__Reference__Elements__cite]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to mark up the title of a creative work. The reference may be in
+- [[HTML__Reference__Elements__code]] — The **``** [HTML](/en-US/docs/Web/HTML) element displays its contents styled in a fashion intended to indicate that the 
+- [[HTML__Reference__Elements__col]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines one or more columns in a column group represented by its parent 
+- [[HTML__Reference__Elements__colgroup]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a group of columns within a table.
+- [[HTML__Reference__Elements__data]] — The **``** [HTML](/en-US/docs/Web/HTML) element links a given piece of content with a machine-readable translation. If t
+- [[HTML__Reference__Elements__datalist]] — The **``** [HTML](/en-US/docs/Web/HTML) element contains a set of  elements that represent the permissible or recommende
+- [[HTML__Reference__Elements__dd]] — The **``** [HTML](/en-US/docs/Web/HTML) element provides the description, definition, or value for the preceding term ()
+- [[HTML__Reference__Elements__del]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a range of text that has been deleted from a document. This c
+- [[HTML__Reference__Elements__details]] — The **``** [HTML](/en-US/docs/Web/HTML) element creates a disclosure widget in which information is visible only when th
+- [[HTML__Reference__Elements__dfn]] — The **``** [HTML](/en-US/docs/Web/HTML) element indicates a term to be defined. The `` element should be used in a compl
+- [[HTML__Reference__Elements__dialog]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a modal or non-modal dialog box or other interactive componen
+- [[HTML__Reference__Elements__dir]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used as a container for a directory of files and/or folders, potentia
+- [[HTML__Reference__Elements__div]] — The **``** [HTML](/en-US/docs/Web/HTML) element is the generic container for flow content. It has no effect on the conte
+- [[HTML__Reference__Elements__dl]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a description list. The element encloses a list of groups of 
+- [[HTML__Reference__Elements__dt]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies a term in a description or definition list, and as such must b
+- [[HTML__Reference__Elements__em]] — The **``** [HTML](/en-US/docs/Web/HTML) element marks text that has stress emphasis. The `` element can be nested, with 
+- [[HTML__Reference__Elements__embed]] — The **``** [HTML](/en-US/docs/Web/HTML) element embeds external content at the specified point in the document. This con
+- [[HTML__Reference__Elements__fencedframe]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a nested , embedding another HTML page into the current one. 
+- [[HTML__Reference__Elements__fieldset]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to group several controls as well as labels () within a web form
+- [[HTML__Reference__Elements__figcaption]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a caption or legend describing the rest of the contents of it
+- [[HTML__Reference__Elements__figure]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents self-contained content, potentially with an optional caption,
+- [[HTML__Reference__Elements__font]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines the font size, color and face for its content.
+- [[HTML__Reference__Elements__footer]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a footer for its nearest ancestor [sectioning content](/en-US
+- [[HTML__Reference__Elements__form]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a document section containing interactive controls for submit
+- [[HTML__Reference__Elements__frame]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a particular area in which another HTML document can be displaye
+- [[HTML__Reference__Elements__frameset]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to contain  elements.
+- [[HTML__Reference__Elements__geolocation]] — The **``** [HTML](/en-US/docs/Web/HTML) element creates an interactive control for the user to share their location data
+- [[HTML__Reference__Elements__head]] — The **``** [HTML](/en-US/docs/Web/HTML) element contains machine-readable information () about the document, like its [t
+- [[HTML__Reference__Elements__header]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents introductory content, typically a group of introductory or na
+- [[HTML__Reference__Elements__hgroup]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a heading and related content. It groups a single [`–`](/en-U
+- [[HTML__Reference__Elements__hr]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a thematic break between paragraph-level elements: for exampl
+- [[HTML__Reference__Elements__html]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents the root (top-level element) of an HTML document, so it is al
+- [[HTML__Reference__Elements__i]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a range of text that is set off from the normal text for some
+- [[HTML__Reference__Elements__iframe]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a nested , embedding another HTML page into the current one.
+- [[HTML__Reference__Elements__img]] — The **``** [HTML](/en-US/docs/Web/HTML) element embeds an image into the document.
+- [[HTML__Reference__Elements__input]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to create interactive controls for web-based forms in order to a
+- [[HTML__Reference__Elements__input__button]] — elements of type **`button`** are rendered as push buttons, which can be programmed to control custom functionality anyw
+- [[HTML__Reference__Elements__input__checkbox]] — elements of type **`checkbox`** are rendered by default as boxes that are checked (ticked) when activated, like you migh
+- [[HTML__Reference__Elements__input__color]] — elements of type **`color`** provide a user interface element that lets a user specify a color, either by using a visual
+- [[HTML__Reference__Elements__input__date]] — elements of **`type=\
+- [[HTML__Reference__Elements__input__datetime-local]] — elements of type **`datetime-local`** create input controls that let the user easily enter both a date and a time, inclu
+- [[HTML__Reference__Elements__input__email]] — elements of type **`email`** are used to let the user enter and edit an email address, or, if the [`multiple`](/en-US/do
+- [[HTML__Reference__Elements__input__file]] — elements with **`type=\
+- [[HTML__Reference__Elements__input__hidden]] — elements of type **`hidden`** let web developers include data that cannot be seen or modified by users when a form is su
+- [[HTML__Reference__Elements__input__image]] — elements of type **`image`** are used to create graphical submit buttons, i.e., submit buttons that take the form of an 
+- [[HTML__Reference__Elements__input__month]] — elements of type **`month`** create input fields that let the user enter a month and year allowing a month and year to b
+- [[HTML__Reference__Elements__input__number]] — elements of type **`number`** are used to let the user enter a number. They include built-in validation to reject non-nu
+- [[HTML__Reference__Elements__input__password]] — `` elements of type **`password`** provide a way for the user to securely enter a password.
+- [[HTML__Reference__Elements__input__radio]] — elements of type **`radio`** are generally used in **radio groups**—collections of radio buttons describing a set of rel
+- [[HTML__Reference__Elements__input__range]] — elements of type **`range`** let the user specify a numeric value which must be no less than a given value, and no more 
+- [[HTML__Reference__Elements__input__reset]] — elements of type **`reset`** are rendered as buttons, with a default  event handler that resets all inputs in the form t
+- [[HTML__Reference__Elements__input__search]] — elements of type **`search`** are text fields designed for the user to enter search queries into. These are functionally
+- [[HTML__Reference__Elements__input__submit]] — elements of type **`submit`** are rendered as buttons. When the  event occurs (typically because the user clicked the bu
+- [[HTML__Reference__Elements__input__tel]] — elements of type **`tel`** are used to let the user enter and edit a telephone number. Unlike [``](/en-US/docs/Web/HTML/
+- [[HTML__Reference__Elements__input__text]] — elements of type **`text`** create basic single-line text fields.
+- [[HTML__Reference__Elements__input__time]] — elements of type **`time`** create input fields designed to let the user easily enter a time (hours and minutes, and opt
+- [[HTML__Reference__Elements__input__url]] — elements of type **`url`** are used to let the user enter and edit a URL.
+- [[HTML__Reference__Elements__input__week]] — elements of type **`week`** create input fields allowing easy entry of a year plus the [ISO 8601 week number](https://en
+- [[HTML__Reference__Elements__ins]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a range of text that has been added to a document. You can us
+- [[HTML__Reference__Elements__kbd]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a span of inline text denoting textual user input from a keyb
+- [[HTML__Reference__Elements__label]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a caption for an item in a user interface.
+- [[HTML__Reference__Elements__legend]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a caption for the content of its parent .
+- [[HTML__Reference__Elements__li]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to represent an item in a list. It must be contained in a parent
+- [[HTML__Reference__Elements__link]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies relationships between the current document and an external res
+- [[HTML__Reference__Elements__main]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents the dominant content of the  of a document. The main content 
+- [[HTML__Reference__Elements__map]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used with  elements to define an image map (a clickable link area).
+- [[HTML__Reference__Elements__mark]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents text which is **marked** or **highlighted** for reference or 
+- [[HTML__Reference__Elements__marquee]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to insert a scrolling area of text. You can control what happens
+- [[HTML__Reference__Elements__menu]] — The **``** [HTML](/en-US/docs/Web/HTML) element is described in the HTML specification as a semantic alternative to , bu
+- [[HTML__Reference__Elements__meta]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents  that cannot be represented by other meta-related elements, s
+- [[HTML__Reference__Elements__meta__http-equiv]] — The **`http-equiv`** attribute of the  element allows you to provide processing instructions for the browser as if the r
+- [[HTML__Reference__Elements__meta__name]] — The **`name`** attribute of the  element provides metadata in name-value pairs.
+- [[HTML__Reference__Elements__meta__name__color-scheme]] — The **`color-scheme`** value for the [`name`](/en-US/docs/Web/HTML/Reference/Elements/meta/name) attribute of the  eleme
+- [[HTML__Reference__Elements__meta__name__referrer]] — The **`referrer`** value for the [`name`](/en-US/docs/Web/HTML/Reference/Elements/meta/name) attribute of the  element c
+- [[HTML__Reference__Elements__meta__name__robots]] — The **`robots`** value for the [`name`](/en-US/docs/Web/HTML/Reference/Elements/meta/name) attribute of the  element (of
+- [[HTML__Reference__Elements__meta__name__theme-color]] — The **`theme-color`** value for the [`name`](/en-US/docs/Web/HTML/Reference/Elements/meta/name) attribute of the  elemen
+- [[HTML__Reference__Elements__meta__name__viewport]] — The **`viewport`** value for the [`name`](/en-US/docs/Web/HTML/Reference/Elements/meta/name) attribute of a  element giv
+- [[HTML__Reference__Elements__meter]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents either a scalar value within a known range or a fractional va
+- [[HTML__Reference__Elements__nav]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a section of a page whose purpose is to provide navigation li
+- [[HTML__Reference__Elements__nobr]] — The **``** [HTML](/en-US/docs/Web/HTML) element prevents the text it contains from automatically wrapping across multipl
+- [[HTML__Reference__Elements__noembed]] — The **``** [HTML](/en-US/docs/Web/HTML) element is an obsolete, non-standard way to provide alternative, or \
+- [[HTML__Reference__Elements__noframes]] — The **``** [HTML](/en-US/docs/Web/HTML) element provides content to be presented in browsers that don't support (or have
+- [[HTML__Reference__Elements__noscript]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a section of HTML to be inserted if a script type on the page is
+- [[HTML__Reference__Elements__object]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents an external resource, which can be treated as an image, a nes
+- [[HTML__Reference__Elements__ol]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents an ordered list of items — typically rendered as a numbered l
+- [[HTML__Reference__Elements__optgroup]] — The **``** [HTML](/en-US/docs/Web/HTML) element creates a grouping of options within a  element.
+- [[HTML__Reference__Elements__option]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to define an item contained in a , an , or a  element. As such, 
+- [[HTML__Reference__Elements__output]] — The **``** [HTML](/en-US/docs/Web/HTML) element is a container element into which a site or app can inject the results o
+- [[HTML__Reference__Elements__p]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a paragraph. Paragraphs are usually represented in visual med
+- [[HTML__Reference__Elements__param]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines parameters for an  element.
+- [[HTML__Reference__Elements__picture]] — The **``** [HTML](/en-US/docs/Web/HTML) element contains zero or more  elements and one  element to offer alternative ve
+- [[HTML__Reference__Elements__plaintext]] — The **``** [HTML](/en-US/docs/Web/HTML) element renders everything following the start tag as raw text, ignoring any fol
+- [[HTML__Reference__Elements__pre]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents preformatted text which is to be presented exactly as written
+- [[HTML__Reference__Elements__progress]] — The **``** [HTML](/en-US/docs/Web/HTML) element displays an indicator showing the completion progress of a task, typical
+- [[HTML__Reference__Elements__q]] — The **``** [HTML](/en-US/docs/Web/HTML) element indicates that the enclosed text is a short inline quotation. Most moder
+- [[HTML__Reference__Elements__rb]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to delimit the base text component of a  annotation, i.e., the t
+- [[HTML__Reference__Elements__rp]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to provide fall-back parentheses for browsers that do not suppor
+- [[HTML__Reference__Elements__rt]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies the ruby text component of a ruby annotation, which is used to
+- [[HTML__Reference__Elements__rtc]] — The **``** [HTML](/en-US/docs/Web/HTML) element embraces semantic annotations of characters presented in a ruby of  elem
+- [[HTML__Reference__Elements__ruby]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents small annotations that are rendered above, below, or next to 
+- [[HTML__Reference__Elements__s]] — The **``** [HTML](/en-US/docs/Web/HTML) element renders text with a strikethrough, or a line through it. Use the `` elem
+- [[HTML__Reference__Elements__samp]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to enclose inline text which represents sample (or quoted) outpu
+- [[HTML__Reference__Elements__script]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used to embed executable code or data; this is typically used to embe
+- [[HTML__Reference__Elements__script__type]] — The **`type`** attribute of the [``](/en-US/docs/Web/HTML/Reference/Elements/script) element indicates the _type_ of scr
+- [[HTML__Reference__Elements__script__type__importmap]] — The **`importmap`** value of the [`type`](/en-US/docs/Web/HTML/Reference/Elements/script/type) attribute of the [`` elem
+- [[HTML__Reference__Elements__script__type__speculationrules]] — The **`speculationrules`** value of the [`type`](/en-US/docs/Web/HTML/Reference/Elements/script/type) attribute of the [
+- [[HTML__Reference__Elements__search]] — The **``** [HTML](/en-US/docs/Web/HTML) element is a container representing the parts of the document or application wit
+- [[HTML__Reference__Elements__section]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a generic standalone section of a document, which doesn't hav
+- [[HTML__Reference__Elements__select]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a control that provides a menu of options.
+- [[HTML__Reference__Elements__selectedcontent]] — The **``** [HTML](/en-US/docs/Web/HTML) is used inside a  element to display the contents of its currently selected  wit
+- [[HTML__Reference__Elements__slot]] — The **``** [HTML](/en-US/docs/Web/HTML) element—part of the [Web Components](/en-US/docs/Web/API/Web_components) technol
+- [[HTML__Reference__Elements__small]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents side-comments and small print, like copyright and legal text,
+- [[HTML__Reference__Elements__source]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies one or more media resources for the , , and  elements. It is a
+- [[HTML__Reference__Elements__span]] — The **``** [HTML](/en-US/docs/Web/HTML) element is a generic inline container for phrasing content, which does not inher
+- [[HTML__Reference__Elements__strike]] — The **``** [HTML](/en-US/docs/Web/HTML) element places a strikethrough (horizontal line) over text.
+- [[HTML__Reference__Elements__strong]] — The **``** [HTML](/en-US/docs/Web/HTML) element indicates that its contents have strong importance, seriousness, or urge
+- [[HTML__Reference__Elements__style]] — The **``** [HTML](/en-US/docs/Web/HTML) element contains style information for a document, or part of a document. It con
+- [[HTML__Reference__Elements__sub]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies inline text which should be displayed as subscript for solely 
+- [[HTML__Reference__Elements__summary]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies a summary, caption, or legend for a  element's disclosure box.
+- [[HTML__Reference__Elements__sup]] — The **``** [HTML](/en-US/docs/Web/HTML) element specifies inline text which is to be displayed as superscript for solely
+- [[HTML__Reference__Elements__table]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents tabular data—that is, information presented in a two-dimensio
+- [[HTML__Reference__Elements__tbody]] — The **``** [HTML](/en-US/docs/Web/HTML) element encapsulates a set of table rows ( elements), indicating that they compr
+- [[HTML__Reference__Elements__td]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a cell of a table that contains data and may be used as a child 
+- [[HTML__Reference__Elements__template]] — The **``** [HTML](/en-US/docs/Web/HTML) element serves as a mechanism for holding  fragments, which can either be used l
+- [[HTML__Reference__Elements__textarea]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a multi-line plain-text editing control, useful when you want
+- [[HTML__Reference__Elements__tfoot]] — The **``** [HTML](/en-US/docs/Web/HTML) element encapsulates a set of table rows ( elements), indicating that they compr
+- [[HTML__Reference__Elements__th]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a cell as the header of a group of table cells and may be used a
+- [[HTML__Reference__Elements__thead]] — The **``** [HTML](/en-US/docs/Web/HTML) element encapsulates a set of table rows ( elements), indicating that they compr
+- [[HTML__Reference__Elements__time]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a specific period in time. It may include the `datetime` attr
+- [[HTML__Reference__Elements__title]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines the document's title that is shown in a 's title bar or a page's
+- [[HTML__Reference__Elements__tr]] — The **``** [HTML](/en-US/docs/Web/HTML) element defines a row of cells in a table. The row's cells can then be establish
+- [[HTML__Reference__Elements__track]] — The **``** [HTML](/en-US/docs/Web/HTML) element is used as a child of the media elements,  and .
+- [[HTML__Reference__Elements__tt]] — The **``** [HTML](/en-US/docs/Web/HTML) element creates inline text which is presented using the  default monospace font
+- [[HTML__Reference__Elements__u]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a span of inline text which should be rendered in a way that 
+- [[HTML__Reference__Elements__ul]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents an unordered list of items, typically rendered as a bulleted 
+- [[HTML__Reference__Elements__var]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents the name of a variable in a mathematical expression or a prog
+- [[HTML__Reference__Elements__video]] — The **``** [HTML](/en-US/docs/Web/HTML) element embeds a media player which supports video playback into the document. Y
+- [[HTML__Reference__Elements__wbr]] — The **``** [HTML](/en-US/docs/Web/HTML) element represents a word break opportunity—a position within text where the bro
+- [[HTML__Reference__Elements__xmp]] — The **``** [HTML](/en-US/docs/Web/HTML) element renders text between the start and end tags without interpreting the HTM
+- [[HTML__Reference__Global_attributes]] — **Global attributes** are attributes common to all HTML elements; they can be used on all elements, though they may have
+- [[HTML__Reference__Global_attributes__accesskey]] — The **`accesskey`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) provides a hint for generating 
+- [[HTML__Reference__Global_attributes__anchor]] — The **`anchor`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is used to associate a positioned 
+- [[HTML__Reference__Global_attributes__autocapitalize]] — The **`autocapitalize`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/
+- [[HTML__Reference__Global_attributes__autocorrect]] — The **`autocorrect`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/doc
+- [[HTML__Reference__Global_attributes__autofocus]] — The **`autofocus`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is a Boolean attribute indicati
+- [[HTML__Reference__Global_attributes__class]] — The **`class`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is a list of the classes of the ele
+- [[HTML__Reference__Global_attributes__contenteditable]] — The **`contenteditable`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an enumerated attribut
+- [[HTML__Reference__Global_attributes__data-*]] — The **`data-*`** [global attributes](/en-US/docs/Web/HTML/Reference/Global_attributes) form a class of attributes called
+- [[HTML__Reference__Global_attributes__dir]] — The **`dir`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/docs/Glossa
+- [[HTML__Reference__Global_attributes__draggable]] — The **`draggable`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/docs/
+- [[HTML__Reference__Global_attributes__enterkeyhint]] — The **`enterkeyhint`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes)
+- [[HTML__Reference__Global_attributes__exportparts]] — The **`exportparts`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) allows you to select and styl
+- [[HTML__Reference__Global_attributes__hidden]] — The **`hidden`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an  attribute indicating that t
+- [[HTML__Reference__Global_attributes__id]] — The **`id`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) defines an identifier (ID) that must b
+- [[HTML__Reference__Global_attributes__inert]] — The **`inert`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is a Boolean attribute indicating t
+- [[HTML__Reference__Global_attributes__inputmode]] — The **`inputmode`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/docs/
+- [[HTML__Reference__Global_attributes__is]] — The **`is`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) allows you to specify that a standard 
+- [[HTML__Reference__Global_attributes__itemid]] — The **`itemid`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) provides microdata in the form of 
+- [[HTML__Reference__Global_attributes__itemprop]] — The **`itemprop`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is used to add properties to an 
+- [[HTML__Reference__Global_attributes__itemref]] — Properties that are not descendants of an element with the [`itemscope`](/en-US/docs/Web/HTML/Reference/Global_attribute
+- [[HTML__Reference__Global_attributes__itemscope]] — **`itemscope`** is a boolean [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) that defines the scope
+- [[HTML__Reference__Global_attributes__itemtype]] — The [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) **`itemtype`** specifies the URL of the vocabul
+- [[HTML__Reference__Global_attributes__lang]] — The **`lang`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) helps define the language of an elem
+- [[HTML__Reference__Global_attributes__nonce]] — The **`nonce`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes)
+- [[HTML__Reference__Global_attributes__part]] — The **`part`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) contains a space-separated list of t
+- [[HTML__Reference__Global_attributes__popover]] — The **`popover`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is used to designate an element a
+- [[HTML__Reference__Global_attributes__slot]] — The **`slot`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) assigns a slot in a [shadow DOM](/en
+- [[HTML__Reference__Global_attributes__spellcheck]] — The **`spellcheck`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/docs
+- [[HTML__Reference__Global_attributes__style]] — The **`style`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) contains [CSS](/en-US/docs/Web/CSS)
+- [[HTML__Reference__Global_attributes__tabindex]] — The **`tabindex`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) allows developers to make HTML e
+- [[HTML__Reference__Global_attributes__title]] — The **`title`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) contains text representing advisory
+- [[HTML__Reference__Global_attributes__translate]] — The **`translate`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an [enumerated](/en-US/docs/
+- [[HTML__Reference__Global_attributes__virtualkeyboardpolicy]] — The **`virtualkeyboardpolicy`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an enumerated at
+- [[HTML__Reference__Global_attributes__writingsuggestions]] — The **`writingsuggestions`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is an  attribute indic
+
+## MDN 无障碍 (`mdn-a11y/`)
+
+共 169 个页面
+
+- [[Accessibility]] — **Accessibility** (often abbreviated to **A11y** — as in, \
+- [[Accessibility__ARIA]] — Accessible Rich Internet Applications **(ARIA)** is a set of [roles](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles)
+- [[Accessibility__ARIA__Guides]] — Accessible Rich Internet Applications (**ARIA**) define ways to make the web more accessible to people with disabilities
+- [[Accessibility__ARIA__Guides__Live_regions]] — Using JavaScript, it is possible to dynamically change parts of a page without requiring the entire page to reload — for
+- [[Accessibility__ARIA__Guides__Multipart_labels]] — You have a form where you ask your user a question, but the answer is mentioned in the question itself. A classic exampl
+- [[Accessibility__ARIA__Guides__Screen_Reader_Implementors]] — This is just a guide. Live region markup is a complex area which is somewhat open to interpretation. The following is in
+- [[Accessibility__ARIA__Guides__Techniques]] — ARIA defines semantics that can be applied to elements, with these divided into **roles** (defining a type of user inter
+- [[Accessibility__ARIA__Reference]] — This page lists reference documentation for Accessible Rich Internet Applications (ARIA).
+- [[Accessibility__ARIA__Reference__Attributes]] — This page lists reference pages covering all the WAI-ARIA attributes discussed on MDN.
+- [[Accessibility__ARIA__Reference__Attributes__aria-activedescendant]] — The `aria-activedescendant` attribute identifies the currently active element when focus is on a [`composite`](/en-US/do
+- [[Accessibility__ARIA__Reference__Attributes__aria-atomic]] — In ARIA live regions, the global `aria-atomic` attribute indicates whether assistive technologies such as a screen reade
+- [[Accessibility__ARIA__Reference__Attributes__aria-autocomplete]] — The `aria-autocomplete` attribute indicates whether inputting text could trigger display of one or more predictions of t
+- [[Accessibility__ARIA__Reference__Attributes__aria-braillelabel]] — The global `aria-braillelabel` property defines a string value that labels the current element, which is intended to be 
+- [[Accessibility__ARIA__Reference__Attributes__aria-brailleroledescription]] — The global `aria-brailleroledescription` attribute defines a human-readable, author-localized abbreviated description fo
+- [[Accessibility__ARIA__Reference__Attributes__aria-busy]] — The `aria-busy` attribute is a global ARIA state that indicates whether an element is currently being modified.
+- [[Accessibility__ARIA__Reference__Attributes__aria-checked]] — The `aria-checked` attribute indicates the current \
+- [[Accessibility__ARIA__Reference__Attributes__aria-colcount]] — The `aria-colcount` attribute defines the total number of columns in a [`table`](/en-US/docs/Web/Accessibility/ARIA/Refe
+- [[Accessibility__ARIA__Reference__Attributes__aria-colindex]] — The `aria-colindex` attribute defines an element's column index or position with respect to the total number of columns 
+- [[Accessibility__ARIA__Reference__Attributes__aria-colindextext]] — The `aria-colindextext` attribute defines a human-readable text alternative of the numeric [`aria-colindex`](/en-US/docs
+- [[Accessibility__ARIA__Reference__Attributes__aria-colspan]] — The `aria-colspan` attribute defines the number of columns spanned by a cell or gridcell within a [`table`](/en-US/docs/
+- [[Accessibility__ARIA__Reference__Attributes__aria-controls]] — The global `aria-controls` property identifies the element (or elements) whose contents or presence are controlled by th
+- [[Accessibility__ARIA__Reference__Attributes__aria-current]] — A non-null `aria-current` state on an element indicates that this element represents the current item within a container
+- [[Accessibility__ARIA__Reference__Attributes__aria-describedby]] — The global `aria-describedby` attribute identifies the element (or elements) that describes the element on which the att
+- [[Accessibility__ARIA__Reference__Attributes__aria-description]] — The global `aria-description` attribute defines a string value that describes or annotates the current element.
+- [[Accessibility__ARIA__Reference__Attributes__aria-details]] — The global `aria-details` attribute identifies the element (or elements) that provide additional information related to 
+- [[Accessibility__ARIA__Reference__Attributes__aria-disabled]] — The `aria-disabled` state indicates that the element is perceivable but disabled, so it is not editable or otherwise ope
+- [[Accessibility__ARIA__Reference__Attributes__aria-dropeffect]] — The global `aria-dropeffect` attribute indicates what functions may be performed when a dragged object is released on th
+- [[Accessibility__ARIA__Reference__Attributes__aria-errormessage]] — The `aria-errormessage` attribute on an object identifies the element(s) that provides an error message for that object.
+- [[Accessibility__ARIA__Reference__Attributes__aria-expanded]] — The `aria-expanded` attribute is set on an element to indicate if a control is expanded or collapsed, and whether or not
+- [[Accessibility__ARIA__Reference__Attributes__aria-flowto]] — The global `aria-flowto` attribute identifies the next element (or elements) in an alternate reading order of content. T
+- [[Accessibility__ARIA__Reference__Attributes__aria-grabbed]] — The `aria-grabbed` state indicates an element's \
+- [[Accessibility__ARIA__Reference__Attributes__aria-haspopup]] — The `aria-haspopup` attribute indicates the availability and type of interactive popup element that can be triggered by 
+- [[Accessibility__ARIA__Reference__Attributes__aria-hidden]] — The `aria-hidden` state indicates whether the element is exposed to an accessibility API.
+- [[Accessibility__ARIA__Reference__Attributes__aria-invalid]] — The `aria-invalid` state indicates the entered value does not conform to the format expected by the application.
+- [[Accessibility__ARIA__Reference__Attributes__aria-keyshortcuts]] — The global `aria-keyshortcuts` attribute indicates keyboard shortcuts that an author has implemented to activate or give
+- [[Accessibility__ARIA__Reference__Attributes__aria-label]] — The `aria-label` attribute defines a string value that can be used to name an element, as long as the element's role doe
+- [[Accessibility__ARIA__Reference__Attributes__aria-labelledby]] — The `aria-labelledby` attribute identifies the element (or elements) that labels the element it is applied to.
+- [[Accessibility__ARIA__Reference__Attributes__aria-level]] — The `aria-level` attribute defines the hierarchical level of an element within a structure.
+- [[Accessibility__ARIA__Reference__Attributes__aria-live]] — The global `aria-live` attribute indicates that an element will be updated, and describes the types of updates the user 
+- [[Accessibility__ARIA__Reference__Attributes__aria-modal]] — The `aria-modal` attribute indicates whether an element is modal when displayed.
+- [[Accessibility__ARIA__Reference__Attributes__aria-multiline]] — The `aria-multiline` attribute indicates whether a `textbox` accepts multiple lines of input or only a single line.
+- [[Accessibility__ARIA__Reference__Attributes__aria-multiselectable]] — The `aria-multiselectable` attribute indicates that the user may select more than one item from the current selectable d
+- [[Accessibility__ARIA__Reference__Attributes__aria-orientation]] — The `aria-orientation` attribute indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguo
+- [[Accessibility__ARIA__Reference__Attributes__aria-owns]] — The `aria-owns` attribute identifies an element (or elements) in order to define a visual, functional, or contextual rel
+- [[Accessibility__ARIA__Reference__Attributes__aria-placeholder]] — The `aria-placeholder` attribute defines a short hint (a word or short phrase) intended to help the user with data entry
+- [[Accessibility__ARIA__Reference__Attributes__aria-posinset]] — The `aria-posinset` attribute defines an element's number or position in the current set of listitems or treeitems when 
+- [[Accessibility__ARIA__Reference__Attributes__aria-pressed]] — The `aria-pressed` attribute indicates the current \
+- [[Accessibility__ARIA__Reference__Attributes__aria-readonly]] — The `aria-readonly` attribute indicates that the element is not editable, but is otherwise operable.
+- [[Accessibility__ARIA__Reference__Attributes__aria-relevant]] — Used in ARIA live regions, the global `aria-relevant` attribute indicates what notifications the user agent will trigger
+- [[Accessibility__ARIA__Reference__Attributes__aria-required]] — The `aria-required` attribute indicates that user input is required on the element before a form may be submitted.
+- [[Accessibility__ARIA__Reference__Attributes__aria-roledescription]] — The `aria-roledescription` attribute defines a human-readable, author-localized description for the role of an element.
+- [[Accessibility__ARIA__Reference__Attributes__aria-rowcount]] — The `aria-rowcount` attribute defines the total number of rows in a table, grid, or treegrid.
+- [[Accessibility__ARIA__Reference__Attributes__aria-rowindex]] — The `aria-rowindex` attribute defines an element's position with respect to the total number of rows within a table, gri
+- [[Accessibility__ARIA__Reference__Attributes__aria-rowindextext]] — The `aria-rowindextext` attribute defines a human-readable text alternative of `aria-rowindex`.
+- [[Accessibility__ARIA__Reference__Attributes__aria-rowspan]] — The `aria-rowspan` attribute defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid.
+- [[Accessibility__ARIA__Reference__Attributes__aria-selected]] — The `aria-selected` attribute indicates the current \
+- [[Accessibility__ARIA__Reference__Attributes__aria-setsize]] — The `aria-setsize` attribute defines the number of items in the current set of listitems or treeitems when not all items
+- [[Accessibility__ARIA__Reference__Attributes__aria-sort]] — The `aria-sort` attribute indicates if items in a table or grid are sorted in ascending or descending order.
+- [[Accessibility__ARIA__Reference__Attributes__aria-valuemax]] — The `aria-valuemax` attribute defines the maximum allowed value for a range widget.
+- [[Accessibility__ARIA__Reference__Attributes__aria-valuemin]] — The `aria-valuemin` attribute defines the minimum allowed value for a range widget.
+- [[Accessibility__ARIA__Reference__Attributes__aria-valuenow]] — The `aria-valuenow` attribute defines the current value for a `range` widget.
+- [[Accessibility__ARIA__Reference__Attributes__aria-valuetext]] — The `aria-valuetext` attribute defines the human-readable text alternative of `aria-valuenow` for a range widget.
+- [[Accessibility__ARIA__Reference__Roles]] — ARIA roles provide semantic meaning to content, allowing screen readers and other tools to present and support interacti
+- [[Accessibility__ARIA__Reference__Roles__alert_role]] — The `alert` role is for important, and usually time-sensitive, information. The `alert` is a type of [`status`](/en-US/d
+- [[Accessibility__ARIA__Reference__Roles__alertdialog_role]] — The **alertdialog** role is to be used on modal alert dialogs that interrupt a user's workflow to communicate an importa
+- [[Accessibility__ARIA__Reference__Roles__application_role]] — The `application` role indicates to assistive technologies that an element _and all of its children_ should be treated s
+- [[Accessibility__ARIA__Reference__Roles__article_role]] — The `article` role indicates a section of a page that could easily stand on its own on a page, in a document, or on a we
+- [[Accessibility__ARIA__Reference__Roles__banner_role]] — The `banner` role is for defining a global site header, which usually includes a logo, company name, search feature, and
+- [[Accessibility__ARIA__Reference__Roles__button_role]] — The `button` role is for clickable elements that trigger a response when activated by the user. Adding `role=\
+- [[Accessibility__ARIA__Reference__Roles__cell_role]] — The `cell` value of the ARIA _role_ attribute identifies an element as being a cell in a tabular container that does not
+- [[Accessibility__ARIA__Reference__Roles__checkbox_role]] — The `checkbox` role is for checkable interactive controls. Elements containing `role=\
+- [[Accessibility__ARIA__Reference__Roles__columnheader_role]] — The `columnheader` value of the ARIA role attribute identifies an element as being a cell in a row contains header infor
+- [[Accessibility__ARIA__Reference__Roles__combobox_role]] — The `combobox` role identifies an element as either an `input` or a `button` that controls another element, such as a `l
+- [[Accessibility__ARIA__Reference__Roles__command_role]] — The `command` role defines a widget that performs an action but does not receive input data.
+- [[Accessibility__ARIA__Reference__Roles__comment_role]] — The `comment` role semantically denotes a comment/reaction to some content on the page, or to a previous comment.
+- [[Accessibility__ARIA__Reference__Roles__complementary_role]] — The `complementary` [landmark role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles) is used to des
+- [[Accessibility__ARIA__Reference__Roles__composite_role]] — The `composite` [abstract role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#6._abstract_roles) indicates a widget
+- [[Accessibility__ARIA__Reference__Roles__contentinfo_role]] — The `contentinfo` role defines a footer, containing identifying information such as copyright information, navigation li
+- [[Accessibility__ARIA__Reference__Roles__definition_role]] — The `definition` ARIA role indicates the element is a definition of a term or concept.
+- [[Accessibility__ARIA__Reference__Roles__dialog_role]] — The `dialog` role is used to mark up an HTML based application dialog or window that separates content or UI from the re
+- [[Accessibility__ARIA__Reference__Roles__directory_role]] — The `directory` role was for a list of references to members of a group, such as a static table of contents.
+- [[Accessibility__ARIA__Reference__Roles__document_role]] — The `document` role is for focusable content within complex composite [widgets](/en-US/docs/Web/Accessibility/ARIA/Refer
+- [[Accessibility__ARIA__Reference__Roles__feed_role]] — A `feed` is a dynamic scrollable `list` of `articles` in which articles are added to or removed from either end of the l
+- [[Accessibility__ARIA__Reference__Roles__figure_role]] — The ARIA `figure` role can be used to identify a figure inside page content where appropriate semantics do not already e
+- [[Accessibility__ARIA__Reference__Roles__form_role]] — The `form` role can be used to identify a group of elements on a page that provide equivalent functionality to an HTML f
+- [[Accessibility__ARIA__Reference__Roles__generic_role]] — The `generic` role creates a nameless container element which has no semantic meaning on its own.
+- [[Accessibility__ARIA__Reference__Roles__grid_role]] — The grid role is for a widget that contains one or more rows of cells. The position of each cell is significant and can 
+- [[Accessibility__ARIA__Reference__Roles__gridcell_role]] — The `gridcell` role is used to make a cell in a [grid](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role) or 
+- [[Accessibility__ARIA__Reference__Roles__group_role]] — The `group` role identifies a set of user interface objects that is not intended to be included in a page summary or tab
+- [[Accessibility__ARIA__Reference__Roles__heading_role]] — The `heading` role defines this element as a heading to a page or section, with the [`aria-level`](/en-US/docs/Web/Acces
+- [[Accessibility__ARIA__Reference__Roles__img_role]] — The ARIA `img` role can be used to identify multiple elements inside page content that should be considered as a single 
+- [[Accessibility__ARIA__Reference__Roles__input_role]] — The `input` abstract role is a generic type of widget that allows user input.
+- [[Accessibility__ARIA__Reference__Roles__landmark_role]] — A landmark is an important subsection of a page. The `landmark` role is an abstract superclass for the aria role values 
+- [[Accessibility__ARIA__Reference__Roles__link_role]] — A `link` widget provides an interactive reference to a resource. The target resource can be either external or local; i.
+- [[Accessibility__ARIA__Reference__Roles__list_role]] — The ARIA `list` role can be used to identify a list of items. It is normally used in conjunction with the `listitem` rol
+- [[Accessibility__ARIA__Reference__Roles__listbox_role]] — The `listbox` role is used for lists from which a user may select one or more items which are static and, unlike HTML  e
+- [[Accessibility__ARIA__Reference__Roles__listitem_role]] — The ARIA `listitem` role can be used to identify an item inside a list of items. It is normally used in conjunction with
+- [[Accessibility__ARIA__Reference__Roles__log_role]] — The `log` role is used to identify an element that creates a [live region](/en-US/docs/Web/Accessibility/ARIA/Guides/Liv
+- [[Accessibility__ARIA__Reference__Roles__main_role]] — The `main` landmark role is used to indicate the primary content of a document. The main content area consists of conten
+- [[Accessibility__ARIA__Reference__Roles__mark_role]] — The `mark` role denotes content which is marked or highlighted for reference or notation purposes, due to the content's 
+- [[Accessibility__ARIA__Reference__Roles__marquee_role]] — A `marquee` is a type of [live region](/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) containing non-essential 
+- [[Accessibility__ARIA__Reference__Roles__math_role]] — The `math` role indicates that the content represents a mathematical expression.
+- [[Accessibility__ARIA__Reference__Roles__menu_role]] — The `menu` role is a type of composite widget that offers a list of choices to the user.
+- [[Accessibility__ARIA__Reference__Roles__menubar_role]] — A `menubar` is a presentation of `menu` that usually remains visible and is usually presented horizontally.
+- [[Accessibility__ARIA__Reference__Roles__menuitem_role]] — The `menuitem` role indicates the element is an option in a set of choices contained by a `menu` or `menubar`.
+- [[Accessibility__ARIA__Reference__Roles__menuitemcheckbox_role]] — A `menuitemcheckbox` is a `menuitem` with a checkable state whose possible values are `true`, `false`, or `mixed`.
+- [[Accessibility__ARIA__Reference__Roles__menuitemradio_role]] — A `menuitemradio` is checkable menuitem in a set of elements with the same role, only one of which can be checked at a t
+- [[Accessibility__ARIA__Reference__Roles__meter_role]] — The `meter` role is used to identify an element being used as a meter.
+- [[Accessibility__ARIA__Reference__Roles__navigation_role]] — The `navigation` role is used to identify major groups of links used for navigating through a website or page content.
+- [[Accessibility__ARIA__Reference__Roles__none_role]] — The `none` role is a synonym for the [`presentation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_ro
+- [[Accessibility__ARIA__Reference__Roles__note_role]] — A `note` role suggests a section whose content is parenthetic or ancillary to the main content.
+- [[Accessibility__ARIA__Reference__Roles__option_role]] — The `option` role is used for selectable items in a `listbox`.
+- [[Accessibility__ARIA__Reference__Roles__presentation_role]] — The `presentation` role and its synonym `none` remove an element's implicit ARIA semantics from being exposed to the acc
+- [[Accessibility__ARIA__Reference__Roles__progressbar_role]] — The `progressbar` role defines an element that displays the progress status for tasks that take a long time.
+- [[Accessibility__ARIA__Reference__Roles__radio_role]] — The `radio` role is one of a group of checkable radio buttons, in a `radiogroup`, where no more than a single radio butt
+- [[Accessibility__ARIA__Reference__Roles__radiogroup_role]] — The `radiogroup` role is a group of `radio` buttons.
+- [[Accessibility__ARIA__Reference__Roles__range_role]] — The `range` abstract role is a generic type of structure role representing a range of values.
+- [[Accessibility__ARIA__Reference__Roles__region_role]] — The **`region`** role is used to identify document areas the author deems significant. It is a generic landmark availabl
+- [[Accessibility__ARIA__Reference__Roles__roletype_role]] — The **`roletype`** role, an [abstract role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#6._abstract_roles), is th
+- [[Accessibility__ARIA__Reference__Roles__row_role]] — An element with `role=\
+- [[Accessibility__ARIA__Reference__Roles__rowgroup_role]] — An element with `role=\
+- [[Accessibility__ARIA__Reference__Roles__rowheader_role]] — An element with `role=\
+- [[Accessibility__ARIA__Reference__Roles__scrollbar_role]] — A `scrollbar` is a graphical object that controls the scrolling of content within a viewing area.
+- [[Accessibility__ARIA__Reference__Roles__search_role]] — The `search` role is used to identify the search functionality; the section of the page used to search the page, site, o
+- [[Accessibility__ARIA__Reference__Roles__searchbox_role]] — The `searchbox` role indicates an element is a type of `textbox` intended for specifying search criteria.
+- [[Accessibility__ARIA__Reference__Roles__section_role]] — The **`section` role**, an abstract role, is a superclass role for renderable structural containment components.
+- [[Accessibility__ARIA__Reference__Roles__sectionhead_role]] — The **`sectionhead` role**, an abstract role, is superclass role for labels or summaries of the topic of its related sec
+- [[Accessibility__ARIA__Reference__Roles__select_role]] — The **`select` role**, an abstract role, is superclass role for form widgets that allows the user to make selections fro
+- [[Accessibility__ARIA__Reference__Roles__separator_role]] — The `separator` role indicates the element is a divider that separates and distinguishes sections of content or groups o
+- [[Accessibility__ARIA__Reference__Roles__slider_role]] — The `slider` role defines an input where the user selects a value from within a given range.
+- [[Accessibility__ARIA__Reference__Roles__spinbutton_role]] — The `spinbutton` role defines a type of range that expects the user to select a value from among discrete choices.
+- [[Accessibility__ARIA__Reference__Roles__status_role]] — The `status` role defines a [live region](/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) containing advisory in
+- [[Accessibility__ARIA__Reference__Roles__structural_roles]] — ARIA document-structure roles are used to provide a structural description for a section of content.
+- [[Accessibility__ARIA__Reference__Roles__structure_role]] — The `structure` role is for document structural elements.
+- [[Accessibility__ARIA__Reference__Roles__suggestion_role]] — The `suggestion` role semantically denotes a single proposed change to an editable document. This should be used on an e
+- [[Accessibility__ARIA__Reference__Roles__switch_role]] — The ARIA **`switch`** role is functionally identical to the [checkbox](/en-US/docs/Web/Accessibility/ARIA/Reference/Role
+- [[Accessibility__ARIA__Reference__Roles__tab_role]] — The ARIA `tab` role indicates an interactive element inside a `tablist` that, when activated, displays its associated `t
+- [[Accessibility__ARIA__Reference__Roles__table_role]] — The `table` value of the ARIA `role` attribute identifies the element containing the role as having a non-interactive ta
+- [[Accessibility__ARIA__Reference__Roles__tablist_role]] — The `tablist` role identifies the element that serves as the container for a set of `tabs`. The tab content are referred
+- [[Accessibility__ARIA__Reference__Roles__tabpanel_role]] — The ARIA `tabpanel` is a container for the resources of layered content associated with a `tab`.
+- [[Accessibility__ARIA__Reference__Roles__term_role]] — The `term` role can be used for a word or phrase with an optional corresponding [`definition`](/en-US/docs/Web/Accessibi
+- [[Accessibility__ARIA__Reference__Roles__textbox_role]] — The `textbox` role is used to identify an element that allows the input of free-form text. Whenever possible, rather tha
+- [[Accessibility__ARIA__Reference__Roles__timer_role]] — The **`timer`** role indicates to assistive technologies that an element is a numerical counter listing the amount of el
+- [[Accessibility__ARIA__Reference__Roles__toolbar_role]] — The `toolbar` role defines the containing element as a collection of commonly used function buttons or controls represen
+- [[Accessibility__ARIA__Reference__Roles__tooltip_role]] — A `tooltip` is a contextual text bubble that displays a description for an element that appears on pointer hover or keyb
+- [[Accessibility__ARIA__Reference__Roles__tree_role]] — A `tree` is a widget that allows the user to select one or more items from a hierarchically organized collection.
+- [[Accessibility__ARIA__Reference__Roles__treegrid_role]] — The `treegrid` role identifies an element as being grid whose rows can be expanded and collapsed in the same manner as f
+- [[Accessibility__ARIA__Reference__Roles__treeitem_role]] — A `treeitem` is an item in a `tree`.
+- [[Accessibility__ARIA__Reference__Roles__widget_role]] — The **`widget`** role, an [abstract role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#6._abstract_roles), is an i
+- [[Accessibility__ARIA__Reference__Roles__window_role]] — The `window` role defines a browser or app window.
+- [[Accessibility__Guides]] — This page lists guides for web accessibility.
+- [[Accessibility__Guides__Accessibility_and_Spatial_Patterns]] — This document describes visual patterns that can induce physical symptoms in people who have photosensitive epilepsy, ve
+- [[Accessibility__Guides__Accessible_web_applications_and_widgets]] — Most JavaScript libraries offer a library of client-side widgets that mimic the behavior of familiar desktop interfaces.
+- [[Accessibility__Guides__Browsing_safely]] — This article discusses making web content accessible for those with vestibular disorders, and those who support them, by
+- [[Accessibility__Guides__Cognitive_accessibility]] — Cognitive accessibility covers accessibility considerations for people with cognition and learning disabilities. This do
+- [[Accessibility__Guides__Colors_and_Luminance]] — While understanding color, luminance, and saturation is important for design and readability for all sighted users, they
+- [[Accessibility__Guides__Information_for_Web_authors]] — This document lists guidelines and regulations, how-to's, and tools for checking and repairing accessibility problems wi
+- [[Accessibility__Guides__Keyboard-navigable_JavaScript_widgets]] — Web applications often use JavaScript to mimic desktop widgets such as menus, tree views, rich text fields, and tab pane
+- [[Accessibility__Guides__Mobile_accessibility_checklist]] — This document provides a concise checklist of accessibility requirements for mobile app developers. It is intended to co
+- [[Accessibility__Guides__Seizure_disorders]] — This article introduces concepts behind making web content accessible for those with vestibular disorders, and how to me
+- [[Accessibility__Guides__Understanding_WCAG]] — This set of articles provides quick explanations to help you understand the steps that need to be taken to conform to th
+- [[Accessibility__Guides__Understanding_WCAG__Keyboard]] — To be fully accessible, a web page must be operable by someone using only a keyboard to access and control it. This incl
+- [[Accessibility__Guides__Understanding_WCAG__Operable]] — This article provides practical advice on how to write your web content so that it conforms to the success criteria outl
+- [[Accessibility__Guides__Understanding_WCAG__Perceivable]] — This article provides practical advice on how to write your web content so that it conforms to the success criteria outl
+- [[Accessibility__Guides__Understanding_WCAG__Perceivable__Color_contrast]] — The [color contrast](https://w3c.github.io/wcag/guidelines/22/#dfn-contrast-ratio) between background and foreground con
+- [[Accessibility__Guides__Understanding_WCAG__Perceivable__Use_of_color]] — While [color contrast](/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast) is often prim
+- [[Accessibility__Guides__Understanding_WCAG__Robust]] — This article provides practical advice on how to write your web content so that it conforms to the success criteria outl
+- [[Accessibility__Guides__Understanding_WCAG__Text_labels_and_names]] — There are many situations in which a control, dialog, or other website feature should be given a descriptive name or lab
+- [[Accessibility__Guides__Understanding_WCAG__Understandable]] — This article provides practical advice on how to write your web content so that it conforms to the success criteria outl
+
+## MDN Web API (`mdn-api/`)
+
+共 853 个页面
+
+- [[API__AbortController]] — The **`AbortController`** interface represents a controller object that allows you to abort one or more Web requests as 
+- [[API__AbortController__AbortController]] — The **`AbortController()`** constructor creates a new  object instance.
+- [[API__AbortController__abort]] — The **`abort()`** method of the  interface aborts an asynchronous operation before it has completed.
+- [[API__AbortController__signal]] — The **`signal`** read-only property of the  interface returns an  object instance, which can be used to communicate with
+- [[API__AbortSignal]] — The **`AbortSignal`** interface represents a signal object that allows you to communicate with an asynchronous operation
+- [[API__AbortSignal__abort_event]] — The **`abort`** event of the  is fired when the associated request is aborted, i.e., using .
+- [[API__AbortSignal__abort_static]] — The **`AbortSignal.abort()`** static method returns an  that is already set as aborted (and which does not trigger an  e
+- [[API__AbortSignal__aborted]] — The **`aborted`** read-only property returns a value that indicates whether the asynchronous operations the signal is co
+- [[API__AbortSignal__any_static]] — The **`AbortSignal.any()`** static method takes an iterable of abort signals and returns an . The returned abort signal 
+- [[API__AbortSignal__reason]] — The **`reason`** read-only property returns a JavaScript value that indicates the abort reason.
+- [[API__AbortSignal__throwIfAborted]] — The **`throwIfAborted()`** method throws the signal's abort  if the signal has been aborted; otherwise it does nothing.
+- [[API__AbortSignal__timeout_static]] — The **`AbortSignal.timeout()`** static method returns an  that will automatically abort after a specified time.
+- [[API__Blob]] — The **`Blob`** interface represents a blob, which is a file-like object of immutable, raw data; they can be read as text
+- [[API__BlobEvent]] — The **`BlobEvent`** interface of the [MediaStream Recording API](/en-US/docs/Web/API/MediaStream_Recording_API) represen
+- [[API__BlobEvent__BlobEvent]] — The **`BlobEvent()`** constructor returns a newly created
+- [[API__BlobEvent__data]] — The **`data`** read-only property of the  interface represents a  associated with the event.
+- [[API__BlobEvent__timecode]] — The **`timecode`** read-only property of the  interface indicates the difference between the timestamp of the first chun
+- [[API__Blob__Blob]] — The **`Blob()`** constructor returns a
+- [[API__Blob__arrayBuffer]] — The **`arrayBuffer()`** method of the
+- [[API__Blob__bytes]] — The **`bytes()`** method of the  interface returns a  that resolves with a  containing the contents of the blob as an ar
+- [[API__Blob__size]] — The **`size`** read-only property of the  interface returns
+- [[API__Blob__slice]] — The **`slice()`** method of the  interface
+- [[API__Blob__stream]] — The **`stream()`** method of the  interface returns a  which upon reading returns the data contained within the `Blob`.
+- [[API__Blob__text]] — interface returns a  that resolves with a
+- [[API__Blob__type]] — The **`type`** read-only property of the  interface returns the  of the file.
+- [[API__CanvasCaptureMediaStreamTrack]] — The **`CanvasCaptureMediaStreamTrack`** interface of the  represents the video track contained in a  being generated fro
+- [[API__CanvasCaptureMediaStreamTrack__canvas]] — The **`canvas`** read-only property of the  interface returns the  from which frames are being captured.
+- [[API__CanvasCaptureMediaStreamTrack__requestFrame]] — The **`requestFrame()`** method of the  interface requests that a frame be captured from the canvas and sent to the stre
+- [[API__CanvasGradient]] — The **`CanvasGradient`** interface represents an [opaque object](https://en.wikipedia.org/wiki/Opaque_data_type) describ
+- [[API__CanvasGradient__addColorStop]] — The **`CanvasGradient.addColorStop()`** method adds a new color stop,
+- [[API__CanvasPattern]] — The **`CanvasPattern`** interface represents an [opaque object](https://en.wikipedia.org/wiki/Opaque_data_type) describi
+- [[API__CanvasPattern__setTransform]] — The **`CanvasPattern.setTransform()`** method uses a  object as the pattern's transformation matrix and invokes it on th
+- [[API__CanvasRenderingContext2D]] — The **`CanvasRenderingContext2D`** interface, part of the [Canvas API](/en-US/docs/Web/API/Canvas_API), provides the 2D 
+- [[API__CanvasRenderingContext2D__arc]] — **`CanvasRenderingContext2D.arc()`**
+- [[API__CanvasRenderingContext2D__arcTo]] — The **`CanvasRenderingContext2D.arcTo()`** method of the Canvas 2D API adds a circular arc to the current sub-path, usin
+- [[API__CanvasRenderingContext2D__beginPath]] — **`CanvasRenderingContext2D.beginPath()`**
+- [[API__CanvasRenderingContext2D__bezierCurveTo]] — **`CanvasRenderingContext2D.bezierCurveTo()`**
+- [[API__CanvasRenderingContext2D__canvas]] — The **`CanvasRenderingContext2D.canvas`** property, part of the
+- [[API__CanvasRenderingContext2D__clearRect]] — **`CanvasRenderingContext2D.clearRect()`**
+- [[API__CanvasRenderingContext2D__clip]] — **`CanvasRenderingContext2D.clip()`**
+- [[API__CanvasRenderingContext2D__closePath]] — **`CanvasRenderingContext2D.closePath()`**
+- [[API__CanvasRenderingContext2D__createConicGradient]] — The **`CanvasRenderingContext2D.createConicGradient()`** method of the Canvas 2D API creates a gradient around a point w
+- [[API__CanvasRenderingContext2D__createImageData]] — The **`CanvasRenderingContext2D.createImageData()`** method of
+- [[API__CanvasRenderingContext2D__createLinearGradient]] — **`CanvasRenderingContext2D.createLinearGradient()`**
+- [[API__CanvasRenderingContext2D__createPattern]] — The **`CanvasRenderingContext2D.createPattern()`** method of the Canvas 2D API creates a pattern using the specified ima
+- [[API__CanvasRenderingContext2D__createRadialGradient]] — **`CanvasRenderingContext2D.createRadialGradient()`**
+- [[API__CanvasRenderingContext2D__direction]] — **`CanvasRenderingContext2D.direction`**
+- [[API__CanvasRenderingContext2D__drawFocusIfNeeded]] — **`CanvasRenderingContext2D.drawFocusIfNeeded()`**
+- [[API__CanvasRenderingContext2D__drawImage]] — The **`CanvasRenderingContext2D.drawImage()`** method of the
+- [[API__CanvasRenderingContext2D__ellipse]] — **`CanvasRenderingContext2D.ellipse()`**
+- [[API__CanvasRenderingContext2D__fill]] — **`CanvasRenderingContext2D.fill()`**
+- [[API__CanvasRenderingContext2D__fillRect]] — **`CanvasRenderingContext2D.fillRect()`**
+- [[API__CanvasRenderingContext2D__fillStyle]] — **`CanvasRenderingContext2D.fillStyle`**
+- [[API__CanvasRenderingContext2D__fillText]] — **`fillText()`**, part of the Canvas 2D API, draws a text string
+- [[API__CanvasRenderingContext2D__filter]] — **`CanvasRenderingContext2D.filter`**
+- [[API__CanvasRenderingContext2D__font]] — The **`CanvasRenderingContext2D.font`** property of the Canvas 2D API specifies the current text style to use when drawi
+- [[API__CanvasRenderingContext2D__fontKerning]] — The **`CanvasRenderingContext2D.fontKerning`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) specifies ho
+- [[API__CanvasRenderingContext2D__fontStretch]] — The **`CanvasRenderingContext2D.fontStretch`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) specifies ho
+- [[API__CanvasRenderingContext2D__fontVariantCaps]] — The **`CanvasRenderingContext2D.fontVariantCaps`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) specifie
+- [[API__CanvasRenderingContext2D__getContextAttributes]] — The **`CanvasRenderingContext2D.getContextAttributes()`** method returns an object that contains attributes used by the 
+- [[API__CanvasRenderingContext2D__getImageData]] — **`getImageData()`** of the Canvas 2D API returns an
+- [[API__CanvasRenderingContext2D__getLineDash]] — The **`getLineDash()`** method of the Canvas 2D API's
+- [[API__CanvasRenderingContext2D__getTransform]] — The **`CanvasRenderingContext2D.getTransform()`** method of the Canvas 2D API retrieves the current transformation matri
+- [[API__CanvasRenderingContext2D__globalAlpha]] — **`CanvasRenderingContext2D.globalAlpha`**
+- [[API__CanvasRenderingContext2D__globalCompositeOperation]] — **`CanvasRenderingContext2D.globalCompositeOperation`**
+- [[API__CanvasRenderingContext2D__imageSmoothingEnabled]] — The **`imageSmoothingEnabled`** property of the
+- [[API__CanvasRenderingContext2D__imageSmoothingQuality]] — The **`imageSmoothingQuality`** property of the
+- [[API__CanvasRenderingContext2D__isContextLost]] — The **`CanvasRenderingContext2D.isContextLost()`** method of the Canvas 2D API returns `true` if the rendering context i
+- [[API__CanvasRenderingContext2D__isPointInPath]] — **`CanvasRenderingContext2D.isPointInPath()`**
+- [[API__CanvasRenderingContext2D__isPointInStroke]] — **`CanvasRenderingContext2D.isPointInStroke()`**
+- [[API__CanvasRenderingContext2D__lang]] — The **`CanvasRenderingContext2D.lang`** property of the Canvas 2D API gets or sets the language of the canvas drawing co
+- [[API__CanvasRenderingContext2D__letterSpacing]] — The **`CanvasRenderingContext2D.letterSpacing`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) specifies 
+- [[API__CanvasRenderingContext2D__lineCap]] — **`CanvasRenderingContext2D.lineCap`**
+- [[API__CanvasRenderingContext2D__lineDashOffset]] — **`CanvasRenderingContext2D.lineDashOffset`**
+- [[API__CanvasRenderingContext2D__lineJoin]] — **`CanvasRenderingContext2D.lineJoin`**
+- [[API__CanvasRenderingContext2D__lineTo]] — **`lineTo()`**, part of the Canvas 2D API, adds a straight line
+- [[API__CanvasRenderingContext2D__lineWidth]] — **`CanvasRenderingContext2D.lineWidth`**
+- [[API__CanvasRenderingContext2D__measureText]] — `CanvasRenderingContext2D.measureText()`
+- [[API__CanvasRenderingContext2D__miterLimit]] — The **`CanvasRenderingContext2D.miterLimit`** property of the
+- [[API__CanvasRenderingContext2D__moveTo]] — **`CanvasRenderingContext2D.moveTo()`**
+- [[API__CanvasRenderingContext2D__putImageData]] — The **`CanvasRenderingContext2D.putImageData()`**
+- [[API__CanvasRenderingContext2D__quadraticCurveTo]] — **`CanvasRenderingContext2D.quadraticCurveTo()`**
+- [[API__CanvasRenderingContext2D__rect]] — **`CanvasRenderingContext2D.rect()`**
+- [[API__CanvasRenderingContext2D__reset]] — The **`CanvasRenderingContext2D.reset()`** method of the Canvas 2D API resets the rendering context to its default state
+- [[API__CanvasRenderingContext2D__resetTransform]] — **`CanvasRenderingContext2D.resetTransform()`**
+- [[API__CanvasRenderingContext2D__restore]] — **`CanvasRenderingContext2D.restore()`**
+- [[API__CanvasRenderingContext2D__rotate]] — **`CanvasRenderingContext2D.rotate()`**
+- [[API__CanvasRenderingContext2D__roundRect]] — The **`CanvasRenderingContext2D.roundRect()`** method of the Canvas 2D API adds a rounded rectangle to the current path.
+- [[API__CanvasRenderingContext2D__save]] — **`CanvasRenderingContext2D.save()`**
+- [[API__CanvasRenderingContext2D__scale]] — **`CanvasRenderingContext2D.scale()`**
+- [[API__CanvasRenderingContext2D__setLineDash]] — The **`setLineDash()`** method of the Canvas 2D API's
+- [[API__CanvasRenderingContext2D__setTransform]] — The **`CanvasRenderingContext2D.setTransform()`** method of the Canvas 2D API resets (overrides) the current transformat
+- [[API__CanvasRenderingContext2D__shadowBlur]] — **`CanvasRenderingContext2D.shadowBlur`**
+- [[API__CanvasRenderingContext2D__shadowColor]] — **`CanvasRenderingContext2D.shadowColor`**
+- [[API__CanvasRenderingContext2D__shadowOffsetX]] — **`CanvasRenderingContext2D.shadowOffsetX`**
+- [[API__CanvasRenderingContext2D__shadowOffsetY]] — **`CanvasRenderingContext2D.shadowOffsetY`**
+- [[API__CanvasRenderingContext2D__stroke]] — **`CanvasRenderingContext2D.stroke()`**
+- [[API__CanvasRenderingContext2D__strokeRect]] — **`CanvasRenderingContext2D.strokeRect()`**
+- [[API__CanvasRenderingContext2D__strokeStyle]] — The **`CanvasRenderingContext2D.strokeStyle`** property of the
+- [[API__CanvasRenderingContext2D__strokeText]] — **`strokeText()`**, part of the Canvas 2D API, strokes — that
+- [[API__CanvasRenderingContext2D__textAlign]] — **`CanvasRenderingContext2D.textAlign`**
+- [[API__CanvasRenderingContext2D__textBaseline]] — **`CanvasRenderingContext2D.textBaseline`**
+- [[API__CanvasRenderingContext2D__textRendering]] — The **`CanvasRenderingContext2D.textRendering`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) provides i
+- [[API__CanvasRenderingContext2D__transform]] — **`CanvasRenderingContext2D.transform()`**
+- [[API__CanvasRenderingContext2D__translate]] — **`CanvasRenderingContext2D.translate()`**
+- [[API__CanvasRenderingContext2D__wordSpacing]] — The **`CanvasRenderingContext2D.wordSpacing`** property of the [Canvas API](/en-US/docs/Web/API/Canvas_API) specifies th
+- [[API__Canvas_API]] — The **Canvas API** provides a means for drawing graphics via [JavaScript](/en-US/docs/Web/JavaScript) and the [HTML](/en
+- [[API__Canvas_API__Manipulating_video_using_canvas]] — By combining the capabilities of the [`video`](/en-US/docs/Web/HTML/Reference/Elements/video) element with a [`canvas`](
+- [[API__Canvas_API__Tutorial]] — This tutorial describes how to use the [**``**](/en-US/docs/Web/HTML/Reference/Elements/canvas) element to draw 2D graph
+- [[API__Canvas_API__Tutorial__Advanced_animations]] — In the last chapter we made some [basic animations](/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations) and got to
+- [[API__Canvas_API__Tutorial__Applying_styles_and_colors]] — In the chapter about [drawing shapes](/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes), we used only the default 
+- [[API__Canvas_API__Tutorial__Basic_animations]] — Since we're using JavaScript to control  elements, it's also very easy to make (interactive) animations. In this chapter
+- [[API__Canvas_API__Tutorial__Basic_usage]] — Let's start this tutorial by looking at the   element itself. At the end of this page, you will know how to set up a can
+- [[API__Canvas_API__Tutorial__Compositing]] — In all of our [previous examples](/en-US/docs/Web/API/Canvas_API/Tutorial/Transformations), shapes were always drawn one
+- [[API__Canvas_API__Tutorial__Drawing_shapes]] — Now that we have set up our [canvas environment](/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_usage), we can get into t
+- [[API__Canvas_API__Tutorial__Drawing_text]] — After having seen how to [apply styles and colors](/en-US/docs/Web/API/Canvas_API/Tutorial/Applying_styles_and_colors) i
+- [[API__Canvas_API__Tutorial__Finale]] — Congratulations! You finished the [Canvas tutorial](/en-US/docs/Web/API/Canvas_API/Tutorial)! This knowledge will help y
+- [[API__Canvas_API__Tutorial__Optimizing_canvas]] — The  element is one of the most widely used tools for rendering 2D graphics on the web. However, when websites and apps 
+- [[API__Canvas_API__Tutorial__Pixel_manipulation_with_canvas]] — Until now we haven't looked at the actual pixels of our canvas. With the `ImageData` object you can directly read and wr
+- [[API__Canvas_API__Tutorial__Transformations]] — Earlier in this tutorial we've learned about the [canvas grid](/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes) a
+- [[API__Canvas_API__Tutorial__Using_images]] — Until now we have created our own [shapes](/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes) and [applied styles](
+- [[API__Clipboard]] — The **`Clipboard`** interface of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) provides read and write access t
+- [[API__ClipboardChangeEvent]] — The **`ClipboardChangeEvent`** interface of the  represents events fired whenever the contents of the system clipboard a
+- [[API__ClipboardChangeEvent__ClipboardChangeEvent]] — The **`ClipboardChangeEvent()`** constructor creates a new  object instance when a `clipboardchange` event occurs. The `
+- [[API__ClipboardChangeEvent__changeId]] — The **`changeId`** read-only property of the  interface returns an integer representing a unique identifier for this spe
+- [[API__ClipboardChangeEvent__types]] — The **`types`** read-only property of the  interface returns an array of strings representing the mandatory  available o
+- [[API__ClipboardEvent]] — The **`ClipboardEvent`** interface of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) represents events providing
+- [[API__ClipboardEvent__ClipboardEvent]] — The **`ClipboardEvent()`** constructor returns a new , representing an event providing information related to modificati
+- [[API__ClipboardEvent__clipboardData]] — The **`clipboardData`** property of the  interface holds a  object, which can be used to:
+- [[API__ClipboardItem]] — The **`ClipboardItem`** interface of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) represents a single item for
+- [[API__ClipboardItem__ClipboardItem]] — The **`ClipboardItem()`** constructor creates a new  object, which represents data to be stored or retrieved via the [Cl
+- [[API__ClipboardItem__getType]] — The **`getType()`** method of the  interface returns a  that resolves with a  of the requested  or an error if the MIME 
+- [[API__ClipboardItem__presentationStyle]] — The read-only **`presentationStyle`** property of the  interface returns a string indicating how an item should be prese
+- [[API__ClipboardItem__supports_static]] — The **`supports()`** static method of the  interface returns `true` if the given  is supported by the clipboard, and `fa
+- [[API__ClipboardItem__types]] — The read-only **`types`** property of the  interface returns an  of  available within the .
+- [[API__Clipboard_API]] — The **Clipboard API** provides the ability to respond to clipboard commands (cut, copy, and paste), as well as to asynch
+- [[API__Clipboard__clipboardchange_event]] — The **`clipboardchange`** event of the  interface is fired when the system clipboard contents are changed in any way, fo
+- [[API__Clipboard__read]] — The **`read()`** method of the  interface requests a copy of the clipboard's contents, fulfilling the returned  with the
+- [[API__Clipboard__readText]] — The **`readText()`** method of the  interface returns a  which fulfills with a copy of the textual contents of the syste
+- [[API__Clipboard__write]] — The **`write()`** method of the  interface writes arbitrary  data such as images and text to the clipboard, fulfilling t
+- [[API__Clipboard__writeText]] — The **`writeText()`** method of the  interface writes the specified text to the system clipboard, returning a  that is r
+- [[API__CustomElementRegistry]] — The **`CustomElementRegistry`** interface provides methods for registering custom elements and querying registered eleme
+- [[API__CustomElementRegistry__CustomElementRegistry]] — The **`CustomElementRegistry()`** constructor creates a new  object for scoped usage.
+- [[API__CustomElementRegistry__define]] — The **`define()`** method of the  interface adds a definition for a custom element to the custom element registry, mappi
+- [[API__CustomElementRegistry__get]] — interface returns the constructor for a
+- [[API__CustomElementRegistry__getName]] — The **`getName()`** method of the
+- [[API__CustomElementRegistry__initialize]] — The **`initialize()`** method of the  interface associates this registry with a DOM subtree, setting the  of each inclus
+- [[API__CustomElementRegistry__upgrade]] — The **`upgrade()`** method of the
+- [[API__CustomElementRegistry__whenDefined]] — The **`whenDefined()`** method of the  interface returns a  that resolves when the named element is defined.
+- [[API__CustomEvent]] — The **`CustomEvent`** interface can be used to attach custom data to an event generated by an application.
+- [[API__CustomEvent__CustomEvent]] — The **`CustomEvent()`** constructor creates a new  object.
+- [[API__CustomEvent__detail]] — The read-only **`detail`** property of the  interface returns any data passed when initializing the event.
+- [[API__CustomEvent__initCustomEvent]] — The **`CustomEvent.initCustomEvent()`** method initializes a  object.
+- [[API__DOMParser]] — The **`DOMParser`** interface provides the ability to parse  or  source code from a string into a DOM .
+- [[API__DOMParser__DOMParser]] — The **`DOMParser()`** constructor creates a new [`DOMParser`](/en-US/docs/Web/API/DOMParser) object. This object can be 
+- [[API__DOMParser__parseFromString]] — The **`parseFromString()`** method of the  interface parses an input containing either HTML or XML, returning a  with th
+- [[API__Document]] — The **`Document`** interface represents any web page loaded in the browser and serves as an entry point into the web pag
+- [[API__DocumentFragment]] — The **`DocumentFragment`** interface represents a minimal document object that has no parent.
+- [[API__DocumentFragment__DocumentFragment]] — The **`DocumentFragment()`** constructor returns a new, empty
+- [[API__DocumentFragment__append]] — The **`DocumentFragment.append()`** method
+- [[API__DocumentFragment__childElementCount]] — The **`DocumentFragment.childElementCount`** read-only property
+- [[API__DocumentFragment__children]] — The read-only **`children`** property returns a live
+- [[API__DocumentFragment__firstElementChild]] — The **`DocumentFragment.firstElementChild`** read-only property
+- [[API__DocumentFragment__getElementById]] — The **`getElementById()`** method of the  returns an  object representing the element whose  property matches the specif
+- [[API__DocumentFragment__lastElementChild]] — The **`DocumentFragment.lastElementChild`** read-only property
+- [[API__DocumentFragment__moveBefore]] — The **`moveBefore()`** method of the  interface moves a given  inside the invoking `DocumentFragment` as a direct child,
+- [[API__DocumentFragment__prepend]] — The **`DocumentFragment.prepend()`** method
+- [[API__DocumentFragment__querySelector]] — The **`DocumentFragment.querySelector()`** method returns the
+- [[API__DocumentFragment__querySelectorAll]] — The **`DocumentFragment.querySelectorAll()`** method returns a
+- [[API__DocumentFragment__replaceChildren]] — The **`DocumentFragment.replaceChildren()`** method replaces the
+- [[API__DocumentPictureInPicture]] — The **`DocumentPictureInPicture`** interface of the  is the entry point for creating and handling document picture-in-pi
+- [[API__DocumentPictureInPictureEvent]] — The **`DocumentPictureInPictureEvent`** interface of the  is the event object for the  event, which fires when the Pictu
+- [[API__DocumentPictureInPictureEvent__DocumentPictureInPictureEvent]] — The **`DocumentPictureInPictureEvent()`** constructor creates a new
+- [[API__DocumentPictureInPictureEvent__window]] — The **`window`** read-only property of the
+- [[API__DocumentPictureInPicture__enter_event]] — The **`enter`** event of the  interface is fired when the Picture-in-Picture window is successfully opened.
+- [[API__DocumentPictureInPicture__requestWindow]] — The **`requestWindow()`** method of the
+- [[API__DocumentPictureInPicture__window]] — The **`window`** read-only property of the
+- [[API__DocumentTimeline]] — The **`DocumentTimeline`** interface of the [Web Animations API](/en-US/docs/Web/API/Web_Animations_API) represents anim
+- [[API__DocumentTimeline__DocumentTimeline]] — The **`DocumentTimeline()`** constructor of the [Web Animations API](/en-US/docs/Web/API/Web_Animations_API) creates a n
+- [[API__DocumentType]] — The **`DocumentType`** interface represents a  containing a doctype.
+- [[API__DocumentType__after]] — The **`DocumentType.after()`** method inserts a set of
+- [[API__DocumentType__before]] — The **`DocumentType.before()`** method inserts a set of
+- [[API__DocumentType__name]] — The read-only **`name`** property of the  returns the type of the document.
+- [[API__DocumentType__publicId]] — The read-only **`publicId`** property of the  returns a formal identifier of the document.
+- [[API__DocumentType__remove]] — The **`DocumentType.remove()`** method removes a document's `doctype`.
+- [[API__DocumentType__replaceWith]] — The **`DocumentType.replaceWith()`** method replaces the document type with a set of given nodes.
+- [[API__DocumentType__systemId]] — The read-only **`systemId`** property of the  returns the URL of the associated DTD.
+- [[API__Document_Object_Model]] — The **Document Object Model** (**DOM**) connects web pages to scripts or programming languages by representing the struc
+- [[API__Document_Object_Model__Anatomy_of_the_DOM]] — The DOM represents an XML or HTML document as a tree. This page introduces the basic structure of the DOM tree and the v
+- [[API__Document_Object_Model__Building_and_updating_the_DOM_tree]] — This article is an overview of some powerful, fundamental DOM level 1 methods and how to use them from JavaScript. You w
+- [[API__Document_Object_Model__Events]] — [Events](/en-US/docs/Learn_web_development/Core/Scripting/Events) are fired to notify code of \
+- [[API__Document_Object_Model__Reflected_attributes]] — An  extends an , ,  or other , changing its behavior or providing metadata.
+- [[API__Document_Object_Model__Selection_and_traversal_on_the_DOM_tree]] — The Selectors API provides methods that make it quick and easy to retrieve  nodes from the DOM by matching against a set
+- [[API__Document_Picture-in-Picture_API]] — The **Document Picture-in-Picture API** makes it possible to open an always-on-top window that can be populated with arb
+- [[API__Document_Picture-in-Picture_API__Using]] — This guide provides a walkthrough of typical usage of the .
+- [[API__Document__DOMContentLoaded_event]] — The **`DOMContentLoaded`** event fires when the HTML document has been completely parsed, and all deferred scripts ([``]
+- [[API__Document__Document]] — The **`Document`** constructor creates a new
+- [[API__Document__URL]] — The **`URL`** read-only property of the
+- [[API__Document__activeElement]] — The **`activeElement`** read-only property of the  interface returns the  within the DOM that is receiving keyboard even
+- [[API__Document__activeViewTransition]] — The **`activeViewTransition`** read-only property of the  interface returns a  instance representing the [view transitio
+- [[API__Document__adoptNode]] — **`Document.adoptNode()`** transfers a  from another  into the method's document.
+- [[API__Document__adoptedStyleSheets]] — The **`adoptedStyleSheets`** property of the  interface is used for setting an array of constructed stylesheets to be us
+- [[API__Document__afterscriptexecute_event]] — The `afterscriptexecute` event fires when a static  element finishes executing its script. It does not fire if the eleme
+- [[API__Document__alinkColor]] — Returns or sets the color of an active link in the document body. A link is active
+- [[API__Document__all]] — The  interface's read-only **`all`** property returns an  rooted at the document node.
+- [[API__Document__anchors]] — The **`anchors`** read-only property of the
+- [[API__Document__append]] — The **`Document.append()`** method
+- [[API__Document__applets]] — The **`applets`** property of the  returns an empty . This property is kept only for compatibility reasons; in older ver
+- [[API__Document__ariaNotify]] — The **`ariaNotify()`** method of the  interface queues a string of text to be announced by a .
+- [[API__Document__beforescriptexecute_event]] — The `beforescriptexecute` event fires when a static  is about to start executing. It does not fire if the element is add
+- [[API__Document__bgColor]] — The deprecated `bgColor` property gets or sets the background color of the
+- [[API__Document__body]] — The **`Document.body`** property represents the
+- [[API__Document__browsingTopics]] — The `browsingTopics()` method of the  interface returns a promise that fulfills with an array of objects representing th
+- [[API__Document__caretPositionFromPoint]] — The **`caretPositionFromPoint()`** method of the  interface returns a  object, containing the DOM node, along with the c
+- [[API__Document__caretRangeFromPoint]] — The **`caretRangeFromPoint()`** method of the  interface returns a  object for the document fragment under the specified
+- [[API__Document__characterSet]] — The **`Document.characterSet`**
+- [[API__Document__childElementCount]] — The **`Document.childElementCount`** read-only property
+- [[API__Document__children]] — The read-only **`children`** property returns a live
+- [[API__Document__clear]] — The **`Document.clear()`** method does nothing, but doesn't raise any error.
+- [[API__Document__close]] — The **`Document.close()`** method finishes writing to a
+- [[API__Document__compatMode]] — The **`Document.compatMode`** read-only property indicates
+- [[API__Document__contentType]] — The **`Document.contentType`** read-only property returns the
+- [[API__Document__cookie]] — The  property `cookie` lets you read and write [cookies](/en-US/docs/Web/HTTP/Guides/Cookies) associated with the docume
+- [[API__Document__createAttribute]] — The **`createAttribute()`** method of the  interface creates a new attribute node.
+- [[API__Document__createAttributeNS]] — The **`createAttributeNS()`** method of the  interface creates a new attribute node with the specified namespace URI and
+- [[API__Document__createCDATASection]] — **`createCDATASection()`** creates a new CDATA section node,
+- [[API__Document__createComment]] — **`createComment()`** creates a new comment node, and returns
+- [[API__Document__createDocumentFragment]] — Creates a new empty  into which
+- [[API__Document__createElement]] — The **`createElement()`** method of the  interface creates a new  that has the specified `localName`.
+- [[API__Document__createElementNS]] — The **`createElementNS()`** method of the  interface creates a new element with the specified namespace URI and qualifie
+- [[API__Document__createEvent]] — Creates an [event](/en-US/docs/Web/API/Event) of the type specified. The
+- [[API__Document__createExpression]] — This method compiles an  which can then be used for (repeated) evaluations.
+- [[API__Document__createNSResolver]] — The **`createNSResolver()`** method of the  interface used to create a custom `XPathNSResolver` object. It now returns t
+- [[API__Document__createNodeIterator]] — The **`Document.createNodeIterator()`** method returns a new [`NodeIterator`](/en-US/docs/Web/API/NodeIterator) object.
+- [[API__Document__createProcessingInstruction]] — `createProcessingInstruction()` generates a new [processing instruction](/en-US/docs/Web/API/ProcessingInstruction) node
+- [[API__Document__createRange]] — The **`Document.createRange()`** method returns a new
+- [[API__Document__createTextNode]] — Creates a new  node. This method can be used to escape HTML
+- [[API__Document__createTouch]] — The **`Document.createTouch()`** method creates and returns a new  object.
+- [[API__Document__createTouchList]] — The **`Document.createTouchList()`** method creates and returns a new  object.
+- [[API__Document__createTreeWalker]] — The **`Document.createTreeWalker()`** creator method returns a newly created  object.
+- [[API__Document__currentScript]] — The **`Document.currentScript`** property returns the  element whose script is currently being processed and [isn't a Ja
+- [[API__Document__customElementRegistry]] — The **`customElementRegistry`** read-only property of the  interface returns the  object associated with this document, 
+- [[API__Document__defaultView]] — In browsers, **`document.defaultView`** returns the
+- [[API__Document__designMode]] — **`document.designMode`** controls whether the entire document
+- [[API__Document__dir]] — The **`Document.dir`** property is a string
+- [[API__Document__doctype]] — The **`doctype`** read-only property of the  interface is a  object representing the  associated with the current docume
+- [[API__Document__documentElement]] — The **`documentElement`** read-only property of the  interface returns the
+- [[API__Document__documentURI]] — The **`documentURI`** read-only property of the
+- [[API__Document__domain]] — The **`domain`** property of the
+- [[API__Document__elementFromPoint]] — method, available on the  object, returns the topmost  at the specified coordinates
+- [[API__Document__elementsFromPoint]] — The **`elementsFromPoint()`** method
+- [[API__Document__embeds]] — The **`embeds`** read-only property of the
+- [[API__Document__enableStyleSheetsForSet]] — Enables the style sheets matching the specified name in the current style sheet set,
+- [[API__Document__evaluate]] — The **`evaluate()`** method of the  interface selects elements based on the [XPath](/en-US/docs/Web/XML/XPath)
+- [[API__Document__execCommand]] — The **`execCommand`** method implements multiple different commands. Some of them provide access to the clipboard, while
+- [[API__Document__exitFullscreen]] — **`exitFullscreen()`** requests that the element on this
+- [[API__Document__exitPictureInPicture]] — The **`exitPictureInPicture()`** method of the  interface
+- [[API__Document__exitPointerLock]] — The **`exitPointerLock()`** method of the  interface asynchronously releases a pointer lock previously requested through
+- [[API__Document__featurePolicy]] — The **`featurePolicy`** read-only property of the  interface returns the  interface which provides a simple API for insp
+- [[API__Document__fgColor]] — **`fgColor`** gets/sets the foreground color, or text color, of
+- [[API__Document__firstElementChild]] — The **`Document.firstElementChild`** read-only property
+- [[API__Document__fonts]] — The **`fonts`** property of the  interface returns the  interface of the document.
+- [[API__Document__forms]] — The **`forms`** read-only property of the  interface returns an  listing all the  elements contained in the document.
+- [[API__Document__fragmentDirective]] — The **`fragmentDirective`** read-only property of the  interface returns the  for the current document.
+- [[API__Document__fullscreen]] — The obsolete  interface's **`fullscreen`** read-only property reports whether or not the document is currently displayin
+- [[API__Document__fullscreenElement]] — **`Document.fullscreenElement`** read-only
+- [[API__Document__fullscreenEnabled]] — The read-only **`fullscreenEnabled`**
+- [[API__Document__fullscreenchange_event]] — The **`fullscreenchange`** event is fired immediately after the browser switches into or out of fullscreen mode.
+- [[API__Document__fullscreenerror_event]] — The **`fullscreenerror`** event is fired when the browser cannot switch to fullscreen mode.
+- [[API__Document__getAnimations]] — The `getAnimations()` method of the  interface
+- [[API__Document__getElementById]] — The **`getElementById()`** method of the  interface returns an  object representing the element whose  property matches 
+- [[API__Document__getElementsByClassName]] — The **`getElementsByClassName`** method of
+- [[API__Document__getElementsByName]] — The **`getElementsByName()`** method
+- [[API__Document__getElementsByTagName]] — The **`getElementsByTagName`** method of
+- [[API__Document__getElementsByTagNameNS]] — Returns a list of elements with the given tag name belonging to the given namespace.
+- [[API__Document__getSelection]] — The **`getSelection()`** method of the  interface returns the  object associated with this document, representing the ra
+- [[API__Document__hasFocus]] — The **`hasFocus()`** method of the  interface returns a boolean value indicating whether the document or any element ins
+- [[API__Document__hasPrivateToken]] — The **`hasPrivateToken()`** method of the  interface returns a promise that fulfills with a boolean indicating whether t
+- [[API__Document__hasRedemptionRecord]] — The **`hasRedemptionRecord()`** method of the  interface returns a promise that fulfills with a boolean indicating wheth
+- [[API__Document__hasStorageAccess]] — The **`hasStorageAccess()`** method of the  interface returns a  that resolves with a boolean value indicating whether t
+- [[API__Document__hasUnpartitionedCookieAccess]] — The **`hasUnpartitionedCookieAccess()`** method of the  interface returns a  that resolves with a boolean value indicati
+- [[API__Document__head]] — The **`head`** read-only property of
+- [[API__Document__hidden]] — The **`Document.hidden`** read-only property returns a Boolean
+- [[API__Document__images]] — The **`images`** read-only property of the  interface returns a [collection](/en-US/docs/Web/API/HTMLCollection) of the 
+- [[API__Document__implementation]] — The **`Document.implementation`** property returns a
+- [[API__Document__importNode]] — The **`importNode()`** method of the  interface creates a copy of a  or  from another document, to be inserted into the 
+- [[API__Document__lastElementChild]] — The **`Document.lastElementChild`** read-only property
+- [[API__Document__lastModified]] — The **`lastModified`** property of the
+- [[API__Document__lastStyleSheetSet]] — The **`Document.lastStyleSheetSet`** property returns the last enabled style sheet set. This property's
+- [[API__Document__linkColor]] — The **`Document.linkColor`** property gets/sets the color of
+- [[API__Document__links]] — The **`links`** read-only property of the  interface returns a collection of all  elements and  elements in a document w
+- [[API__Document__location]] — The read-only **`location`** property of the  interface returns a  object, which contains information about the URL of t
+- [[API__Document__moveBefore]] — The **`moveBefore()`** method of the  interface moves a given  inside the `Document` DOM node as a direct child, before 
+- [[API__Document__mozSetImageElement]] — The **`Document.mozSetImageElement()`** method changes the
+- [[API__Document__open]] — The **`Document.open()`** method opens a document for
+- [[API__Document__parseHTMLUnsafe_static]] — The **`parseHTMLUnsafe()`** static method of the  object is used to parse HTML input, optionally filtering unwanted HTML
+- [[API__Document__parseHTML_static]] — The **`parseHTML()`** static method of the  object provides an XSS-safe method to parse and sanitize a string of HTML in
+- [[API__Document__pictureInPictureElement]] — The read-only **`pictureInPictureElement`** property of the
+- [[API__Document__pictureInPictureEnabled]] — **`pictureInPictureEnabled`** property of the
+- [[API__Document__plugins]] — The **`plugins`** read-only property of the
+- [[API__Document__pointerLockElement]] — The **`pointerLockElement`** read-only property of the  interface provides the element set as the target for mouse event
+- [[API__Document__pointerlockchange_event]] — The **`pointerlockchange`** event is fired when the pointer is locked/unlocked.
+- [[API__Document__pointerlockerror_event]] — The **`pointerlockerror`** event is fired when locking the pointer failed (for technical reasons or because the permissi
+- [[API__Document__preferredStyleSheetSet]] — The **`preferredStyleSheetSet`** property returns the preferred style sheet set as set by the page
+- [[API__Document__prepend]] — The **`Document.prepend()`** method
+- [[API__Document__prerendering]] — The **`prerendering`** read-only property of the  interface returns `true` if the document is currently in the process o
+- [[API__Document__prerenderingchange_event]] — The **`prerenderingchange`** event is fired on a prerendered document when it is activated (i.e., the user views the pag
+- [[API__Document__queryCommandEnabled]] — The **`Document.queryCommandEnabled()`** method reports whether
+- [[API__Document__queryCommandState]] — The **`queryCommandState()`** method will tell you if the current selection has a certain  command applied.
+- [[API__Document__queryCommandSupported]] — The **`Document.queryCommandSupported()`** method reports
+- [[API__Document__querySelector]] — The  method **`querySelector()`**
+- [[API__Document__querySelectorAll]] — The  method **`querySelectorAll()`**
+- [[API__Document__readyState]] — The **`Document.readyState`** property describes the loading state of the .
+- [[API__Document__readystatechange_event]] — The **`readystatechange`** event is fired when the  attribute of a document has changed.
+- [[API__Document__referrer]] — The **`Document.referrer`** property returns the [URI](https://www.w3.org/Addressing/#background) of the page that linke
+- [[API__Document__releaseCapture]] — The **`releaseCapture()`** method releases mouse capture if
+- [[API__Document__replaceChildren]] — The **`Document.replaceChildren()`** method replaces the
+- [[API__Document__requestStorageAccess]] — The **`requestStorageAccess()`** method of the  interface allows content loaded in a third-party context (i.e., embedded
+- [[API__Document__requestStorageAccessFor]] — The **`requestStorageAccessFor()`** method of the  interface allows top-level sites to request third-party cookie access
+- [[API__Document__rootElement]] — **`Document.rootElement`** returns the
+- [[API__Document__scripts]] — The **`scripts`** property of the
+- [[API__Document__scroll_event]] — The **`scroll`** event fires when the document view has been scrolled.
+- [[API__Document__scrollend_event]] — The **`scrollend`** event fires when the document view has completed scrolling.
+- [[API__Document__scrollingElement]] — The **`scrollingElement`** read-only property of the
+- [[API__Document__scrollsnapchange_event]] — The **`scrollsnapchange`** event of the  interface is fired on the document [scroll container](/en-US/docs/Glossary/Scro
+- [[API__Document__scrollsnapchanging_event]] — The **`scrollsnapchanging`** event of the  interface is fired on the [scroll container](/en-US/docs/Glossary/Scroll_cont
+- [[API__Document__securitypolicyviolation_event]] — The **`securitypolicyviolation`** event is fired when a [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) is vi
+- [[API__Document__selectedStyleSheetSet]] — The **`selectedStyleSheetSet`** property indicates the name of the style sheet set that's currently in use.
+- [[API__Document__selectionchange_event]] — The **`selectionchange`** event of the [Selection API](/en-US/docs/Web/API/Selection) is fired when the current  of a  i
+- [[API__Document__startViewTransition]] — The **`startViewTransition()`** method of the  interface starts a new same-document (SPA) [view transition](/en-US/docs/
+- [[API__Document__styleSheetSets]] — The **`styleSheetSets`** read-only property returns a live list of all of the currently-available style sheet sets.
+- [[API__Document__styleSheets]] — The **`styleSheets`** read-only property of the  interface returns a  of  objects, for stylesheets explicitly linked int
+- [[API__Document__timeline]] — The `timeline` readonly property of the  interface represents the default timeline of the current document. This timelin
+- [[API__Document__title]] — The **`document.title`** property gets or sets the current title of the document.
+- [[API__Document__visibilityState]] — The **`Document.visibilityState`**
+- [[API__Document__visibilitychange_event]] — The `visibilitychange` event is fired at the document when its visibility status changes — for example, when the user sw
+- [[API__Document__vlinkColor]] — The **`Document.vlinkColor`** property gets/sets the color of
+- [[API__Document__write]] — The **`write()`** method of the  interface writes text in one or more  or string parameters to a document stream opened 
+- [[API__Document__writeln]] — The **`writeln()`** method of the  interface writes text in one or more  or string parameters to a document stream opene
+- [[API__Document__xmlEncoding]] — Returns the encoding as determined by the XML declaration. Should be `null` if unspecified or unknown.
+- [[API__Document__xmlVersion]] — Returns the version number as specified in the XML declaration (e.g., ``) or \
+- [[API__DragEvent]] — The **`DragEvent`** interface is a [DOM event](/en-US/docs/Web/API/Event) that represents a drag and drop interaction. T
+- [[API__DragEvent__DragEvent]] — This constructor is used to create a synthetic  object.
+- [[API__DragEvent__dataTransfer]] — The **`DragEvent.dataTransfer`** read-only property holds the drag
+- [[API__Element]] — **`Element`** is the most general base class from which all element objects (i.e., objects that represent elements) in a
+- [[API__ElementInternals]] — The **`ElementInternals`** interface of the [Document Object Model](/en-US/docs/Web/API/Document_Object_Model) gives web
+- [[API__ElementInternals__ariaActiveDescendantElement]] — The **`ariaActiveDescendantElement`** property of the  interface represents the current active element when focus is on 
+- [[API__ElementInternals__ariaAtomic]] — The **`ariaAtomic`** property of the  interface reflects the value of the [`aria-atomic`](/en-US/docs/Web/Accessibility/
+- [[API__ElementInternals__ariaAutoComplete]] — The **`ariaAutoComplete`** property of the  interface reflects the value of the [`aria-autocomplete`](/en-US/docs/Web/Ac
+- [[API__ElementInternals__ariaBrailleLabel]] — The **`ariaBrailleLabel`** property of the  interface reflects the value of the [`aria-braillelabel`](/en-US/docs/Web/Ac
+- [[API__ElementInternals__ariaBrailleRoleDescription]] — The **`ariaBrailleRoleDescription`** property of the  interface reflects the value of the [`aria-brailleroledescription`
+- [[API__ElementInternals__ariaBusy]] — The **`ariaBusy`** property of the  interface reflects the value of the [`aria-busy`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__ElementInternals__ariaChecked]] — The **`ariaChecked`** property of the  interface reflects the value of the [`aria-checked`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaColCount]] — The **`ariaColCount`** property of the  interface reflects the value of the [`aria-colcount`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaColIndex]] — The **`ariaColIndex`** property of the  interface reflects the value of the [`aria-colindex`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaColIndexText]] — The **`ariaColIndexText`** property of the  interface reflects the value of the [`aria-colindextext`](/en-US/docs/Web/Ac
+- [[API__ElementInternals__ariaColSpan]] — The **`ariaColSpan`** property of the  interface reflects the value of the [`aria-colspan`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaControlsElements]] — The **`ariaControlsElements`** property of the  interface is an array containing the element (or elements) that are cont
+- [[API__ElementInternals__ariaCurrent]] — The **`ariaCurrent`** property of the  interface reflects the value of the [`aria-current`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaDescribedByElements]] — The **`ariaDescribedByElements`** property of the  interface is an array containing the element (or elements) that provi
+- [[API__ElementInternals__ariaDescription]] — The **`ariaDescription`** property of the  interface reflects the value of the [`aria-description`](/en-US/docs/Web/Acce
+- [[API__ElementInternals__ariaDetailsElements]] — The **`ariaDetailsElements`** property of the  interface is an array containing the element (or elements) that provide a
+- [[API__ElementInternals__ariaDisabled]] — The **`ariaDisabled`** property of the  interface reflects the value of the [`aria-disabled`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaErrorMessageElements]] — The **`ariaErrorMessageElements`** property of the  interface is an array containing the element (or elements) that prov
+- [[API__ElementInternals__ariaExpanded]] — The **`ariaExpanded`** property of the  interface reflects the value of the [`aria-expanded`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaFlowToElements]] — The **`ariaFlowToElements`** property of the  interface is an array containing the element (or elements) that provide an
+- [[API__ElementInternals__ariaHasPopup]] — The **`ariaHasPopup`** property of the  interface reflects the value of the [`aria-haspopup`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaHidden]] — The **`ariaHidden`** property of the  interface reflects the value of the [`aria-hidden`](/en-US/docs/Web/Accessibility/
+- [[API__ElementInternals__ariaInvalid]] — The **`ariaInvalid`** property of the  interface reflects the value of the [`aria-invalid`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaKeyShortcuts]] — The **`ariaKeyShortcuts`** property of the  interface reflects the value of the [`aria-keyshortcuts`](/en-US/docs/Web/Ac
+- [[API__ElementInternals__ariaLabel]] — The **`ariaLabel`** property of the  interface reflects the value of the [`aria-label`](/en-US/docs/Web/Accessibility/AR
+- [[API__ElementInternals__ariaLabelledByElements]] — The **`ariaLabelledByElements`** property of the  interface is an array containing the element (or elements) that provid
+- [[API__ElementInternals__ariaLevel]] — The **`ariaLevel`** property of the  interface reflects the value of the [`aria-level`](/en-US/docs/Web/Accessibility/AR
+- [[API__ElementInternals__ariaLive]] — The **`ariaLive`** property of the  interface reflects the value of the [`aria-live`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__ElementInternals__ariaModal]] — The **`ariaModal`** property of the  interface reflects the value of the [`aria-modal`](/en-US/docs/Web/Accessibility/AR
+- [[API__ElementInternals__ariaMultiLine]] — The **`ariaMultiLine`** property of the  interface reflects the value of the [`aria-multiline`](/en-US/docs/Web/Accessib
+- [[API__ElementInternals__ariaMultiSelectable]] — The **`ariaMultiSelectable`** property of the  interface reflects the value of the [`aria-multiselectable`](/en-US/docs/
+- [[API__ElementInternals__ariaOrientation]] — The **`ariaOrientation`** property of the  interface reflects the value of the [`aria-orientation`](/en-US/docs/Web/Acce
+- [[API__ElementInternals__ariaOwnsElements]] — The **`ariaOwnsElements`** property of the  interface is an array containing the element (or elements) that define a vis
+- [[API__ElementInternals__ariaPlaceholder]] — The **`ariaPlaceholder`** property of the  interface reflects the value of the [`aria-placeholder`](/en-US/docs/Web/Acce
+- [[API__ElementInternals__ariaPosInSet]] — The **`ariaPosInSet`** property of the  interface reflects the value of the [`aria-posinset`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaPressed]] — The **`ariaPressed`** property of the  interface reflects the value of the [`aria-pressed`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaReadOnly]] — The **`ariaReadOnly`** property of the  interface reflects the value of the [`aria-readonly`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaRelevant]] — The **`ariaRelevant`** property of the  interface reflects the value of the [`aria-relevant`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaRequired]] — The **`ariaRequired`** property of the  interface reflects the value of the [`aria-required`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaRoleDescription]] — The **`ariaRoleDescription`** property of the  interface reflects the value of the [`aria-roledescription`](/en-US/docs/
+- [[API__ElementInternals__ariaRowCount]] — The **`ariaRowCount`** property of the  interface reflects the value of the [`aria-rowcount`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaRowIndex]] — The **`ariaRowIndex`** property of the  interface reflects the value of the [`aria-rowindex`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaRowIndexText]] — The **`ariaRowIndexText`** property of the  interface reflects the value of the [`aria-rowindextext`](/en-US/docs/Web/Ac
+- [[API__ElementInternals__ariaRowSpan]] — The **`ariaRowSpan`** property of the  interface reflects the value of the [`aria-rowspan`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaSelected]] — The **`ariaSelected`** property of the  interface reflects the value of the [`aria-selected`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaSetSize]] — The **`ariaSetSize`** property of the  interface reflects the value of the [`aria-setsize`](/en-US/docs/Web/Accessibilit
+- [[API__ElementInternals__ariaSort]] — The **`ariaSort`** property of the  interface reflects the value of the [`aria-sort`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__ElementInternals__ariaValueMax]] — The **`ariaValueMax`** property of the  interface reflects the value of the [`aria-valuemax`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaValueMin]] — The **`ariaValueMin`** property of the  interface reflects the value of the [`aria-valuemin`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaValueNow]] — The **`ariaValueNow`** property of the  interface reflects the value of the [`aria-valuenow`](/en-US/docs/Web/Accessibil
+- [[API__ElementInternals__ariaValueText]] — The **`ariaValueText`** property of the  interface reflects the value of the [`aria-valuetext`](/en-US/docs/Web/Accessib
+- [[API__ElementInternals__checkValidity]] — The **`checkValidity()`** method of the  interface checks if the element meets any [constraint validation](/en-US/docs/W
+- [[API__ElementInternals__form]] — The **`form`** read-only property of the  interface returns the  associated with this element.
+- [[API__ElementInternals__labels]] — The **`labels`** read-only property of the  interface returns the labels associated with the element.
+- [[API__ElementInternals__reportValidity]] — The **`reportValidity()`** method of the  interface checks if the element meets any [constraint validation](/en-US/docs/
+- [[API__ElementInternals__role]] — The **`role`** property of the  interface returns the [WAI-ARIA role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles
+- [[API__ElementInternals__setFormValue]] — The **`setFormValue()`** method of the  interface sets the element's submission value and state, communicating these to 
+- [[API__ElementInternals__setValidity]] — The **`setValidity()`** method of the  interface sets the validity of the element.
+- [[API__ElementInternals__shadowRoot]] — The **`shadowRoot`** read-only property of the  interface returns the  for this element.
+- [[API__ElementInternals__states]] — The **`states`** read-only property of the  interface returns a  representing the possible states of the custom element.
+- [[API__ElementInternals__validationMessage]] — The **`validationMessage`** read-only property of the  interface returns the validation message for the element.
+- [[API__ElementInternals__validity]] — The **`validity`** read-only property of the  interface returns a  object which represents the different validity states
+- [[API__ElementInternals__willValidate]] — The **`willValidate`** read-only property of the  interface returns `true` if the element is a submittable element that 
+- [[API__Element__DOMActivate_event]] — The **`DOMActivate`** event is fired at an element when it becomes active, such as when it is clicked on using the mouse
+- [[API__Element__DOMMouseScroll_event]] — The DOM `DOMMouseScroll` event is fired asynchronously when mouse wheel or similar device is operated and the accumulate
+- [[API__Element__MozMousePixelScroll_event]] — The Firefox-only, _non-standard_, and _obsolete_ **`MozMousePixelScroll`** event is fired at an  asynchronously when a m
+- [[API__Element__after]] — The **`Element.after()`** method inserts a set of
+- [[API__Element__afterscriptexecute_event]] — The **`afterscriptexecute`** event is fired after a script has been executed.
+- [[API__Element__animate]] — The  interface's **`animate()`** method
+- [[API__Element__animationcancel_event]] — The **`animationcancel`** event is fired when a [CSS Animation](/en-US/docs/Web/CSS/Guides/Animations) unexpectedly abor
+- [[API__Element__animationend_event]] — The **`animationend`** event is fired when a [CSS Animation](/en-US/docs/Web/CSS/Guides/Animations) has completed. If th
+- [[API__Element__animationiteration_event]] — The **`animationiteration`** event is fired when an iteration of a [CSS Animation](/en-US/docs/Web/CSS/Guides/Animations
+- [[API__Element__animationstart_event]] — The **`animationstart`** event is fired when a [CSS Animation](/en-US/docs/Web/CSS/Guides/Animations) has started. If th
+- [[API__Element__append]] — The **`Element.append()`** method
+- [[API__Element__ariaActiveDescendantElement]] — The **`ariaActiveDescendantElement`** property of the  interface represents the current active element when focus is on 
+- [[API__Element__ariaAtomic]] — The **`ariaAtomic`** property of the  interface reflects the value of the [`aria-atomic`](/en-US/docs/Web/Accessibility/
+- [[API__Element__ariaAutoComplete]] — The **`ariaAutoComplete`** property of the  interface reflects the value of the [`aria-autocomplete`](/en-US/docs/Web/Ac
+- [[API__Element__ariaBrailleLabel]] — The **`ariaBrailleLabel`** property of the  interface reflects the value of the [`aria-braillelabel`](/en-US/docs/Web/Ac
+- [[API__Element__ariaBrailleRoleDescription]] — The **`ariaBrailleRoleDescription`** property of the  interface reflects the value of the [`aria-brailleroledescription`
+- [[API__Element__ariaBusy]] — The **`ariaBusy`** property of the  interface reflects the value of the [`aria-busy`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__Element__ariaChecked]] — The **`ariaChecked`** property of the  interface reflects the value of the [`aria-checked`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaColCount]] — The **`ariaColCount`** property of the  interface reflects the value of the [`aria-colcount`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaColIndex]] — The **`ariaColIndex`** property of the  interface reflects the value of the [`aria-colindex`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaColIndexText]] — The **`ariaColIndexText`** property of the  interface reflects the value of the [`aria-colindextext`](/en-US/docs/Web/Ac
+- [[API__Element__ariaColSpan]] — The **`ariaColSpan`** property of the  interface reflects the value of the [`aria-colspan`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaControlsElements]] — The **`ariaControlsElements`** property of the  interface is an array containing the elements that are controlled by the
+- [[API__Element__ariaCurrent]] — The **`ariaCurrent`** property of the  interface reflects the value of the [`aria-current`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaDescribedByElements]] — The **`ariaDescribedByElements`** property of the  interface is an array containing the element (or elements) that provi
+- [[API__Element__ariaDescription]] — The **`ariaDescription`** property of the  interface reflects the value of the [`aria-description`](/en-US/docs/Web/Acce
+- [[API__Element__ariaDetailsElements]] — The **`ariaDetailsElements`** property of the  interface is an array containing the element (or elements) that provide a
+- [[API__Element__ariaDisabled]] — The **`ariaDisabled`** property of the  interface reflects the value of the [`aria-disabled`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaErrorMessageElements]] — The **`ariaErrorMessageElements`** property of the  interface is an array containing the element (or elements) that prov
+- [[API__Element__ariaExpanded]] — The **`ariaExpanded`** property of the  interface reflects the value of the [`aria-expanded`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaFlowToElements]] — The **`ariaFlowToElements`** property of the  interface is an array containing the element (or elements) that provide an
+- [[API__Element__ariaHasPopup]] — The **`ariaHasPopup`** property of the  interface reflects the value of the [`aria-haspopup`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaHidden]] — The **`ariaHidden`** property of the  interface reflects the value of the [`aria-hidden`](/en-US/docs/Web/Accessibility/
+- [[API__Element__ariaInvalid]] — The **`ariaInvalid`** property of the  interface reflects the value of the [`aria-invalid`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaKeyShortcuts]] — The **`ariaKeyShortcuts`** property of the  interface reflects the value of the `aria-keyshortcuts` attribute, which ind
+- [[API__Element__ariaLabel]] — The **`ariaLabel`** property of the  interface reflects the value of the [`aria-label`](/en-US/docs/Web/Accessibility/AR
+- [[API__Element__ariaLabelledByElements]] — The **`ariaLabelledByElements`** property of the  interface is an array containing the element (or elements) that provid
+- [[API__Element__ariaLevel]] — The **`ariaLevel`** property of the  interface reflects the value of the `aria-level` attribute, which defines the hiera
+- [[API__Element__ariaLive]] — The **`ariaLive`** property of the  interface reflects the value of the [`aria-live`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__Element__ariaModal]] — The **`ariaModal`** property of the  interface reflects the value of the `aria-modal` attribute, which indicates whether
+- [[API__Element__ariaMultiLine]] — The **`ariaMultiLine`** property of the  interface reflects the value of the [`aria-multiline`](/en-US/docs/Web/Accessib
+- [[API__Element__ariaMultiSelectable]] — The **`ariaMultiSelectable`** property of the  interface reflects the value of the [`aria-multiselectable`](/en-US/docs/
+- [[API__Element__ariaNotify]] — The **`ariaNotify()`** method of the  interface queues a string of text to be announced by a .
+- [[API__Element__ariaOrientation]] — The **`ariaOrientation`** property of the  interface reflects the value of the [`aria-orientation`](/en-US/docs/Web/Acce
+- [[API__Element__ariaOwnsElements]] — The **`ariaOwnsElements`** property of the  interface is an array containing the element (or elements) that define a vis
+- [[API__Element__ariaPlaceholder]] — The **`ariaPlaceholder`** property of the  interface reflects the value of the `aria-placeholder` attribute, which defin
+- [[API__Element__ariaPosInSet]] — The **`ariaPosInSet`** property of the  interface reflects the value of the [`aria-posinset`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaPressed]] — The **`ariaPressed`** property of the  interface reflects the value of the [`aria-pressed`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaReadOnly]] — The **`ariaReadOnly`** property of the  interface reflects the value of the [`aria-readonly`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaRelevant]] — The **`ariaRelevant`** property of the  interface reflects the value of the [`aria-relevant`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaRequired]] — The **`ariaRequired`** property of the  interface reflects the value of the `aria-required` attribute, which indicates t
+- [[API__Element__ariaRoleDescription]] — The **`ariaRoleDescription`** property of the  interface reflects the value of the [`aria-roledescription`](/en-US/docs/
+- [[API__Element__ariaRowCount]] — The **`ariaRowCount`** property of the  interface reflects the value of the [`aria-rowcount`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaRowIndex]] — The **`ariaRowIndex`** property of the  interface reflects the value of the [`aria-rowindex`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaRowIndexText]] — The **`ariaRowIndexText`** property of the  interface reflects the value of the [`aria-rowindextext`](/en-US/docs/Web/Ac
+- [[API__Element__ariaRowSpan]] — The **`ariaRowSpan`** property of the  interface reflects the value of the [`aria-rowspan`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaSelected]] — The **`ariaSelected`** property of the  interface reflects the value of the [`aria-selected`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaSetSize]] — The **`ariaSetSize`** property of the  interface reflects the value of the [`aria-setsize`](/en-US/docs/Web/Accessibilit
+- [[API__Element__ariaSort]] — The **`ariaSort`** property of the  interface reflects the value of the [`aria-sort`](/en-US/docs/Web/Accessibility/ARIA
+- [[API__Element__ariaValueMax]] — The **`ariaValueMax`** property of the  interface reflects the value of the [`aria-valuemax`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaValueMin]] — The **`ariaValueMin`** property of the  interface reflects the value of the [`aria-valuemin`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaValueNow]] — The **`ariaValueNow`** property of the  interface reflects the value of the [`aria-valuenow`](/en-US/docs/Web/Accessibil
+- [[API__Element__ariaValueText]] — The **`ariaValueText`** property of the  interface reflects the value of the [`aria-valuetext`](/en-US/docs/Web/Accessib
+- [[API__Element__assignedSlot]] — The **`assignedSlot`** read-only
+- [[API__Element__attachShadow]] — The **`Element.attachShadow()`** method attaches a shadow DOM tree to the specified element and returns a reference to i
+- [[API__Element__attributes]] — The **`Element.attributes`** property returns a live collection
+- [[API__Element__auxclick_event]] — The **`auxclick`** event is fired at an  when a non-primary pointing device button (any mouse button other than the prim
+- [[API__Element__before]] — The **`Element.before()`** method inserts a set of
+- [[API__Element__beforeinput_event]] — The DOM **`beforeinput`** event fires when the value of an  or  element is about to be modified. But in contrast to the 
+- [[API__Element__beforematch_event]] — An element receives a **`beforematch`** event when it is in the _hidden until found_ state and the browser is about to r
+- [[API__Element__beforescriptexecute_event]] — The **`beforescriptexecute`** event is fired when a script is about to be executed. Cancelling the event prevents the sc
+- [[API__Element__beforexrselect_event]] — The **`beforexrselect`** event is fired before WebXR select events (, , ) are dispatched. It can be used to suppress XR 
+- [[API__Element__blur_event]] — The **`blur`** event fires when an element has lost focus. The event does not bubble, but the related  event that follow
+- [[API__Element__checkVisibility]] — The **`checkVisibility()`** method of the  interface checks whether the element is visible.
+- [[API__Element__childElementCount]] — The **`Element.childElementCount`** read-only property
+- [[API__Element__children]] — The read-only **`children`** property returns a live
+- [[API__Element__classList]] — The read-only **`classList`** property of the  interface contains a live  collection representing the `class` attribute 
+- [[API__Element__className]] — The **`className`** property of the
+- [[API__Element__click_event]] — An element receives a **`click`** event when any of the following occurs:
+- [[API__Element__clientHeight]] — The **`clientHeight`** read-only property of the  interface is zero for elements with no CSS or inline layout boxes; oth
+- [[API__Element__clientLeft]] — The **`clientLeft`** read-only property of the  interface returns the width of the left border of an element in pixels. 
+- [[API__Element__clientTop]] — The **`clientTop`** read-only property of the  interface returns the width of the top border of an element in pixels.
+- [[API__Element__clientWidth]] — The **`clientWidth`** read-only property of the  interface is zero for inline elements and elements with no CSS; otherwi
+- [[API__Element__closest]] — The **`closest()`** method of the  interface traverses the element and its parents (heading toward the document root) un
+- [[API__Element__compositionend_event]] — The **`compositionend`** event is fired when a text composition system such as an  completes or cancels the current comp
+- [[API__Element__compositionstart_event]] — The **`compositionstart`** event is fired when a text composition system such as an  starts a new composition session.
+- [[API__Element__compositionupdate_event]] — The **`compositionupdate`** event is fired when a new character is received in the context of a text composition session
+- [[API__Element__computedStyleMap]] — The **`computedStyleMap()`** method of
+- [[API__Element__contentvisibilityautostatechange_event]] — The **`contentvisibilityautostatechange`** event fires on any element with  set on it when it starts or stops being [rel
+- [[API__Element__contextmenu_event]] — The **`contextmenu`** event fires when the user attempts to open a context menu. This event is typically triggered by cl
+- [[API__Element__copy_event]] — The **`copy`** event of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) fires when the user initiates a copy acti
+- [[API__Element__currentCSSZoom]] — The **`currentCSSZoom`** read-only property of the  interface provides the \
+- [[API__Element__customElementRegistry]] — The **`customElementRegistry`** read-only property of the  interface returns the  object associated with this element, o
+- [[API__Element__cut_event]] — The **`cut`** event of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) is fired when the user has initiated a \
+- [[API__Element__dblclick_event]] — The **`dblclick`** event fires when a pointing device button (such as a mouse's primary button) is double-clicked; that 
+- [[API__Element__elementTiming]] — The **`elementTiming`** property of the  interface identifies elements for observation in the  API. The `elementTiming` 
+- [[API__Element__firstElementChild]] — The **`Element.firstElementChild`** read-only property
+- [[API__Element__focus_event]] — The **`focus`** event fires when an element has received focus. The event does not bubble, but the related  event that f
+- [[API__Element__focusin_event]] — The **`focusin`** event fires when an element has received focus, after the  event. The two events differ in that `focus
+- [[API__Element__focusout_event]] — The **`focusout`** event fires when an element has lost focus, after the  event. The two events differ in that `focusout
+- [[API__Element__fullscreenchange_event]] — The **`fullscreenchange`** event is fired immediately after an  switches into or out of fullscreen mode.
+- [[API__Element__fullscreenerror_event]] — The **`fullscreenerror`** event is fired when the browser cannot switch to fullscreen mode.
+- [[API__Element__gesturechange_event]] — The **`gesturechange`** event is fired when digits move during a touch gesture.
+- [[API__Element__gestureend_event]] — The **`gestureend`** event is fired when there are no longer multiple fingers contacting the touch surface, thus ending 
+- [[API__Element__gesturestart_event]] — The **`gesturestart`** event is fired when multiple fingers contact the touch surface, thus starting a new gesture. Duri
+- [[API__Element__getAnimations]] — The `getAnimations()` method of the  interface
+- [[API__Element__getAttribute]] — The **`getAttribute()`** method of the
+- [[API__Element__getAttributeNS]] — The **`getAttributeNS()`** method of the
+- [[API__Element__getAttributeNames]] — The **`getAttributeNames()`** method of the
+- [[API__Element__getAttributeNode]] — Returns the specified attribute of the specified element, as an  node.
+- [[API__Element__getAttributeNodeNS]] — The **`getAttributeNodeNS()`** method of the  interface returns the namespaced  node of an element.
+- [[API__Element__getBoundingClientRect]] — The **`Element.getBoundingClientRect()`** method returns a
+- [[API__Element__getClientRects]] — The **`getClientRects()`** method of the
+- [[API__Element__getElementsByClassName]] — **`getElementsByClassName()`** returns a live
+- [[API__Element__getElementsByTagName]] — **`Element.getElementsByTagName()`** method returns a live
+- [[API__Element__getElementsByTagNameNS]] — The **`Element.getElementsByTagNameNS()`** method returns a
+- [[API__Element__getHTML]] — The **`getHTML()`** method of the  interface is used to serialize an element's DOM to an HTML string.
+- [[API__Element__gotpointercapture_event]] — The **`gotpointercapture`** event is fired when an element captures a pointer using [`setPointerCapture()`](/en-US/docs/
+- [[API__Element__hasAttribute]] — The **`Element.hasAttribute()`** method returns a
+- [[API__Element__hasAttributeNS]] — The **`hasAttributeNS()`** method of the  interface returns a boolean value indicating whether the current element has t
+- [[API__Element__hasAttributes]] — The **`hasAttributes()`** method of the
+- [[API__Element__hasPointerCapture]] — The **`hasPointerCapture()`** method of the
+- [[API__Element__id]] — The **`id`** property of the  interface
+- [[API__Element__innerHTML]] — The **`innerHTML`** property of the  interface gets or sets the HTML or XML markup contained within the element, omittin
+- [[API__Element__input_event]] — The **`input`** event fires when the `value` of an , , or  element has been changed as a direct result of a user action 
+- [[API__Element__insertAdjacentElement]] — The **`insertAdjacentElement()`** method of the
+- [[API__Element__insertAdjacentHTML]] — The **`insertAdjacentHTML()`** method of the  interface parses the specified input as HTML or XML and inserts the result
+- [[API__Element__insertAdjacentText]] — The **`insertAdjacentText()`** method of the  interface, given a relative position and a string, inserts a new text node
+- [[API__Element__keydown_event]] — The **`keydown`** event is fired when a key is pressed.
+- [[API__Element__keypress_event]] — The **`keypress`** event is fired when a [letter, number, punctuation, or symbol](https://w3c.github.io/uievents/#unicod
+- [[API__Element__keyup_event]] — The **`keyup`** event is fired when a key is released.
+- [[API__Element__lastElementChild]] — The **`Element.lastElementChild`** read-only property
+- [[API__Element__localName]] — The **`Element.localName`** read-only property returns the
+- [[API__Element__lostpointercapture_event]] — The **`lostpointercapture`** event is fired when a [captured pointer](/en-US/docs/Web/API/Pointer_events#pointer_capture
+- [[API__Element__matches]] — The **`matches()`** method of the  interface tests whether the element would be selected by the specified [CSS selector]
+- [[API__Element__mousedown_event]] — The **`mousedown`** event is fired at an  when a pointing device button is pressed while the pointer is inside the eleme
+- [[API__Element__mouseenter_event]] — The **`mouseenter`** event is fired at an  when a pointing device (usually a mouse) is initially moved so that its hotsp
+- [[API__Element__mouseleave_event]] — The **`mouseleave`** event is fired at an  when the cursor of a pointing device (usually a mouse) is moved out of it.
+- [[API__Element__mousemove_event]] — The `mousemove` event is fired at an element when a pointing device (usually a mouse) is moved while the cursor's hotspo
+- [[API__Element__mouseout_event]] — The **`mouseout`** event is fired at an  when a pointing device (usually a mouse) is used to move the cursor so that it 
+- [[API__Element__mouseover_event]] — The **`mouseover`** event is fired at an  when a pointing device (such as a mouse or trackpad) is used to move the curso
+- [[API__Element__mouseup_event]] — The **`mouseup`** event is fired at an  when a button on a pointing device (such as a mouse or trackpad) is released whi
+- [[API__Element__mousewheel_event]] — The _obsolete_ and _non-standard_ **`mousewheel`** event is fired asynchronously at an  to provide updates while a mouse
+- [[API__Element__moveBefore]] — The **`moveBefore()`** method of the  interface moves a given  inside the invoking node as a direct child, before a give
+- [[API__Element__namespaceURI]] — The **`Element.namespaceURI`** read-only property returns the namespace URI of the element, or `null` if the element is 
+- [[API__Element__nextElementSibling]] — The **`Element.nextElementSibling`** read-only
+- [[API__Element__outerHTML]] — The **`outerHTML`** attribute of the  interface gets or sets the HTML or XML markup of the element and its descendants, 
+- [[API__Element__part]] — The read-only **`part`** property of the  interface contains a  object representing the part identifier(s) of the elemen
+- [[API__Element__paste_event]] — The **`paste`** event of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) is fired when the user has initiated a \
+- [[API__Element__pointercancel_event]] — The **`pointercancel`** event is fired when the browser determines that there are unlikely to be any more pointer events
+- [[API__Element__pointerdown_event]] — The `pointerdown` event is fired when a pointer becomes active. For mouse, it is fired when the device transitions from 
+- [[API__Element__pointerenter_event]] — The `pointerenter` event fires when a pointing device is moved into the hit test boundaries of an element or one of its 
+- [[API__Element__pointerleave_event]] — The `pointerleave` event is fired when a pointing device is moved out of the hit test boundaries of an element. For pen 
+- [[API__Element__pointermove_event]] — The `pointermove` event is fired when a pointer changes coordinates, and the pointer has not been [canceled](/en-US/docs
+- [[API__Element__pointerout_event]] — The `pointerout` event is fired for several reasons including: pointing device is moved out of the _hit test_ boundaries
+- [[API__Element__pointerover_event]] — The `pointerover` event is fired when a pointing device is moved into an element's hit test boundaries.
+- [[API__Element__pointerrawupdate_event]] — The **`pointerrawupdate`** event is fired when a pointer changes any properties that don't fire  or  events.
+- [[API__Element__pointerup_event]] — The `pointerup` event is fired when a pointer is no longer active. Remember that it is possible to get a [`pointercancel
+- [[API__Element__prefix]] — The **`Element.prefix`** read-only property returns the
+- [[API__Element__prepend]] — The **`Element.prepend()`** method inserts a set of
+- [[API__Element__previousElementSibling]] — The **`Element.previousElementSibling`**
+- [[API__Element__querySelector]] — The **`querySelector()`** method of the
+- [[API__Element__querySelectorAll]] — The  method **`querySelectorAll()`**
+- [[API__Element__releasePointerCapture]] — The **`releasePointerCapture()`** method of the
+- [[API__Element__remove]] — The **`Element.remove()`** method removes the element from its parent node.
+- [[API__Element__removeAttribute]] — **`removeAttribute()`** removes the attribute with the
+- [[API__Element__removeAttributeNS]] — The **`removeAttributeNS()`** method of the
+- [[API__Element__removeAttributeNode]] — The **`removeAttributeNode()`** method of the  interface removes the specified  node from the element.
+- [[API__Element__replaceChildren]] — The **`Element.replaceChildren()`** method replaces the
+- [[API__Element__replaceWith]] — The **`Element.replaceWith()`** method replaces this
+- [[API__Element__requestFullscreen]] — The **`Element.requestFullscreen()`**
+- [[API__Element__requestPointerLock]] — The **`requestPointerLock()`** method of the  interface lets you asynchronously ask for the pointer to be locked on the 
+- [[API__Element__role]] — The **`role`** property of the  interface returns the explicitly set [WAI-ARIA role](/en-US/docs/Web/Accessibility/ARIA/
+- [[API__Element__scroll]] — The **`scroll()`** method of the
+- [[API__Element__scrollBy]] — The **`scrollBy()`** method of the
+- [[API__Element__scrollHeight]] — The **`scrollHeight`** read-only property of the  interface is a measurement of the height of an element's content, incl
+- [[API__Element__scrollIntoView]] — **`scrollIntoView()`** method scrolls the element's ancestor
+- [[API__Element__scrollIntoViewIfNeeded]] — The **`Element.scrollIntoViewIfNeeded()`** method scrolls the current element into the visible area of the browser windo
+- [[API__Element__scrollLeft]] — The **`scrollLeft`** property of the  interface gets or sets the number of pixels by which an element's content is scrol
+- [[API__Element__scrollLeftMax]] — The **`Element.scrollLeftMax`** read-only property returns a
+- [[API__Element__scrollTo]] — The **`scrollTo()`** method of the
+- [[API__Element__scrollTop]] — The **`scrollTop`** property of the  interface gets or sets the number of pixels by which an element's content is scroll
+- [[API__Element__scrollTopMax]] — The **`Element.scrollTopMax`** read-only property returns a
+- [[API__Element__scrollWidth]] — The **`scrollWidth`** read-only property of the  interface is a measurement of the width of an element's content, includ
+- [[API__Element__scroll_event]] — The **`scroll`** event fires when an element has been scrolled.
+- [[API__Element__scrollend_event]] — The **`scrollend`** event fires when element scrolling has completed.
+- [[API__Element__scrollsnapchange_event]] — The **`scrollsnapchange`** event of the  interface is fired on the [scroll container](/en-US/docs/Glossary/Scroll_contai
+- [[API__Element__scrollsnapchanging_event]] — The **`scrollsnapchanging`** event of the  interface is fired on the [scroll container](/en-US/docs/Glossary/Scroll_cont
+- [[API__Element__securitypolicyviolation_event]] — The **`securitypolicyviolation`** event is fired when a [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) is vi
+- [[API__Element__setAttribute]] — The **`setAttribute()`** method of the  interface sets the value of an attribute on the specified element.
+- [[API__Element__setAttributeNS]] — The **`setAttributeNS()`** method of the  interface adds a new attribute or changes the value of an attribute with the g
+- [[API__Element__setAttributeNode]] — The **`setAttributeNode()`** method of the  interface adds a new  node to the specified element.
+- [[API__Element__setAttributeNodeNS]] — The **`setAttributeNodeNS()`** method of the  interface adds a new namespaced  node to an element.
+- [[API__Element__setCapture]] — Call this method during the handling of a mousedown event to retarget all mouse events
+- [[API__Element__setHTML]] — The **`setHTML()`** method of the  interface provides an XSS-safe method to parse and sanitize a string of HTML and inse
+- [[API__Element__setHTMLUnsafe]] — The **`setHTMLUnsafe()`** method of the  interface is used to parse HTML input into a , optionally filtering out unwante
+- [[API__Element__setPointerCapture]] — The **`setPointerCapture()`** method of the
+- [[API__Element__shadowRoot]] — The `Element.shadowRoot` read-only property
+- [[API__Element__slot]] — The **`slot`** property of the  interface
+- [[API__Element__tagName]] — The **`tagName`** read-only property
+- [[API__Element__toggleAttribute]] — The **`toggleAttribute()`** method of the  interface toggles a Boolean attribute on the given element, removing it if pr
+- [[API__Element__touchcancel_event]] — The `touchcancel` event is fired when one or more touch points have been disrupted in an implementation-specific manner.
+- [[API__Element__touchend_event]] — The `touchend` event fires when one or more touch points are removed from the touch surface. Remember that it is possibl
+- [[API__Element__touchmove_event]] — The `touchmove` event is fired when one or more touch points are moved along the touch surface.
+- [[API__Element__touchstart_event]] — The `touchstart` event is fired when one or more touch points are placed on the touch surface.
+- [[API__Element__transitioncancel_event]] — The **`transitioncancel`** event is fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions/Using) is cance
+- [[API__Element__transitionend_event]] — The **`transitionend`** event is fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions/Using) has complet
+- [[API__Element__transitionrun_event]] — The **`transitionrun`** event is fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions/Using) is first cr
+- [[API__Element__transitionstart_event]] — The **`transitionstart`** event is fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions/Using) has actua
+- [[API__Element__webkitmouseforcechanged_event]] — The non-standard **`webkitmouseforcechanged`** event is fired by Safari each time the amount of pressure changes on the 
+- [[API__Element__webkitmouseforcedown_event]] — After a  event has been fired at the element, if and when sufficient pressure has been applied to the mouse or trackpad 
+- [[API__Element__webkitmouseforceup_event]] — The non-standard **`webkitmouseforceup`** event is fired by Safari at an  some time after the  event, when pressure on t
+- [[API__Element__webkitmouseforcewillbegin_event]] — Safari for macOS fires the non-standard **`webkitmouseforcewillbegin`** event at an  before firing the initial  event.
+- [[API__Element__wheel_event]] — The **`wheel`** event fires when the user rotates a wheel button on a pointing device (typically a mouse). It is also fi
+- [[API__ErrorEvent]] — The **`ErrorEvent`** interface represents events providing information related to errors in scripts or in files.
+- [[API__ErrorEvent__ErrorEvent]] — The **`ErrorEvent()`** constructor creates a new  object.
+- [[API__ErrorEvent__colno]] — The **`colno`** read-only property of the  interface returns an integer containing the column number of the script file 
+- [[API__ErrorEvent__error]] — The **`error`** read-only property of the  interface returns a JavaScript value, such as an  or , representing the error
+- [[API__ErrorEvent__filename]] — The **`filename`** read-only property of the  interface returns a string containing the name of the script file in which
+- [[API__ErrorEvent__lineno]] — The **`lineno`** read-only property of the  interface returns an integer containing the line number of the script file o
+- [[API__ErrorEvent__message]] — The **`message`** read-only property of the  interface returns a string containing a human-readable error message descri
+- [[API__Event]] — The **`Event`** interface represents an event which takes place on an [`EventTarget`](/en-US/docs/Web/API/EventTarget).
+- [[API__EventCounts]] — The **`EventCounts`** interface of the [Performance API](/en-US/docs/Web/API/Performance_API) provides the number of eve
+- [[API__EventSource]] — The **`EventSource`** interface is web content's interface to [server-sent events](/en-US/docs/Web/API/Server-sent_event
+- [[API__EventSource__EventSource]] — constructor returns a newly-created , which represents a
+- [[API__EventSource__close]] — The **`close()`** method of the
+- [[API__EventSource__error_event]] — The **`error`** event of the  API is fired when a connection with an event source fails to be opened.
+- [[API__EventSource__message_event]] — The **`message`** event of the  interface is fired when data is received through an event source.
+- [[API__EventSource__open_event]] — The **`open`** event of the  interface is fired when a connection with an event source is opened.
+- [[API__EventSource__readyState]] — The **`readyState`** read-only property of the
+- [[API__EventSource__url]] — The **`url`** read-only property of the
+- [[API__EventSource__withCredentials]] — The **`withCredentials`** read-only property of the
+- [[API__EventTarget]] — The **`EventTarget`** interface is implemented by objects that can receive events and may have listeners for them.
+- [[API__EventTarget__EventTarget]] — The **`EventTarget()`** constructor creates a new  object instance.
+- [[API__EventTarget__addEventListener]] — The **`addEventListener()`** method of the  interface
+- [[API__EventTarget__dispatchEvent]] — The **`dispatchEvent()`** method of the  sends an  to the object, (synchronously) invoking the affected
+- [[API__EventTarget__removeEventListener]] — The **`removeEventListener()`** method of the  interface
+- [[API__Event__Event]] — The **`Event()`** constructor creates a new  object. An event created in this way is called a _synthetic event_, as oppo
+- [[API__Event__bubbles]] — The **`bubbles`** read-only property of the  interface indicates whether the event bubbles up through the DOM tree or no
+- [[API__Event__cancelBubble]] — The **`cancelBubble`** property of the
+- [[API__Event__cancelable]] — The **`cancelable`** read-only property of the  interface indicates whether the event
+- [[API__Event__composed]] — The read-only **`composed`** property of the
+- [[API__Event__composedPath]] — The **`composedPath()`** method of the
+- [[API__Event__currentTarget]] — The **`currentTarget`** read-only property of the  interface identifies the element to which the event handler has been 
+- [[API__Event__defaultPrevented]] — The **`defaultPrevented`** read-only property of the  interface returns a boolean value indicating whether or not the ca
+- [[API__Event__eventPhase]] — The **`eventPhase`** read-only property of the
+- [[API__Event__explicitOriginalTarget]] — The read-only **`explicitOriginalTarget`** property of the  interface returns the non-anonymous original target of the e
+- [[API__Event__initEvent]] — The **`Event.initEvent()`** method is used to initialize the
+- [[API__Event__isTrusted]] — The **`isTrusted`** read-only property of the  interface is a boolean value that is `true` when the event was generated 
+- [[API__Event__originalTarget]] — The read-only **`originalTarget`** property of the  interface returns the original target of the event before any retarg
+- [[API__Event__preventDefault]] — The **`preventDefault()`** method of the  interface tells the  that the event is being explicitly handled, so its defaul
+- [[API__Event__returnValue]] — **`returnValue`** indicates whether the default action for
+- [[API__Event__srcElement]] — The deprecated **`Event.srcElement`** is an alias for the  property. Use  instead.
+- [[API__Event__stopImmediatePropagation]] — The **`stopImmediatePropagation()`** method of the
+- [[API__Event__stopPropagation]] — The **`stopPropagation()`** method of the
+- [[API__Event__target]] — The read-only **`target`** property of the
+- [[API__Event__timeStamp]] — The **`timeStamp`** read-only property of the  interface returns the time (in milliseconds) at which the event was creat
+- [[API__Event__type]] — The **`type`** read-only property of the
+- [[API__Fetch_API]] — The Fetch API provides an interface for fetching resources (including across the network). It is a more powerful and fle
+- [[API__Fetch_API__Using_Deferred_Fetch]] — The **`fetchLater()` API** provides an interface to request a deferred fetch that can be sent after a specified period o
+- [[API__Fetch_API__Using_Fetch]] — The [Fetch API](/en-US/docs/Web/API/Fetch_API) provides a JavaScript interface for making HTTP requests and processing t
+- [[API__File]] — The **`File`** interface provides information about files and allows JavaScript in a web page to access their content.
+- [[API__FileEntrySync]] — The `FileEntrySync` interface represents a file in a file system. It lets you write content to a file.
+- [[API__FileList]] — The **`FileList`** interface represents an object of this type returned by the `files` property of the HTML  element; th
+- [[API__FileList__item]] — The **`item()`** method of the  interface returns a  object representing the file at the specified index in the file lis
+- [[API__FileList__length]] — The **`length`** read-only property of the  interface returns the number of files in the `FileList`.
+- [[API__FileReader]] — The **`FileReader`** interface lets web applications asynchronously read the contents of files (or raw data buffers) sto
+- [[API__FileReaderSync]] — The **`FileReaderSync`** interface allows to read  or  objects synchronously. This interface is [only available](/en-US/
+- [[API__FileReaderSync__FileReaderSync]] — The **`FileReaderSync()`** constructor creates a new .
+- [[API__FileReaderSync__readAsArrayBuffer]] — The **`readAsArrayBuffer()`** method of the  interface allows to read  or  objects in a synchronous way into an . This i
+- [[API__FileReaderSync__readAsBinaryString]] — The **`readAsBinaryString()`** method of the  interface allows to read  or  objects in a synchronous way into a string. 
+- [[API__FileReaderSync__readAsDataURL]] — The **`readAsDataURL()`** method of the  interface allows to read  or  objects in a synchronous way into a string repres
+- [[API__FileReaderSync__readAsText]] — The **`readAsText()`** method of the  interface allows to read  or  objects in a synchronous way into a string. This int
+- [[API__FileReader__FileReader]] — The **`FileReader()`** constructor creates a new `FileReader`.
+- [[API__FileReader__abort]] — The **`abort()`** method of the  interface aborts the read operation. Upon return,
+- [[API__FileReader__abort_event]] — The **`abort`** event of the  interface is fired when a read has been aborted: for instance because the program called .
+- [[API__FileReader__error]] — The **`error`** read-only property of the  interface returns the
+- [[API__FileReader__error_event]] — The **`error`** event of the  interface is fired when the read failed due to an error (for example, because the file was
+- [[API__FileReader__load_event]] — The **`load`** event of the  interface is fired when a file has been read successfully.
+- [[API__FileReader__loadend_event]] — The **`loadend`** event of the  interface is fired when a file read has completed, successfully or not.
+- [[API__FileReader__loadstart_event]] — The **`loadstart`** event of the  interface is fired when a file read operation has begun.
+- [[API__FileReader__progress_event]] — The **`progress`** event of the  interface is fired periodically as the `FileReader` reads data.
+- [[API__FileReader__readAsArrayBuffer]] — The **`readAsArrayBuffer()`** method of the  interface is used to start reading the
+- [[API__FileReader__readAsBinaryString]] — The **`readAsBinaryString()`** method of the  interface is used to start reading the contents of the
+- [[API__FileReader__readAsDataURL]] — The **`readAsDataURL()`** method of the  interface is used to read the contents of the specified
+- [[API__FileReader__readAsText]] — The **`readAsText()`** method of the  interface is used to read the contents of the specified  or .
+- [[API__FileReader__readyState]] — The **`readyState`** read-only property of the  interface provides the current state of the reading operation.
+- [[API__FileReader__result]] — The **`result`** read-only property of the  interface returns the
+- [[API__FileSystem]] — The File and Directory Entries API interface **`FileSystem`** is used to represent a file system. These objects can be o
+- [[API__FileSystemChangeRecord]] — The **`FileSystemChangeRecord`** dictionary of the  contains details of a single change observed by a .
+- [[API__FileSystemDirectoryEntry]] — The **`FileSystemDirectoryEntry`** interface of the [File and Directory Entries API](/en-US/docs/Web/API/File_and_Direct
+- [[API__FileSystemDirectoryEntry__createReader]] — object which can be used to read the entries in
+- [[API__FileSystemDirectoryEntry__getDirectory]] — object corresponding to a directory contained
+- [[API__FileSystemDirectoryEntry__getFile]] — object corresponding to a file contained somewhere
+- [[API__FileSystemDirectoryEntry__removeRecursively]] — **`removeRecursively()`** removes
+- [[API__FileSystemDirectoryHandle]] — The **`FileSystemDirectoryHandle`** interface of the  provides a handle to a file system directory.
+- [[API__FileSystemDirectoryHandle__entries]] — The **`entries()`** method of the
+- [[API__FileSystemDirectoryHandle__getDirectoryHandle]] — The **`getDirectoryHandle()`** method of the
+- [[API__FileSystemDirectoryHandle__getFileHandle]] — The **`getFileHandle()`** method of the
+- [[API__FileSystemDirectoryHandle__keys]] — interface returns a new asynchronous iterator
+- [[API__FileSystemDirectoryHandle__removeEntry]] — The **`removeEntry()`** method of the
+- [[API__FileSystemDirectoryHandle__resolve]] — The **`resolve()`** method of the
+- [[API__FileSystemDirectoryHandle__values]] — The **`values()`** method of the
+- [[API__FileSystemDirectoryReader]] — The `FileSystemDirectoryReader` interface of the [File and Directory Entries API](/en-US/docs/Web/API/File_and_Directory
+- [[API__FileSystemDirectoryReader__readEntries]] — The  interface's **`readEntries()`** method retrieves the directory entries
+- [[API__FileSystemEntry]] — The **`FileSystemEntry`** interface of the File and Directory Entries API represents a single entry in a file system. Th
+- [[API__FileSystemEntry__copyTo]] — specified by the entry to a new location on the file system.
+- [[API__FileSystemEntry__filesystem]] — property of the  interface contains a
+- [[API__FileSystemEntry__fullPath]] — The read-only **`fullPath`** property
+- [[API__FileSystemEntry__getMetadata]] — object with information about the file system entry, such as
+- [[API__FileSystemEntry__getParent]] — getParent(successCallback, errorCallback)
+- [[API__FileSystemEntry__isDirectory]] — The read-only **`isDirectory`**
+- [[API__FileSystemEntry__isFile]] — The read-only **`isFile`** property of
+- [[API__FileSystemEntry__moveTo]] — specified by the entry to a new location on the file system, or renames the file if
+- [[API__FileSystemEntry__name]] — The read-only **`name`** property of
+- [[API__FileSystemEntry__remove]] — **`remove()`** deletes the file
+- [[API__FileSystemEntry__toURL]] — returns a string containing a URL which can be used to identify the file system entry.
+- [[API__FileSystemFileEntry]] — The **`FileSystemFileEntry`** interface of the [File and Directory Entries API](/en-US/docs/Web/API/File_and_Directory_E
+- [[API__FileSystemFileEntry__createWriter]] — **`createWriter()`** returns a  object
+- [[API__FileSystemFileEntry__file]] — object which can be used to read data from the file represented by
+- [[API__FileSystemFileHandle]] — The **`FileSystemFileHandle`** interface of the  represents a handle to a file system entry. The interface is accessed t
+- [[API__FileSystemFileHandle__createSyncAccessHandle]] — The **`createSyncAccessHandle()`** method of the
+- [[API__FileSystemFileHandle__createWritable]] — The **`createWritable()`** method of the  interface creates a  that can be used to write to a file.
+- [[API__FileSystemFileHandle__getFile]] — The **`getFile()`** method of the
+- [[API__FileSystemHandle]] — The **`FileSystemHandle`** interface of the  is an object which represents a file or directory entry. Multiple handles c
+- [[API__FileSystemHandle__isSameEntry]] — The **`isSameEntry()`** method of the
+- [[API__FileSystemHandle__kind]] — The **`kind`** read-only property of the
+- [[API__FileSystemHandle__name]] — The **`name`** read-only property of the
+- [[API__FileSystemHandle__queryPermission]] — The **`queryPermission()`** method of the
+- [[API__FileSystemHandle__remove]] — The **`remove()`** method of the  interface requests removal of the entry represented by the handle from the underlying 
+- [[API__FileSystemHandle__requestPermission]] — The **`requestPermission()`** method of the
+- [[API__FileSystemObserver]] — The **`FileSystemObserver`** interface of the  provides a mechanism to observe changes to the user-observable file syste
+- [[API__FileSystemObserver__FileSystemObserver]] — The **`FileSystemObserver()`** constructor creates a new  object instance.
+- [[API__FileSystemObserver__disconnect]] — The **`disconnect()`** method of the
+- [[API__FileSystemObserver__observe]] — The **`observe()`** method of the
+- [[API__FileSystemSync]] — In the [File and Directory Entries API](/en-US/docs/Web/API/File_and_Directory_Entries_API), a `FileSystemSync` object r
+- [[API__FileSystemSyncAccessHandle]] — The **`FileSystemSyncAccessHandle`** interface of the  represents a synchronous handle to a file system entry.
+- [[API__FileSystemSyncAccessHandle__close]] — The **`close()`** method of the
+- [[API__FileSystemSyncAccessHandle__flush]] — The **`flush()`** method of the
+- [[API__FileSystemSyncAccessHandle__getSize]] — The **`getSize()`** method of the
+- [[API__FileSystemSyncAccessHandle__read]] — interface reads the content of the file associated with the handle into a specified buffer, optionally at a given offset
+- [[API__FileSystemSyncAccessHandle__truncate]] — The **`truncate()`** method of the
+- [[API__FileSystemSyncAccessHandle__write]] — The **`write()`** method of the
+- [[API__FileSystemWritableFileStream]] — The **`FileSystemWritableFileStream`** interface of the  is a  object with additional convenience methods, which operate
+- [[API__FileSystemWritableFileStream__seek]] — The **`seek()`** method of the  interface updates the current file cursor offset to the position (in bytes) specified wh
+- [[API__FileSystemWritableFileStream__truncate]] — The **`truncate()`** method of the  interface resizes the file associated with the stream to the specified size in bytes
+- [[API__FileSystemWritableFileStream__write]] — The **`write()`** method of the  interface writes content into the file the method is called on, at the current file cur
+- [[API__FileSystem__name]] — The read-only **`name`** property of the
+- [[API__FileSystem__root]] — The read-only **`root`** property of the
+- [[API__File_API]] — The File API enables web applications to access files and their contents.
+- [[API__File_API__Using_files_from_web_applications]] — Using the File API, web content can ask the user to select local files and then read the contents of those files. This s
+- [[API__File_System_API]] — The **File System API** — with extensions provided via the [**File System Access API**](https://wicg.github.io/file-syst
+- [[API__File_System_API__Origin_private_file_system]] — The **origin private file system** (OPFS) is a storage endpoint provided as part of the [File System API](/en-US/docs/We
+- [[API__File__File]] — The **`File()`** constructor creates a new
+- [[API__File__lastModified]] — The **`lastModified`** read-only property of the  interface provides the
+- [[API__File__lastModifiedDate]] — The **`lastModifiedDate`** read-only property of the  interface returns the last modified date of the file. Files withou
+- [[API__File__name]] — The **`name`** read-only property of the  interface returns the name of the file represented by a  object. For security
+- [[API__File__webkitRelativePath]] — The **`webkitRelativePath`** read-only property of the  interface
+- [[API__File_and_Directory_Entries_API]] — The File and Directory Entries API provides a way to process directories and file lists provided by the user via a form 
+- [[API__FormData]] — The **`FormData`** interface provides a way to construct a set of key/value pairs representing form fields and their val
+- [[API__FormDataEvent]] — The **`FormDataEvent`** interface represents a [`formdata` event](/en-US/docs/Web/API/HTMLFormElement/formdata_event) — 
+- [[API__FormDataEvent__FormDataEvent]] — The **`FormDataEvent()`** constructor creates a new  object.
+- [[API__FormDataEvent__formData]] — The `formData` read-only property of the
+- [[API__FormData__FormData]] — The **`FormData()`** constructor creates a new  object.
+- [[API__FormData__append]] — The **`append()`** method of the  interface appends a new value onto an existing key inside a `FormData` object, or adds
+- [[API__FormData__delete]] — The **`delete()`** method of the  interface deletes a key and its value(s) from a `FormData` object.
+- [[API__FormData__entries]] — The **`FormData.entries()`** method returns an [iterator](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) whic
+- [[API__FormData__get]] — The **`get()`** method of the  interface
+- [[API__FormData__getAll]] — The **`getAll()`** method of the  interface returns all the values associated with a given key from within a `FormData` 
+- [[API__FormData__has]] — The **`has()`** method of the  interface returns whether a `FormData` object contains a certain key.
+- [[API__FormData__keys]] — The **`FormData.keys()`** method returns an [iterator](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) which i
+- [[API__FormData__set]] — The **`set()`** method of the  interface sets a new value for an existing key inside a `FormData` object, or adds the ke
+- [[API__FormData__values]] — The **`FormData.values()`** method returns an [iterator](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) which
+- [[API__HTMLCanvasElement]] — The **`HTMLCanvasElement`** interface provides properties and methods for manipulating the layout and presentation of  e
+- [[API__HTMLCanvasElement__captureStream]] — The **`captureStream()`** method of the  interface returns a
+- [[API__HTMLCanvasElement__contextlost_event]] — The **`contextlost`** event of the [Canvas API](/en-US/docs/Web/API/Canvas_API) is fired if the user agent detects that 
+- [[API__HTMLCanvasElement__contextrestored_event]] — The **`contextrestored`** event of the [Canvas API](/en-US/docs/Web/API/Canvas_API) is fired if the user agent restores 
+- [[API__HTMLCanvasElement__getContext]] — The **`HTMLCanvasElement.getContext()`** method returns a drawing context on the canvas, or [`null`](/en-US/docs/Web/Jav
+- [[API__HTMLCanvasElement__height]] — The **`HTMLCanvasElement.height`** property is a
+- [[API__HTMLCanvasElement__mozOpaque]] — The non-standard **`HTMLCanvasElement.mozOpaque`** property is
+- [[API__HTMLCanvasElement__toBlob]] — The **`HTMLCanvasElement.toBlob()`** method creates a  object representing the image contained in the canvas.
+- [[API__HTMLCanvasElement__toDataURL]] — The **`HTMLCanvasElement.toDataURL()`** method returns a [data URL](/en-US/docs/Web/URI/Reference/Schemes/data) containi
+- [[API__HTMLCanvasElement__transferControlToOffscreen]] — The **`HTMLCanvasElement.transferControlToOffscreen()`** method transfers control to an  object, either on the main thre
+- [[API__HTMLCanvasElement__webglcontextcreationerror_event]] — The **`webglcontextcreationerror`** event of the [WebGL API](/en-US/docs/Web/API/WebGL_API) is fired if the user agent i
+- [[API__HTMLCanvasElement__webglcontextlost_event]] — The **`webglcontextlost`** event of the [WebGL API](/en-US/docs/Web/API/WebGL_API) is fired if the user agent detects th
+- [[API__HTMLCanvasElement__webglcontextrestored_event]] — The **`webglcontextrestored`** event of the [WebGL API](/en-US/docs/Web/API/WebGL_API) is fired if the user agent restor
+- [[API__HTMLCanvasElement__width]] — The **`HTMLCanvasElement.width`** property is a
+- [[API__HTMLElement]] — The **`HTMLElement`** interface represents any [HTML](/en-US/docs/Web/HTML) element. Some elements directly implement th
+- [[API__HTMLElement__accessKey]] — The **`HTMLElement.accessKey`** property sets the keystroke which a user can press to jump to a given element.
+- [[API__HTMLElement__accessKeyLabel]] — The **`HTMLElement.accessKeyLabel`**
+- [[API__HTMLElement__anchorElement]] — The **`anchorElement`** property of the  interface returns a reference to the element's anchor element. This works only 
+- [[API__HTMLElement__attachInternals]] — The **`HTMLElement.attachInternals()`** method returns an  object.
+- [[API__HTMLElement__attributeStyleMap]] — The **`attributeStyleMap`** read-only property of the  interface returns a live  object that contains a list of style pr
+- [[API__HTMLElement__autocapitalize]] — The **`autocapitalize`** property of the  interface represents the element's capitalization behavior for user input. It 
+- [[API__HTMLElement__autocorrect]] — The **`autocorrect`** property of the  interface controls whether or not autocorrection of editable text is enabled for 
+- [[API__HTMLElement__autofocus]] — The **`autofocus`** property of the  interface represents a boolean value reflecting the [`autofocus`](/en-US/docs/Web/H
+- [[API__HTMLElement__beforetoggle_event]] — The **`beforetoggle`** event of the  interface fires on a  or  element just before it is shown or hidden.
+- [[API__HTMLElement__blur]] — The **`HTMLElement.blur()`** method removes keyboard focus from the current element.
+- [[API__HTMLElement__change_event]] — The `change` event is fired for , , and  elements when the user modifies the element's value. Unlike the  event, the `ch
+- [[API__HTMLElement__click]] — The **`HTMLElement.click()`** method simulates a mouse click on an element. When called on an element, the element's  ev
+- [[API__HTMLElement__command_event]] — The **`command`** event of the  interface fires on an element that is controlled via a  with valid  and  values, wheneve
+- [[API__HTMLElement__contentEditable]] — The **`contentEditable`** property of
+- [[API__HTMLElement__dataset]] — The **`dataset`** read-only property
+- [[API__HTMLElement__dir]] — The **`HTMLElement.dir`** property indicates the text writing directionality of the content of the current element. It r
+- [[API__HTMLElement__drag_event]] — The `drag` event is fired every few hundred milliseconds as an element or text selection is being dragged by the user.
+- [[API__HTMLElement__dragend_event]] — The `dragend` event is fired when a drag operation ends (by releasing a mouse button or hitting the escape key).
+- [[API__HTMLElement__dragenter_event]] — The `dragenter` event is fired when a dragged element or text selection enters a valid drop target. The target object is
+- [[API__HTMLElement__draggable]] — The **`draggable`** property of the  interface gets and sets a  primitive indicating if the element is draggable.
+- [[API__HTMLElement__dragleave_event]] — The `dragleave` event is fired when a dragged element or text selection leaves a valid drop target.
+- [[API__HTMLElement__dragover_event]] — The `dragover` event is fired when an element or text selection is being dragged over a valid drop target (every few hun
+- [[API__HTMLElement__dragstart_event]] — The `dragstart` event is fired when the user starts dragging an element or text selection.
+- [[API__HTMLElement__drop_event]] — The **`drop`** event is fired when an element or text selection is dropped on a valid drop target. To ensure that the `d
+- [[API__HTMLElement__editContext]] — The **`editContext`** property of the  interface gets and sets an element's associated  object.
+- [[API__HTMLElement__enterKeyHint]] — The **`enterKeyHint`** property is an enumerated property defining
+- [[API__HTMLElement__error_event]] — The `error` event is fired on an element when a resource failed to load, or can't be used. For example, if a script has 
+- [[API__HTMLElement__focus]] — The **`HTMLElement.focus()`** method sets focus on the specified element, if it can be focused.
+- [[API__HTMLElement__hidden]] — The  property **`hidden`** reflects the value of the element's [`hidden`](/en-US/docs/Web/HTML/Reference/Global_attribut
+- [[API__HTMLElement__hidePopover]] — The **`hidePopover()`** method of the  interface hides a [popover](/en-US/docs/Web/API/Popover_API) element (i.e., one t
+- [[API__HTMLElement__inert]] — The  property **`inert`** reflects the value of the element's [`inert`](/en-US/docs/Web/HTML/Reference/Global_attributes
+- [[API__HTMLElement__innerText]] — The **`innerText`** property of the  interface represents the rendered text content of a node and its descendants.
+- [[API__HTMLElement__inputMode]] — The  property **`inputMode`** reflects the value of the element's [`inputmode`](/en-US/docs/Web/HTML/Reference/Global_at
+- [[API__HTMLElement__interest_event]] — The **`interest`** event of the  interface is fired on an [interest invoker](/en-US/docs/Web/API/Popover_API/Using_inter
+- [[API__HTMLElement__isContentEditable]] — The **`HTMLElement.isContentEditable`** read-only property
+- [[API__HTMLElement__lang]] — The **`lang`** property of the  interface indicates the base language of an element's attribute values and text content,
+- [[API__HTMLElement__load_event]] — The **`load`** event fires for elements containing a resource when the resource has successfully loaded. Currently, the 
+- [[API__HTMLElement__loseinterest_event]] — The **`loseinterest`** event of the  interface is fired on the target element of an [interest invoker](/en-US/docs/Web/A
+- [[API__HTMLElement__nonce]] — The **`nonce`** property of the  interface returns the cryptographic number used once that is used by [Content Security 
+- [[API__HTMLElement__offsetHeight]] — The **`offsetHeight`** read-only property of the  interface returns the height of an element, including vertical padding
+- [[API__HTMLElement__offsetLeft]] — The **`offsetLeft`** read-only property of the  interface returns the number of pixels that the _upper left corner_ of t
+- [[API__HTMLElement__offsetParent]] — The **`HTMLElement.offsetParent`** read-only property returns a
+- [[API__HTMLElement__offsetTop]] — The **`offsetTop`** read-only property of the  interface returns the distance from the outer border of the current eleme
+- [[API__HTMLElement__offsetWidth]] — The **`offsetWidth`** read-only property of the  interface returns the layout width of an element as an integer.
+- [[API__HTMLElement__outerText]] — The **`outerText`** property of the  interface returns the same value as .
+- [[API__HTMLElement__popover]] — The **`popover`** property of the  interface gets and sets an element's popover state via JavaScript (`\
+- [[API__HTMLElement__showPopover]] — The **`showPopover()`** method of the  interface shows a  element (i.e., one that has a valid [`popover`](/en-US/docs/We
+- [[API__HTMLElement__spellcheck]] — The **`spellcheck`** property of the  interface represents a boolean value that controls the [spell-checking](/en-US/doc
+- [[API__HTMLElement__style]] — The read-only **`style`** property of the  interface returns the _inline_ [`style`](/en-US/docs/Web/HTML/Reference/Globa
+- [[API__HTMLElement__tabIndex]] — The **`tabIndex`** property of the
+- [[API__HTMLElement__title]] — The **`HTMLElement.title`** property
+- [[API__HTMLElement__togglePopover]] — The **`togglePopover()`** method of the  interface toggles a  element (i.e., one that has a valid [`popover`](/en-US/doc
+- [[API__HTMLElement__toggle_event]] — The **`toggle`** event of the  interface fires on a  element,  element, or  element just after it is shown or hidden.
+- [[API__HTMLElement__translate]] — The **`translate`** property of the  interface indicates whether an element's attribute values and the values of its  no
+- [[API__HTMLElement__virtualKeyboardPolicy]] — The **`virtualKeyboardPolicy`** property of the  interface gets and sets a string indicating the on-screen virtual keybo
+- [[API__HTMLElement__writingSuggestions]] — The **`writingSuggestions`** property of the  interface is a string indicating if browser-provided writing suggestions s
+
+---
+
+**总计：4349 个页面**
+
+## 快速导航
+
+- [[guides/index]] — UXP 插件开发入门
+- [[ps_reference/classes__photoshop]] — Photoshop 主对象
+- [[ps_reference/classes__document]] — Document 类
+- [[ps_reference/classes__layer]] — Layer 类
+- [[uxp-api/reference-js__Modules__uxp__Persistent File Storage__localFileSystem]] — 文件系统
+- [[mdn-js/JavaScript]] — JavaScript 参考首页
+- [[mdn-api/Fetch_API]] — Fetch API

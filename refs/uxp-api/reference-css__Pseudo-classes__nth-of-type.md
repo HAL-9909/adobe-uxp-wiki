@@ -1,0 +1,19 @@
+---
+title: "nth of type"
+type: api-reference
+module: uxp-api
+source: "https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-css/Pseudo-classes/nth-of-type/"
+summary: "Matches only the Nth child of a given type. Can use an expression or even or odd."
+tags: ["reference-css", "Pseudo-classes", "nth-of-type", "CSS", "clipboard"]
+confidence: high
+---
+
+# reference-css › Pseudo-classes › nth-of-type
+Matches only the Nth child of a given type. Can use an expression or `even` or `odd`.
+ **See:**
+**Example:**
+
+    .row:nth-of-type(even) {
+        background-color: #E8E8E8;
+    }
+[](https://github.com/AdobeDocs/uxp-photoshop/commits/main/src/pages/uxp-api/reference-css/Pseudo-classes/nth-of-type.md)
